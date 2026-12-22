@@ -69,6 +69,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .paths button{text-align:left;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:12px;padding:14px;cursor:pointer;min-height:92px}
 .paths b{display:block;font-size:1.02rem}.paths span{font-size:.84rem;color:var(--mute)}
 .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.cur{border:2px solid var(--red);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--card)}.cur h3{font-size:1.2rem}
+#cheer{position:fixed;top:92px;left:12px;right:12px;max-width:560px;margin:0 auto;z-index:11;background:#111;color:#fff;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:4px;cursor:pointer}#cheer b{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#fff}#cheer q{font-family:var(--display);font-size:1.05rem;line-height:1.3}#cheer span{font-size:.78rem;color:#d9d9d9}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .steps li{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
 .steps li.next{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
@@ -350,6 +352,7 @@ dl.who{margin:0;display:flex;flex-direction:column;gap:8px}dl.who dt{font-weight
 .start{border-left:4px solid var(--red);background:var(--soft);border-radius:10px;padding:12px;font-size:.92rem}
 pre.msg{white-space:pre-wrap;font:inherit;font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;overflow-wrap:anywhere}
 </style>
+<div id="cheer" role="status" aria-live="polite" data-a="cheerx" hidden></div>
 <footer><div class="wrap stack">
   <img src="logo.jpg" alt="Briante Realty Group logo" width="63" height="90" style="width:63px;height:90px;object-fit:contain;background:#000;border-radius:4px">
   <p><b>Hudson Valley 360°</b> is a private prototype for Richard Bishop, New York State Licensed Real Estate Salesperson. Real estate services through <b>Briante Realty Group, LLC</b> · Angela Briante, Licensed Real Estate Broker · 38 Gleneida Avenue, Carmel, NY 10512 · Office 845-225-2020 · Rick's cell 914-204-2546 · rbishop@hvrealtyteam.com</p>
@@ -379,52 +382,79 @@ const SITE='https://hvrealtyteam.com/';
 const PATHS={
  buy:{label:'Buying a home',steps:[
   {t:'Set your monthly comfort number',d:'Decide what you can pay each month with taxes and insurance included, before you look at prices.',a:['tool','pay','Run monthly cost']},
+  {t:'Check your credit and gather documents',d:'Review your credit reports and collect pay stubs, tax returns and bank statements. Lenders ask for all of it.',a:['topic','fin','Financing terms']},
   {t:'Talk to a lender and get pre-approved',d:'A pre-approval shows sellers you can close and tells you your real ceiling. Ask about down payment programs too.',a:['url','down-payment-resource','Down payment resources']},
   {t:'Understand how representation works',d:'You choose how you are represented. Broker compensation is negotiable, and a written buyer agreement comes before touring with an MLS participant working with you.',a:['topic','fair','Learn the terms']},
   {t:'Shortlist your towns',d:'Filter by what matters to your days, save three or four, then visit.',a:['tab','towns','Browse towns']},
+  {t:'Learn the property types',d:'Single-family, condo, co-op and multi-unit homes each work differently. Wells and septic systems are common outside village centers.',a:['topic','land','Land and utilities']},
   {t:'Tour homes and compare',d:'Save listing links in My 360 so your notes stay with each house.',a:['tab','homes','Search homes']},
+  {t:'Run the numbers on a real house',d:'Put the listing price and its actual tax figure into the estimate before you get attached.',a:['tool','pay','Run monthly cost']},
   {t:'Make an offer',d:'Price is one term. Contingencies, timing and financing can matter as much.',a:['topic','offer','Offer vocabulary']},
-  {t:'Inspect, then go to contract',d:'In New York, inspections usually follow the accepted offer and attorneys prepare the contract of sale.',a:['topic','home','Inspection terms']},
-  {t:'Plan your cash to close',d:'Add mortgage recording tax, title, attorney and prepaid items to your down payment.',a:['tool','close','Estimate cash to close']}]},
+  {t:'Inspect the home',d:'In New York, inspections usually follow the accepted offer. Add well, septic, radon or oil tank checks where they apply.',a:['topic','home','Inspection terms']},
+  {t:'Go to contract with your attorney',d:'Attorneys prepare and review the contract of sale, and your deposit is held in escrow once it is signed.',a:['topic','close','Closing and title terms']},
+  {t:'Finish your mortgage',d:'Appraisal, underwriting and the commitment letter come next. Hold off on new debt or large purchases until you close.',a:['topic','fin','Financing terms']},
+  {t:'Plan your cash to close',d:'Add mortgage recording tax, title, attorney and prepaid items to your down payment.',a:['tool','close','Estimate cash to close']},
+  {t:'Set up the house and walk through',d:'Line up insurance, utilities and movers, then do the final walkthrough just before closing.',a:['tab','towns','Find my town\u2019s guide']}]},
  move:{label:'Moving up from the city',steps:[
   {t:'Name what you are moving toward',d:'Space, a yard, a trailhead. Write your top three so every town visit has a test.',a:['url','moving-to-the-hudson-valley','Relocation guide']},
   {t:'Test the trip',d:'Ride or drive your real commute at the real hour before you fall for a house.',a:['feat','train','Towns with a train station']},
   {t:'Spend a weekend in two or three towns',d:'Coffee, groceries, a walk at dusk. Add your notes to each saved town.',a:['tab','towns','Browse towns']},
+  {t:'Check the everyday logistics',d:'Internet at the exact address, parking at the station, winter driving, trash pickup. The town cards show who handles what.',a:['learn','towns','Town learning cards']},
   {t:'Learn the systems you have not owned',d:'Wells, septic, oil or propane heat and private roads are common here. Know the questions to ask.',a:['topic','land','Land and utilities']},
-  {t:'Set your monthly comfort number',d:'Property taxes change the picture. Put them in the estimate from day one.',a:['tool','pay','Run monthly cost']},
-  {t:'Get pre-approved and choose representation',d:'Compensation is negotiable and your buyer agreement is signed before touring.',a:['topic','fair','Learn the terms']},
-  {t:'Tour, offer and go to contract',d:'Attorneys prepare the contract after an accepted offer.',a:['tab','homes','Search homes']},
-  {t:'Plan your cash to close',d:'Closing costs here differ from a co-op purchase in the city.',a:['tool','close','Estimate cash to close']}]},
+  {t:'Set your monthly comfort number',d:'Property taxes change the picture, and a car may be new to the budget. Put both in from day one.',a:['tool','pay','Run monthly cost']},
+  {t:'Decide what happens to your current place',d:'Sell, sublet or ride out the lease. That date drives the rest of the plan.'},
+  {t:'Get pre-approved',d:'A local lender knows Hudson Valley taxes, wells and septic. Ask about down payment programs.',a:['url','down-payment-resource','Down payment resources']},
+  {t:'Choose how you are represented',d:'Compensation is negotiable and your buyer agreement is signed before touring.',a:['topic','fair','Learn the terms']},
+  {t:'Tour homes',d:'Save listing links in My 360 and compare them side by side.',a:['tab','homes','Search homes']},
+  {t:'Offer, inspect and go to contract',d:'Attorneys prepare the contract after an accepted offer and inspection.',a:['topic','offer','Offer vocabulary']},
+  {t:'Plan your cash to close',d:'Closing costs here differ from a co-op purchase in the city.',a:['tool','close','Estimate cash to close']},
+  {t:'Plan the move itself',d:'Book movers, set up utilities and update your license, registration and mailing address.'}]},
  sell:{label:'Selling a home',steps:[
   {t:'Decide your timing and next address',d:'Your move-out date shapes pricing, preparation and contract terms.',a:['url','the-hudson-valley-transition','Seller\u2019s academy']},
-  {t:'Gather your records',d:'Deed, survey, tax bills, permits and certificates of occupancy, utility costs, well and septic records.',a:['topic','close','Closing and title terms']},
+  {t:'Know what you owe',d:'Ask your lender for a payoff figure and check for liens or open permits before you list.',a:['topic','close','Closing and title terms']},
+  {t:'Gather your records',d:'Deed, survey, tax bills, permits and certificates of occupancy, utility costs, well and septic records.'},
   {t:'Complete the property condition disclosure',d:'New York\u2019s Property Condition Disclosure Statement goes to the buyer before a contract is signed. Your attorney can walk you through it.',a:['topic','sell','Selling vocabulary']},
   {t:'Talk price and marketing with Rick',d:'Review recent comparable sales and agree on a plan.',a:['url','https://hvrealtyteam.idxbroker.com/idx/homevaluation','Request a valuation']},
-  {t:'Prepare the house',d:'Fix the small things, clear the surfaces and let the light in before photos.'},
   {t:'Estimate your net',d:'See what is left after payoff, transfer tax, compensation and attorney fees.',a:['tool','net','Run seller net']},
+  {t:'Sign the listing agreement',d:'It sets the price, the term and the compensation, which is negotiable and not set by law.',a:['topic','fair','Learn the terms']},
+  {t:'Prepare the house',d:'Fix the small things, clear the surfaces and let the light in.'},
+  {t:'Photos, launch and showings',d:'Decide how showings will work, then the listing goes live.'},
   {t:'Review offers on all their terms',d:'Financing, contingencies and closing date sit beside price.',a:['topic','offer','Offer vocabulary']},
-  {t:'Contract, then closing',d:'Attorneys handle the contract; you prepare for the walkthrough and the move.'}]},
+  {t:'Inspection and contract',d:'Expect the buyer\u2019s inspection and possibly a request for repairs or a credit. Attorneys then prepare the contract.',a:['topic','home','Inspection terms']},
+  {t:'Appraisal, title and the buyer\u2019s mortgage',d:'Stay reachable while the buyer\u2019s lender and the title company finish their work.'},
+  {t:'Move out, walkthrough and closing',d:'Leave the house broom clean, hand over keys and manuals, and end utilities as of closing day.'}]},
  retire:{label:'Rightsizing my home',steps:[
   {t:'Picture the next chapter',d:'One floor, less upkeep, a shorter drive to the people you see most, or somewhere warmer. Start with the life, then the house.',a:['url','relocating-in-retirement','Rightsizing and relocation guide']},
+  {t:'List what the next home must have',d:'A bedroom on the main floor, a garage, less yard work, room for guests. Rank them.'},
   {t:'Know what your home could net',d:'A realistic number makes every later choice easier.',a:['tool','net','Run seller net']},
+  {t:'Talk to your tax professional and attorney',d:'They can explain how a sale affects your taxes, exemptions and other plans.',a:['topic','tax','Tax terms']},
   {t:'Price out the next place',d:'Compare the monthly cost of owning with what you pay now.',a:['tool','pay','Run monthly cost']},
   {t:'Compare destinations',d:'Stay in the Valley or look farther. Save the towns you want to visit.',a:['tab','towns','Browse towns']},
+  {t:'Visit in more than one season',d:'Go back in winter and in summer before you commit to a place.',a:['events','1','See what\u2019s happening']},
   {t:'Plan the sequence',d:'Sell first, buy first or bridge the gap. Talk it through with your attorney and lender.',a:['url','florida','Thinking about Florida?']},
   {t:'Sort, donate and pass along',d:'Start with the rooms you use least. Give it more time than you think.'},
+  {t:'Prepare the house',d:'Small repairs and clear rooms help buyers see the space.'},
   {t:'List and move',d:'When the plan is set, talk timing and pricing with Rick.',a:['url','https://hvrealtyteam.idxbroker.com/idx/homevaluation','Request a valuation']}]},
  life:{label:'Building a Hudson Valley lifestyle',steps:[
   {t:'Find your weekend rhythm',d:'Pick one thing from this week\u2019s list and go. Save the ones you want to remember.',a:['events','1','See what\u2019s happening']},
   {t:'Get outside',d:'River walks, rail trails, mountain views. Start with the parks nearest you.',a:['url','https://parks.ny.gov/','New York State Parks']},
   {t:'Shop and eat local',d:'Farm stands, markets and Main Street shops are how you meet a place.',a:['url','https://connecthv.com/directory?type=businesses','Local business directory']},
+  {t:'Catch a game or a show',d:'Pick a school team or a concert hall and go once this month.',a:['events','1','Sports and concerts']},
   {t:'Visit a new town each month',d:'Filter by what you enjoy, save a few and keep notes on each visit.',a:['tab','towns','Browse towns']},
+  {t:'Follow the seasons',d:'Each season has its own list of things to do and things to check around the house.',a:['jump','season','This season\u2019s list']},
   {t:'Join in',d:'A library card, a volunteer shift or a club is a quick way to get to know a place.',a:['url','https://www.uwdor.org/volunteer','Volunteer opportunities']},
+  {t:'Mark the big annual events',d:'County fairs, apple season, holiday lights. Save them so they do not slip by.',a:['tab','my360','Open My 360']},
   {t:'Learn the local know-how',d:'Which town is that hamlet in? The town cards teach the names behind the mailing addresses.',a:['learn','towns','Town learning cards']},
   {t:'Keep your favorites in one place',d:'Saved towns, events and notes live in My 360.',a:['tab','my360','Open My 360']}]},
  own:{label:'Taking care of my home',steps:[
   {t:'Work through this season\u2019s checklist',d:'Four upkeep tasks that change with the season, right on the Home screen.',a:['jump','season','This season\u2019s list']},
   {t:'Know who to call',d:'Your town\u2019s resident guide lists the clerk, building department, utilities and haulers.',a:['tab','towns','Find my town\u2019s guide']},
+  {t:'Find your shutoffs',d:'Locate the main water valve, the electrical panel and the fuel shutoff, and label them.'},
+  {t:'Test your safety devices',d:'Smoke and carbon monoxide alarms, extinguisher dates, and radon if the house has never been tested.',a:['topic','home','Home condition terms']},
   {t:'Gather your house records',d:'Deed, survey, permits, certificate of occupancy, warranties and repair receipts in one folder.',a:['topic','close','Closing and title terms']},
   {t:'Stay ahead of your systems',d:'Well, septic, heating and oil tank each have a service schedule. Write the dates down.',a:['topic','land','Land and utilities terms']},
+  {t:'Set a repair budget',d:'Pick a monthly amount to set aside for repairs and replacements, and see how it fits your costs.',a:['tool','pay','Re-run monthly cost']},
+  {t:'Ask about permits before a project',d:'Call the building department before a deck, shed, fence, generator or finished basement.',a:['tab','towns','Find my town\u2019s guide']},
   {t:'Review your taxes and exemptions',d:'Check your assessment and whether you qualify for STAR or another exemption.',a:['topic','tax','Tax terms']},
   {t:'Check insurance and escrow each year',d:'Premiums and taxes move, and your payment moves with them.',a:['tool','pay','Re-run monthly cost']},
   {t:'Keep an eye on your home\u2019s value',d:'A current estimate helps with insurance, refinancing and future plans.',a:['url','https://hvrealtyteam.idxbroker.com/idx/homevaluation','Request a valuation']}]}
@@ -528,7 +558,7 @@ const FACTS={
 };
 function townBack(t){const g=GUIDE[t.n],f=FACTS[t.n],k=g.k[0];return`<b>${g.m} · ${CTY[t.c]} County</b>${f[1]?`<span class="sm"><b>Say it:</b> ${f[1]}</span>`:''}<span class="sm"><b>Did you know?</b> ${f[0]}</span>${t.f.length||t.rail?`<span class="sm"><b>You\u2019ll find:</b> ${[...t.f.filter(x=>x!=='train').map(x=>FEAT[x].toLowerCase()),...(t.rail?[t.rail]:[])].join(', ')}</span>`:''}<span class="sm"><b>Before you file paperwork:</b> ${g.s}</span><span class="sm"><b>First call:</b> ${k[0]}${k[1]?', '+k[1]:''}</span>`}
 const NET=[['FCC National Broadband Map','','https://broadbandmap.fcc.gov/home'],['NY Broadband Map','','https://www.mapmybroadband.dps.ny.gov/explore'],['Spectrum','','https://www.spectrum.com/address/localization'],['Optimum','','https://www.optimum.com/check-availability/communities'],['Verizon Home Internet','','https://www.verizon.com/home/internet/faq/']];
-const MOVE=[['Verify municipality and parcel ID','Confirm which offices hold your records.'],['Request property records','Permits, occupancy certificates, assessment and tax information.'],['Identify water and sewer','Public connection or private well/septic; request existing records.'],['Check electric and fuel','Set up the correct utility and oil/propane if used.'],['Arrange trash and internet','Confirm collection method and exact-address broadband.'],['Learn local services','Ask town offices for road maintenance, bulk pickup and emergency contacts.']];
+const MOVE=[['Verify municipality and parcel ID','Confirm which offices hold your records.'],['Request property records','Permits, occupancy certificates, assessment and tax information.'],['Confirm taxes and exemptions','Ask the assessor about the assessment, the tax bills and any exemption forms due after closing.'],['Identify water and sewer','Public connection or private well/septic; request existing records.'],['Book well, septic or tank service','If private, ask for the last pump-out, water test and tank records, and schedule the next service.'],['Check electric and fuel','Set up the correct utility and oil/propane if used.'],['Arrange trash and internet','Confirm collection method and exact-address broadband.'],['Line up insurance','Homeowner\u2019s coverage must be in place by closing. Ask whether your lender requires flood coverage.'],['Change your address','Mail forwarding, driver license and registration, voter registration and your accounts.'],['Learn local services','Ask town offices for road maintenance, bulk pickup and emergency contacts.'],['Do the final walkthrough','Confirm agreed repairs, the appliances, and that the house is empty and clean.'],['Save your closing documents','Keep the deed, survey, title policy and closing statement together.']];
 const WHO=[['Clerk / records access','Municipal forms, licenses, local records and FOIL requests.'],['Building / zoning','Permits, certificates of occupancy or compliance, prior approvals and open violations.'],['Assessor / tax receiver','Parcel identification, assessment, exemptions and property tax bills.'],['Highway / public works','Town-maintained roads, snow removal, drainage and local sanitation instructions.'],['Water / sewer district','Connection, bills, shutoff and transfer procedures. Confirm whether service is public or private.'],['County environmental health','Existing well and septic records and applicable health approvals.']];
 const TOPICS={
  buy:['Buying a home',[['Pre-approval','A lender\u2019s written, conditional commitment to lend up to a set amount after reviewing your finances.'],['Contract deposit','Good-faith money paid at contract signing and held in escrow until closing.'],['Contingency','A condition in the contract that must be met for the sale to go forward.'],['Buyer\u2019s agent','A licensed agent who represents the buyer\u2019s interests in a purchase.'],['Listing','A home offered for sale through a broker under an agreement with the owner.'],['Final walkthrough','The buyer\u2019s last visit before closing to confirm the home\u2019s condition.']]],
@@ -554,7 +584,7 @@ const SEASONS=[
 const RATE={r30:7.15,r15:6.55,asof:'December 17, 2026'};
 const avgRate=y=>+y===15?RATE.r15:RATE.r30;
 const KEY='hv360.v1';
-const DEF={path:null,done:{},towns:[],notes:{},homes:[],known:{},best:{},daily:{d:'',streak:0},math:0,sea:{},move:{},lv:{},tk:{},tq:0,ev:[],gv:[],ew:'',mt:'events',ef:'All',gt:-1,act:'vocab',ht:0,tool:'pay',topic:'buy',f:{cty:'all',feat:[]},
+const DEF={path:null,done:{},towns:[],notes:{},homes:[],known:{},best:{},daily:{d:'',streak:0},math:0,sea:{},move:{},lv:{},tk:{},tq:0,ev:[],ra:false,ma:false,v:2,gv:[],ew:'',mt:'events',ef:'All',gt:-1,act:'vocab',ht:0,tool:'pay',topic:'buy',f:{cty:'all',feat:[]},
  calc:{p:450000,dn:20,r:RATE.r30,ru:0,y:30,tx:10800,ins:1800,hoa:0,pmi:0.5,cty:'0.8',mr:0.8,len:2500,ttl:2800,att:1500,insp:650,pre:4000,ltt:0,sp:500000,pay:180000,com:0,satt:1500,rep:0,oth:0}};
 let S=JSON.parse(JSON.stringify(DEF)),G=null,Q='';
 function merge(d){if(!d||typeof d!=='object')return;for(const k in DEF)if(d[k]!==undefined&&d[k]!==null)S[k]=(DEF[k]&&typeof DEF[k]==='object'&&!Array.isArray(DEF[k]))?Object.assign({},DEF[k],d[k]):d[k]}
@@ -704,13 +734,25 @@ const ALL=Object.values(TOPICS).flatMap(t=>t[1]);
 const act=a=>!a?'':a[0]==='url'?`<a class="btn o s" href="${a[1].startsWith('http')?a[1]:SITE+a[1]}" target="_blank" rel="noopener">${a[2]} ↗</a>`:`<button class="btn o s" data-a="${a[0]}:${a[1]}">${a[2]}</button>`;
 
 /* ---------- home ---------- */
+/* Encouragement shown after a correct answer or a finished step. Real, sourced quotations only, from people who lived in the Hudson Valley:
+   FDR, first inaugural address (1933); Eleanor Roosevelt, You Learn by Living (1960) and My Day (Jan 8, 1936); Washington Irving, Philip of Pokanoket and Tales of a Traveller (1824);
+   Washington to Philip Schuyler (Aug 1775); Eisenhower, National Defense Executive Reserve Conference (Nov 14, 1957); John Burroughs, The Gospel of Nature (1912). Do not add unsourced lines. */
+const QUOTES=[['The only thing we have to fear is fear itself.','Franklin D. Roosevelt','Hyde Park'],['Happiness… lies in the joy of achievement, in the thrill of creative effort.','Franklin D. Roosevelt','Hyde Park'],['You must do the thing you think you cannot do.','Eleanor Roosevelt','Val-Kill, Hyde Park'],['With the new day comes new strength and new thoughts.','Eleanor Roosevelt','Val-Kill, Hyde Park'],['Little minds are tamed and subdued by misfortune; but great minds rise above it.','Washington Irving','Sunnyside, Tarrytown'],['There is a certain relief in change, even though it be from bad to worse!','Washington Irving','Sunnyside, Tarrytown'],['Perseverance and spirit have done wonders in all ages.','George Washington','headquartered in Newburgh, 1782–83'],['Plans are worthless, but planning is everything.','Dwight D. Eisenhower, repeating an Army saying','West Point, class of 1915'],['I go to Nature to be soothed and healed, and to have my senses put in tune once more.','John Burroughs','West Park, Ulster County']];
+let QQ=[];
+function cheer(h){if(!QQ.length)QQ=shuffle(QUOTES);const q=QQ.pop(),el=$('#cheer');if(!el)return;el.innerHTML=`<b>${h}</b><q>${q[0]}</q><span>${q[1]} · ${q[2]}</span>`;el.hidden=false;clearTimeout(cheer.t);cheer.t=setTimeout(()=>{el.hidden=true},6500)}
+/* One step at a time: finished steps tuck into "Completed", the current step shows in full, later steps stay hidden until asked for. */
+function stepper(o){const ix=[...Array(o.n).keys()],dn=ix.filter(o.isDone),cur=ix.find(i=>!o.isDone(i)),up=ix.filter(i=>!o.isDone(i)&&i!==cur);
+ const row=i=>`<label class="tick sm"><input type="checkbox" data-c="${o.c(i)}" ${o.isDone(i)?'checked':''}><span><b>${o.title(i)}</b>${o.isDone(i)?'':`<br><span class="mute">${o.desc(i)}</span>`}</span></label>`;
+ return`${dn.length?`<details class="acc"><summary><span>Completed<small>${dn.length} of ${o.n} steps</small></span></summary><div class="accb"><div>${dn.map(row).join('')}</div></div></details>`:''}
+ ${cur==null?'<p class="start"><b>Every step is checked.</b> Nicely done.</p>':`<div class="cur"><p class="eye">Step ${cur+1} of ${o.n}</p><h3>${o.title(cur)}</h3><p class="sm">${o.desc(cur)}</p><div class="row">${o.extra?o.extra(cur):''}<button class="btn s" data-a="${o.done(cur)}">Done. Next step</button></div></div>`}
+ ${up.length?(o.open?`<div><div class="rowb"><p class="sm" style="font-weight:700">Still ahead</p><button class="lnk" data-a="${o.tog}">Hide these</button></div>${up.map(row).join('')}</div>`:`<button class="lnk" data-a="${o.tog}" style="align-self:flex-start">Show the ${up.length} ${up.length===1?'step':'steps'} still ahead</button>`):''}`}
 function pathStats(){const p=PATHS[S.path];if(!p)return null;const done=p.steps.filter((_,i)=>S.done[S.path+i]).length;return{p,done,n:p.steps.length}}
 function rHome(){
  const st=pathStats();$('#picker').hidden=!!st;$('#road').hidden=!st;
- if(st){const next=st.p.steps.findIndex((_,i)=>!S.done[S.path+i]);
+ if(st){
   $('#road').innerHTML=`<div class="rowb"><div><p class="eye">Your roadmap</p><h2>${st.p.label}</h2></div><button class="lnk" data-a="repath">Change path</button></div>
-  <div><div class="bar"><i style="width:${st.done/st.n*100}%"></i></div><p class="sm mute" style="margin-top:6px">${st.done===st.n?'Every step checked. Nicely done.':st.done+' of '+st.n+' steps done'}</p></div>
-  <ol class="steps">${st.p.steps.map((s,i)=>{const d=S.done[S.path+i];return`<li class="${d?'done':i===next?'next':''}"><label><input type="checkbox" id="st${i}" data-c="step:${i}" ${d?'checked':''}><span><b>${s.t}</b>${i===next?'<em class="pill">Next</em>':''}<small>${s.d}</small></span></label>${act(s.a)}</li>`}).join('')}</ol>`}
+  <div><div class="bar"><i style="width:${st.done/st.n*100}%"></i></div><p class="sm mute" style="margin-top:6px">${st.done+' of '+st.n+' steps done'}</p></div>
+  ${stepper({n:st.n,title:i=>st.p.steps[i].t,desc:i=>st.p.steps[i].d,extra:i=>act(st.p.steps[i].a),isDone:i=>!!S.done[S.path+i],c:i=>'step:'+i,done:i=>'stepdone:'+i,open:S.ra,tog:'ra'})}`}
  {const up=upcoming();$('#evteaser').innerHTML=`<div class="rowb"><div><p class="eye">Hudson Valley happenings</p><h3>${up.length?up.length+' events coming up':'What\u2019s happening'}</h3><p class="sm mute">${up.slice(0,2).map(([e])=>e[0]).join(' · ')}</p></div><button class="btn s" data-a="events">See events</button></div>`}
  const si=Math.floor(((new Date().getMonth()+1)%12)/3),se=SEASONS[si];
  $('#season').innerHTML=`<div><p class="eye">In season now</p><h3>${se[0]}</h3></div><ul class="plain sm">${se[1].map(x=>`<li>${x}</li>`).join('')}</ul>
@@ -852,7 +894,7 @@ function townSheet(i){cur=i;const t=TOWNS[i],g=GUIDE[t.n],C=COUNTY[t.c],sv=S.tow
   +box('Heating oil &amp; propane','Confirm the fuel and equipment at the property. Ask about delivery, minimum orders, tank ownership and service plans.',C.fuel)
   +box('Water &amp; sewer','Call the local office to identify the district/operator, account transfer, meter and bill procedures. Private wells and septic systems have different responsibilities.',g.k.slice(0,2));
  else if(gt==='events')b=townEvents(t);
- else b=`<div class="card stack"><div><h3>Before closing or moving</h3><p class="sm mute">A practical list to discuss with the seller and your transaction professionals.</p></div><div>${MOVE.map((m,j)=>`<label class="tick"><input type="checkbox" id="mv${j}" data-c="mv:${i}-${j}" ${S.move[i+'-'+j]?'checked':''}><span><b>${m[0]}</b><br><span class="sm mute">${m[1]}</span></span></label>`).join('')}</div><p class="sm mute">Your checked items are stored in this browser. Share documents with your attorney or qualified professional as appropriate.</p></div>`;
+ else b=`<div class="card stack"><div><h3>Before closing or moving</h3><p class="sm mute">A practical list to discuss with the seller and your transaction professionals.</p></div>${stepper({n:MOVE.length,title:j=>MOVE[j][0],desc:j=>MOVE[j][1],isDone:j=>!!S.move[i+'-'+j],c:j=>'mv:'+i+'-'+j,done:j=>'mvdone:'+i+'-'+j,open:S.ma,tog:'ma'})}<p class="sm mute">Your checked items are stored in this browser. Share documents with your attorney or qualified professional as appropriate.</p></div>`;
  openSheet(`<div><p class="eye">${CTY[t.c]} County</p><h2>${t.n}</h2><p class="mute">${t.b}</p><p class="sm" style="margin-top:6px"><b>Municipality:</b> ${g.m}${t.rail?' · <b>Rail:</b> '+t.rail:''}</p></div>
  <p class="start"><b>Start here</b><br>${g.s}</p>
  <div class="row"><button class="btn s" data-a="save:${i}">${sv?'Saved ♥':'Save town'}</button><button class="btn o s" data-a="ask:${i}">Ask Rick</button></div>
@@ -971,7 +1013,7 @@ function openSheet(h){$('#sheetbody').innerHTML=h;$('#sheet').hidden=false;$('#s
 function closeSheet(){$('#sheet').hidden=true;$('#sheetbody').innerHTML='';R[tab]()}
 function finish(){if(G.kind==='ttriv'){S.tq=Math.max(S.tq||0,G.score)}else if(G.kind==='daily'){if(S.daily.d!==day()){S.daily={d:day(),streak:S.daily.d===day(-1)?(S.daily.streak||0)+1:1}}}else{const a=S.lv[G.kind]=S.lv[G.kind]||[0,0,0,0];a[G.lvl]=Math.max(a[G.lvl]||0,G.score)}save()}
 const A={
- tab:t=>show(t),nxcheck:()=>{const v=parseFloat($('#nx-ans').value);if(isNaN(v))return;NX.val=v;NX.res=Math.abs(v-NX.q.ans)<=Math.max(1,Math.abs(NX.q.ans)*.005);if(NX.res){S.math++;save()}rNumEx()},nxnext:()=>{NX=null;rNumEx()},events:()=>{if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#sheetbody').innerHTML=''}show('my360');const e=$('#events');e&&e.scrollIntoView({block:'start'})},jump:id=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},learn:k=>{S.act=k;G=null;save();show('academy')},hguide:()=>{gt='who';townSheet(S.ht)},
+ tab:t=>show(t),nxcheck:()=>{const v=parseFloat($('#nx-ans').value);if(isNaN(v))return;NX.val=v;NX.res=Math.abs(v-NX.q.ans)<=Math.max(1,Math.abs(NX.q.ans)*.005);if(NX.res){S.math++;save();cheer('Correct')}rNumEx()},nxnext:()=>{NX=null;rNumEx()},events:()=>{if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#sheetbody').innerHTML=''}show('my360');const e=$('#events');e&&e.scrollIntoView({block:'start'})},jump:id=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},learn:k=>{S.act=k;G=null;save();show('academy')},hguide:()=>{gt='who';townSheet(S.ht)},
  path:k=>{S.path=k;save();rHome()},
  repath:()=>{S.path=null;save();rHome()},
  tool:k=>{S.tool=k;save();show('tools')},tsel:k=>{S.tool=k;save();rTools()},
@@ -988,13 +1030,13 @@ const A={
  flip:()=>{G.flip=!G.flip;const f=$('.flash');f&&f.classList.toggle('on',G.flip)},
  know:v=>{const t=G.terms[G.i][0],st=G.kind==='tcards'?S.tk:S.known;if(+v)st[t]=1;else delete st[t];G.i++;G.flip=false;save();rAcademy()},
  lvl:n=>{n=+n;if(!unl(S.topic,n))return;mkQuiz(shuffle(TOPICS[S.topic][1]),TOPICS[S.topic][1],S.topic,n);rPlay();$('#play').scrollIntoView({block:'start'})},
- spell:()=>{if(G.pick!=null)return;const v=$('#sp').value;if(!v.trim())return;G.typed=v;const q=G.qs[G.i];G.pick=norm(v)===norm(q.t[0])?1:0;if(G.pick){G.score++;S.known[q.t[0]]=1;save()}rPlay()},
- evf:k=>{S.ef=k;save();rEvents()},mt:k=>{S.mt=k;save();rSaved()},ewall:()=>{S.ew='';save();rEvents()},gvs:i=>{const k=gkey(GAMES[i]);S.gv=S.gv.includes(k)?S.gv.filter(x=>x!==k):[...S.gv,k];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},evs:i=>{const n=EVENTS[i][0];S.ev=S.ev.includes(n)?S.ev.filter(x=>x!==n):[...S.ev,n];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},
+ spell:()=>{if(G.pick!=null)return;const v=$('#sp').value;if(!v.trim())return;G.typed=v;const q=G.qs[G.i];G.pick=norm(v)===norm(q.t[0])?1:0;if(G.pick){G.score++;S.known[q.t[0]]=1;save();cheer('Correct')}rPlay()},
+ evf:k=>{S.ef=k;save();rEvents()},stepdone:i=>{S.done[S.path+i]=true;save();cheer(pathStats().done===pathStats().n?'Roadmap complete':'Step complete');rHome()},ra:()=>{S.ra=!S.ra;save();rHome()},mvdone:k=>{S.move[k]=true;save();cheer('Checked off');townSheet(cur)},ma:()=>{S.ma=!S.ma;save();townSheet(cur)},cheerx:()=>{$('#cheer').hidden=true},mt:k=>{S.mt=k;save();rSaved()},ewall:()=>{S.ew='';save();rEvents()},gvs:i=>{const k=gkey(GAMES[i]);S.gv=S.gv.includes(k)?S.gv.filter(x=>x!==k):[...S.gv,k];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},evs:i=>{const n=EVENTS[i][0];S.ev=S.ev.includes(n)?S.ev.filter(x=>x!==n):[...S.ev,n];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},
  daily:()=>{mkQuiz(shuffle(ALL,seeded(day())).slice(0,5),ALL,'daily');rPlay();$('#play').scrollIntoView({block:'start'})},
- ans:j=>{if(G.pick!=null)return;G.pick=+j;const q=G.qs[G.i];if(q.opts[G.pick]===q.t){G.score++;(G.kind==='ttriv'?S.tk:S.known)[q.t[0]]=1;save()}rPlay()},
+ ans:j=>{if(G.pick!=null)return;G.pick=+j;const q=G.qs[G.i];if(q.opts[G.pick]===q.t){G.score++;(G.kind==='ttriv'?S.tk:S.known)[q.t[0]]=1;save();cheer('Correct')}rPlay()},
  next:()=>{G.i++;G.pick=null;G.typed='';if(G.i>=G.qs.length){finish();rAcademy()}else rPlay()},
  math:()=>{mkMath();rPlay();$('#play').scrollIntoView({block:'start'})},
- mcheck:()=>{const v=parseFloat($('#m-ans').value);if(isNaN(v))return;G.val=v;G.res=Math.abs(v-G.q.ans)<=Math.max(1,Math.abs(G.q.ans)*.005);if(G.res){S.math++;save()}rAcademy()},
+ mcheck:()=>{const v=parseFloat($('#m-ans').value);if(isNaN(v))return;G.val=v;G.res=Math.abs(v-G.q.ans)<=Math.max(1,Math.abs(G.q.ans)*.005);if(G.res){S.math++;save();cheer('Correct')}rAcademy()},
  quit:()=>{G=null;rAcademy()},
  addhome:()=>{const n=$('#h-name').value.trim(),u=$('#h-url').value.trim(),m=$('#h-msg');if(!/^https:\/\/\S+\.\S+/.test(u)){m.textContent='Enter a full link that starts with https://';return}S.homes.push({n:n||'Saved home',u});save();rMy();$('#h-msg').textContent='Saved.'},
  rmhome:i=>{S.homes.splice(+i,1);save();rMy()},
@@ -1002,7 +1044,7 @@ const A={
  reset2:()=>{S=JSON.parse(JSON.stringify(DEF));G=null;save();show('my360');$('#resetmsg').textContent='Erased.'}
 };
 document.addEventListener('click',e=>{if(e.target.id==='sheet')return closeSheet();const el=e.target.closest('[data-a]');if(!el)return;const[v,...r]=el.dataset.a.split(':');A[v]&&A[v](r.length?r.join(':'):undefined)});
-document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;const[v,k]=c.split(':');if(v==='step'){S.done[S.path+k]=e.target.checked;save();rHome()}else{S[v==='mv'?'move':'sea'][k]=e.target.checked;save()}});
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;const[v,k]=c.split(':');if(e.target.checked)cheer(v==='step'?'Step complete':'Checked off');if(v==='step'){S.done[S.path+k]=e.target.checked;save();rHome()}else{S[v==='mv'?'move':'sea'][k]=e.target.checked;save();if(v==='mv')townSheet(cur)}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.classList.contains('calc')){const k=t.id.slice(2);if(k==='cty'){S.calc.cty=t.value;S.calc.mr=+t.value;$('#c-mr').value=t.value}else S.calc[k]=Math.max(0,parseFloat(t.value)||0);if(k==='r')S.calc.ru=1;if(k==='y'&&!S.calc.ru){S.calc.r=avgRate(t.value);$('#c-r').value=S.calc.r}save();calc()}
  else if(t.id==='q'){Q=t.value;rTowns()}
@@ -1013,7 +1055,7 @@ document.addEventListener('input',e=>{const t=e.target;
  else if(t.id&&t.id.startsWith('a-'))prev()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sp'){e.preventDefault();A.spell()}if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==tab)show(h,true)});
-function start(d){try{merge(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}merge(d);migrate();calc();show(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home',true)}
+function start(d){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&!o.v){o.done={};o.move={};o.v=2}merge(o)}catch(e){}merge(d);migrate();calc();show(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home',true)}
 /* Standalone hosting only (not inside Claude): offline support and the install tip. */
 try{const hosted=location.protocol==='https:'&&!/claude/i.test(location.hostname)&&!window.claude,alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(hosted&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(hosted&&!alone)document.getElementById('installtip').hidden=false}catch(e){}
 try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>S)}catch(e){}
