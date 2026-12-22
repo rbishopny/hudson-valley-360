@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lnk{background:none;border:0;padding:0;color:var(--river);font-weight:600;text-decoration:underline;cursor:pointer}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
 .chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
-section[hidden]{display:none}
+[hidden]{display:none!important}
 #events,#season{scroll-margin-top:90px}
 </style>
 </head>
@@ -208,11 +208,12 @@ ul.plain{margin:0;padding-left:18px}
 </style>
 <section id="v-tools" hidden><div class="wrap stack pad">
   <div><p class="eye">Run the numbers</p><h2>What it really costs</h2>
-  <p class="mute">Three calculators that share your figures. Fields marked "example" are placeholders. Replace them with your own quotes.</p></div>
+  <p class="mute">Pick one of the three calculators below. Change any number and the result updates as you type.</p></div>
   <div class="seg" role="group" aria-label="Calculator">
     <button data-a="tsel:pay">Monthly cost</button><button data-a="tsel:close">Cash to close</button><button data-a="tsel:net">Seller net</button>
   </div>
 
+  <p class="sm" id="toolhelp"></p>
   <div id="t-pay" class="stack">
     <div class="card fgrid">
       <label class="field">Home price ($)<input id="c-p" class="calc" type="number" inputmode="decimal" min="0" step="1000"></label>
@@ -255,6 +256,8 @@ ul.plain{margin:0;padding-left:18px}
     <div class="out"><p class="sm">Estimated net proceeds</p><p class="big" id="o-net"></p><ul class="leg" id="o-netleg" style="margin-top:10px"></ul></div>
     <p class="sm mute">New York State transfer tax is figured at $2 per $500 of price. Broker compensation is not set by law and is fully negotiable. Estimate only; it leaves out tax adjustments, liens and any local transfer tax.</p>
   </div>
+  <div class="card stack" id="numex"></div>
+  <p class="sm mute">Fields marked "example" are placeholders. Replace them with your own quotes. For more practice, open Crunch the Numbers in the Academy.</p>
 </div></section>
 
 <!-- ================= ACADEMY ================= -->
@@ -842,8 +845,10 @@ function townSheet(i){cur=i;const t=TOWNS[i],g=GUIDE[t.n],C=COUNTY[t.c],sv=S.tow
 /* ---------- tools ---------- */
 const pmt=(P,r,n)=>{const m=r/1200;return m?P*m/(1-Math.pow(1+m,-n*12)):P/(n*12)};
 function rTools(){
+ $('#toolhelp').innerHTML={pay:'<b>Monthly cost</b> answers: if I buy at this price, what do I pay each month? It adds loan payment, property taxes, insurance, PMI and HOA.',close:'<b>Cash to close</b> answers: how much money do I need on closing day? It adds your down payment to taxes and fees. It uses the price and down payment from Monthly cost.',net:'<b>Seller net</b> answers: if I sell at this price, what do I walk away with? It subtracts your mortgage payoff, transfer tax, broker compensation and fees.'}[S.tool];
  for(const k of['pay','close','net']){$('#t-'+k).hidden=S.tool!==k;$(`[data-a="tsel:${k}"]`).setAttribute('aria-pressed',S.tool===k)}
  for(const k in S.calc){const e=$('#c-'+k);if(e&&document.activeElement!==e)e.value=S.calc[k]}
+ rNumEx();
  $('#ratenote').textContent=`Freddie Mac U.S. average, ${RATE.asof}: ${RATE.r30}% (30-year), ${RATE.r15}% (15-year)`;
  calc();
 }
@@ -883,13 +888,16 @@ function rAcademy(){
  $('#actpanel').innerHTML=h;rPlay();
 }
 function mkQuiz(terms,pool,kind,lvl){G={kind,lvl,i:0,score:0,pick:null,typed:'',qs:terms.map((t,i)=>({t,mode:kind==='daily'?i%2:lvl,opts:shuffle([t,...shuffle(pool.filter(x=>x!==t)).slice(0,3)])}))}}
-function mkMath(){const r=(a,b,s)=>a+s*Math.floor(Math.random()*((b-a)/s+1));const k=Math.floor(Math.random()*5);let q;
+function mathQ(){const r=(a,b,s)=>a+s*Math.floor(Math.random()*((b-a)/s+1));const k=Math.floor(Math.random()*5);let q;
  if(k===0){const p=r(250000,800000,25000),d=[3.5,5,10,20][r(0,3,1)];q={text:`A home costs ${usd(p)}. How many dollars is a ${d}% down payment?`,ans:p*d/100,why:`${usd(p)} × ${d}% = ${usd(p*d/100)}`,u:'$'}}
  else if(k===1){const v=r(300000,700000,50000),l=v*[0.8,0.9,0.75,0.95][r(0,3,1)];q={text:`A ${usd(l)} loan on a home valued at ${usd(v)}. What is the loan-to-value, in percent?`,ans:l/v*100,why:`${usd(l)} ÷ ${usd(v)} = ${(l/v*100).toFixed(0)}%`,u:'%'}}
  else if(k===2){const t=r(6000,18000,600);q={text:`Property taxes are ${usd(t)} a year. How much is that per month?`,ans:t/12,why:`${usd(t)} ÷ 12 = ${usd(t/12)}`,u:'$'}}
  else if(k===3){const s=r(1200,3000,100),pp=r(180,320,10);q={text:`A ${s.toLocaleString()} sq ft home sells for ${usd(s*pp)}. What is the price per square foot?`,ans:pp,why:`${usd(s*pp)} ÷ ${s.toLocaleString()} = ${usd(pp)}`,u:'$'}}
  else{const p=r(300000,900000,50000);q={text:`New York State transfer tax is $2 per $500 of price. How much is it on a ${usd(p)} sale?`,ans:p/250,why:`${usd(p)} ÷ 500 × $2 = ${usd(p/250)}`,u:'$'}}
- G={kind:'math',q,res:null}}
+ return q}
+function mkMath(){G={kind:'math',q:mathQ(),res:null}}
+let NX=null;
+function rNumEx(){if(!NX)NX={q:mathQ(),res:null,val:''};const d=NX.res!=null;$('#numex').innerHTML=`<div><p class="eye">Practice</p><h3>Try one yourself</h3></div><p>${NX.q.text}</p><label class="field">Your answer (${NX.q.u})<input id="nx-ans" type="number" inputmode="decimal" step="any" ${d?'disabled':''} value="${NX.val}"></label>${d?`<p><b style="color:var(--${NX.res?'ok':'red'})">${NX.res?'Correct.':'Not quite.'}</b> ${NX.q.why}</p><div class="row"><button class="btn" data-a="nxnext">Next problem</button><span class="sm mute">${S.math} solved</span></div>`:'<div class="row"><button class="btn" data-a="nxcheck">Check my answer</button><button class="btn o" data-a="nxnext">Skip</button></div>'}`}
 const flipCard=(front,back,on,sub,tall)=>`<button class="flash${on?' on':''}${tall?' tall':''}" data-a="flip" aria-label="Flip card"><span class="fc"><span class="f"><b>${front}</b>${sub||''}<small>Tap to flip</small></span><span class="bk">${back}</span></span></button>`;
 function rPlay(){
  const el=$('#play');if(!G){el.hidden=true;return}el.hidden=false;let h='';
@@ -951,7 +959,7 @@ function openSheet(h){$('#sheetbody').innerHTML=h;$('#sheet').hidden=false;$('#s
 function closeSheet(){$('#sheet').hidden=true;$('#sheetbody').innerHTML='';R[tab]()}
 function finish(){if(G.kind==='ttriv'){S.tq=Math.max(S.tq||0,G.score)}else if(G.kind==='daily'){if(S.daily.d!==day()){S.daily={d:day(),streak:S.daily.d===day(-1)?(S.daily.streak||0)+1:1}}}else{const a=S.lv[G.kind]=S.lv[G.kind]||[0,0,0,0];a[G.lvl]=Math.max(a[G.lvl]||0,G.score)}save()}
 const A={
- tab:t=>show(t),events:()=>{if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#sheetbody').innerHTML=''}show('my360');const e=$('#events');e&&e.scrollIntoView({block:'start'})},jump:id=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},learn:k=>{S.act=k;G=null;save();show('academy')},hguide:()=>{gt='who';townSheet(S.ht)},
+ tab:t=>show(t),nxcheck:()=>{const v=parseFloat($('#nx-ans').value);if(isNaN(v))return;NX.val=v;NX.res=Math.abs(v-NX.q.ans)<=Math.max(1,Math.abs(NX.q.ans)*.005);if(NX.res){S.math++;save()}rNumEx()},nxnext:()=>{NX=null;rNumEx()},events:()=>{if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#sheetbody').innerHTML=''}show('my360');const e=$('#events');e&&e.scrollIntoView({block:'start'})},jump:id=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},learn:k=>{S.act=k;G=null;save();show('academy')},hguide:()=>{gt='who';townSheet(S.ht)},
  path:k=>{S.path=k;save();rHome()},
  repath:()=>{S.path=null;save();rHome()},
  tool:k=>{S.tool=k;save();show('tools')},tsel:k=>{S.tool=k;save();rTools()},
