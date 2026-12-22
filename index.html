@@ -121,43 +121,49 @@ ul.plain{margin:0;padding-left:18px}
 
 <!-- ================= HOMES ================= -->
 <style>
-.big{display:flex;flex-direction:column;gap:10px}.big .btn{min-height:52px;font-size:1.02rem}
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.acc>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary span{display:flex;flex-direction:column}.acc>summary small{font-weight:400;color:var(--mute);font-size:.84rem}
+.acc>summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--red);font-size:1.2rem;font-weight:400}
+.acc[open]>summary::after{content:"\2212"}
+.accb{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.ll{display:flex;flex-direction:column}
+.ll a,.ll button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;text-align:left;cursor:pointer;width:100%}
+.ll a::after{content:"\2197";color:var(--red)}.ll button::after{content:"\203A";color:var(--red);font-size:1.3rem}
+.big .btn{min-height:54px;font-size:1.05rem;width:100%}
 </style>
 <section id="v-homes" hidden><div class="wrap stack pad">
   <div><p class="eye">Real estate &amp; homeownership</p><h2>Find a home in the Valley</h2>
-  <p class="mute">Search listings through Rick's home search, then come back to save the ones you like and run the numbers.</p></div>
-  <div class="card stack">
-    <h3>Search homes for sale</h3>
-    <div class="big">
-      <a class="btn" href="https://hvrealtyteam.idxbroker.com/idx/search/basic" target="_blank" rel="noopener">Open Rick's home search ↗</a>
-      <a class="btn o" href="https://mls-client.com/180998B7" target="_blank" rel="noopener">MLS search app ↗</a>
-      <a class="btn o" href="https://hvrealtyteam.com/hudson-valley" target="_blank" rel="noopener">Homes and towns on HVRealtyTeam.com ↗</a>
-    </div>
-    <p class="sm mute">Listings open on Rick's existing search pages in a new tab. Hudson Valley 360 does not copy or display MLS listing data.</p>
+  <p class="mute">Search listings, then come back to save the ones you like and run the numbers.</p></div>
+  <div class="big stack">
+    <a class="btn" href="https://hvrealtyteam.idxbroker.com/idx/search/basic" target="_blank" rel="noopener">Search homes for sale ↗</a>
+    <p class="sm mute">Opens Rick's home search in a new tab. Prefer an app? <a href="https://mls-client.com/180998B7" target="_blank" rel="noopener">Use the MLS search app</a>.</p>
   </div>
-  <div class="card stack">
-    <h3>Start from a town</h3>
+  <details class="acc"><summary><span>Start from a town<small>Jump to homes and the guide for one place</small></span></summary><div class="accb">
     <label class="field">Town<select id="hometown"></select></label>
-    <div class="row"><a class="btn" id="homego" href="#" target="_blank" rel="noopener"></a><button class="btn o" id="homeguide" data-a="hguide">Resident guide</button></div>
-  </div>
-  <div class="two">
-    <div class="card stack"><h3>Found one you like?</h3><p class="sm mute">Copy the listing's link and keep it in My 360 beside your notes. Then check what it would cost each month.</p>
-      <div class="row"><button class="btn s" data-a="tab:my360">Save a home link</button><button class="btn o s" data-a="tool:pay">Monthly cost</button><button class="btn o s" data-a="tool:close">Cash to close</button></div></div>
-    <div class="card stack"><h3>Thinking of selling?</h3><p class="sm mute">Ask for a valuation, estimate what you would net, or read the seller's guide first.</p>
-      <div class="row"><a class="btn s" href="https://hvrealtyteam.idxbroker.com/idx/homevaluation" target="_blank" rel="noopener">Request a valuation ↗</a><button class="btn o s" data-a="tool:net">Seller net</button><a class="btn o s" href="https://hvrealtyteam.com/the-hudson-valley-transition" target="_blank" rel="noopener">Seller's academy ↗</a></div></div>
-  </div>
-  <div class="card stack"><div><h3>The Real Estate Playbook</h3><p class="sm mute">Pick the guide that fits your situation.</p></div>
-    <div class="row">
-      <a class="btn o s" href="https://hvrealtyteam.com/the-playbook-1" target="_blank" rel="noopener">First-time buyers ↗</a>
-      <a class="btn o s" href="https://hvrealtyteam.com/down-payment-resource" target="_blank" rel="noopener">Down payment resources ↗</a>
-      <a class="btn o s" href="https://hvrealtyteam.com/real-estate-investments" target="_blank" rel="noopener">Investment properties ↗</a>
-      <a class="btn o s" href="https://hvrealtyteam.com/moving-to-the-hudson-valley" target="_blank" rel="noopener">Moving to the Hudson Valley ↗</a>
-      <a class="btn o s" href="https://hvrealtyteam.com/relocating-in-retirement" target="_blank" rel="noopener">Retirement move ↗</a>
-      <a class="btn o s" href="https://hvrealtyteam.com/florida" target="_blank" rel="noopener">Florida relocation ↗</a>
-    </div></div>
-  <div class="card stack rick"><div class="row" style="flex-wrap:nowrap;gap:14px"><img class="head" src="rick.jpg" alt="Richard Bishop" width="88" height="88" style="width:64px;height:64px"><div><h3>Work with Rick</h3><p class="sm mute">Richard Bishop · NYS Licensed Real Estate Salesperson · Briante Realty Group, LLC</p></div></div>
-    <div class="row"><button class="btn s" data-a="ask">Ask Rick about a home</button><span class="sm">Cell <a href="tel:+19142042546">914-204-2546</a></span></div></div>
-  <p class="sm mute">Where applicable, a written buyer agreement is needed before touring with an MLS participant working with you. Broker compensation is negotiable. <a href="https://dos.ny.gov/system/files/documents/2025/03/nys-housing-and-anti-discrimination-notice_02.2025.pdf" target="_blank" rel="noopener">NYS Fair Housing &amp; Anti-Discrimination Notice</a> · Equal Housing Opportunity.</p>
+    <div class="row"><a class="btn s" id="homego" href="#" target="_blank" rel="noopener"></a><button class="btn o s" id="homeguide" data-a="hguide">Resident guide</button></div>
+  </div></details>
+  <details class="acc"><summary><span>Found one you like?<small>Save it and see what it costs</small></span></summary><div class="accb"><div class="ll">
+    <button data-a="tab:my360">Save a home link in My 360</button>
+    <button data-a="tool:pay">Estimate the monthly cost</button>
+    <button data-a="tool:close">Estimate cash to close</button>
+  </div></div></details>
+  <details class="acc"><summary><span>Thinking of selling?<small>Valuation, net proceeds and the seller's guide</small></span></summary><div class="accb"><div class="ll">
+    <a href="https://hvrealtyteam.idxbroker.com/idx/homevaluation" target="_blank" rel="noopener">Request a valuation</a>
+    <button data-a="tool:net">Estimate your net proceeds</button>
+    <a href="https://hvrealtyteam.com/the-hudson-valley-transition" target="_blank" rel="noopener">Read the seller's academy</a>
+  </div></div></details>
+  <details class="acc"><summary><span>Guides for your situation<small>Six playbooks from Rick</small></span></summary><div class="accb"><div class="ll">
+    <a href="https://hvrealtyteam.com/the-playbook-1" target="_blank" rel="noopener">First-time buyers</a>
+    <a href="https://hvrealtyteam.com/down-payment-resource" target="_blank" rel="noopener">Down payment resources</a>
+    <a href="https://hvrealtyteam.com/real-estate-investments" target="_blank" rel="noopener">Investment properties</a>
+    <a href="https://hvrealtyteam.com/moving-to-the-hudson-valley" target="_blank" rel="noopener">Moving to the Hudson Valley</a>
+    <a href="https://hvrealtyteam.com/relocating-in-retirement" target="_blank" rel="noopener">Retirement move</a>
+    <a href="https://hvrealtyteam.com/florida" target="_blank" rel="noopener">Florida relocation</a>
+  </div></div></details>
+  <div class="card rick"><div class="row" style="flex-wrap:nowrap;gap:14px"><img class="head" src="rick.jpg" alt="Richard Bishop" width="88" height="88" style="width:56px;height:56px"><div style="flex:1"><h3>Work with Rick</h3><p class="sm mute">Richard Bishop · Briante Realty Group, LLC</p></div><button class="btn s" data-a="ask">Ask Rick</button></div></div>
+  <p class="sm mute">Hudson Valley 360 does not copy or display MLS listing data. Where applicable, a written buyer agreement is needed before touring with an MLS participant working with you. Broker compensation is negotiable. <a href="https://dos.ny.gov/system/files/documents/2025/03/nys-housing-and-anti-discrimination-notice_02.2025.pdf" target="_blank" rel="noopener">NYS Fair Housing &amp; Anti-Discrimination Notice</a> · Equal Housing Opportunity.</p>
 </div></section>
 
 <!-- ================= TOWNS ================= -->
@@ -180,7 +186,7 @@ ul.plain{margin:0;padding-left:18px}
   <p class="mute">Filter by physical features, save the ones you like and keep your own visit notes.</p></div>
   <label class="field">Search towns<input id="q" type="search" placeholder="Beacon, Carmel, Kingston…" autocomplete="off"></label>
   <div class="scroller" id="f-cty" role="group" aria-label="County"></div>
-  <div class="scroller" id="f-feat" role="group" aria-label="Features"></div>
+  <details class="acc"><summary><span>Filter by what's there<small id="featsum">Train, riverfront, trails and more</small></span></summary><div class="accb"><div class="scroller" id="f-feat" role="group" aria-label="Features"></div></div></details>
   <p class="sm mute" id="tcount"></p>
   <div class="tgrid" id="tlist"></div>
   <p class="sm mute">Filters use physical features only. Community descriptions are informational, not assessments of suitability. Review official school, tax, accessibility and transportation resources independently.</p>
@@ -293,13 +299,12 @@ ul.plain{margin:0;padding-left:18px}
   <div class="acts" id="acts" role="group" aria-label="Choose an academy activity"></div>
   <div class="card stack" id="play" hidden></div>
   <div class="stack" id="actpanel"></div>
-  <div class="card stack"><h3>Go deeper with Rick's guides</h3>
-    <div class="row">
-      <a class="btn o s" href="https://hvrealtyteam.com/1st-time-buyers-course" target="_blank" rel="noopener">First-time buyer course ↗</a>
-      <a class="btn o s" href="https://hvrealtyteam.com/the-hudson-valley-transition" target="_blank" rel="noopener">Buyer &amp; Seller Academy ↗</a>
-      <a class="btn o s" href="https://hvrealtyteam.com/the-playbook" target="_blank" rel="noopener">Real Estate Playbook ↗</a>
-      <a class="btn o s" href="https://hvrealtyteam.com/real-estate-investing" target="_blank" rel="noopener">Investing ↗</a>
-    </div></div>
+  <details class="acc"><summary><span>Go deeper with Rick's guides<small>Courses and playbooks</small></span></summary><div class="accb"><div class="ll">
+      <a href="https://hvrealtyteam.com/1st-time-buyers-course" target="_blank" rel="noopener">First-time buyer course</a>
+      <a href="https://hvrealtyteam.com/the-hudson-valley-transition" target="_blank" rel="noopener">Buyer &amp; Seller Academy</a>
+      <a href="https://hvrealtyteam.com/the-playbook" target="_blank" rel="noopener">Real Estate Playbook</a>
+      <a href="https://hvrealtyteam.com/real-estate-investing" target="_blank" rel="noopener">Investing</a>
+    </div></div></details>
   <p class="sm mute">Your progress is saved in this browser. Definitions are simplified for learning. Consult your attorney, lender or another qualified professional about your own transaction.</p>
 </div></section>
 
@@ -718,7 +723,7 @@ const iso=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const upcoming=()=>{const today=iso();return EVENTS.map((e,i)=>[e,i]).filter(([e])=>e[5]>=today).sort((a,b)=>(a[0][4]>today?a[0][4]:today).localeCompare(b[0][4]>today?b[0][4]:today)||a[0][5].localeCompare(b[0][5]))};
 const links=a=>a.map(x=>`<a class="btn o s" href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('');
-const linkRow=(h,a)=>a.length?`<div><p class="sm" style="font-weight:700;margin-bottom:6px">${h}</p><div class="row">${links(a)}</div></div>`:'';
+const linkRow=(h,a)=>a.length?`<details class="acc"><summary><span>${h}<small>${a.length} ${a.length===1?'link':'links'}</small></span></summary><div class="accb"><div class="ll">${a.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}</div></div></details>`:'';
 function evCard([e,i]){const on=e[4]<=iso(),d=new Date(e[4]+'T12:00');return`<article class="ev"><div class="dt">${on?'<span>On</span><b>now</b>':`<span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b>`}</div><div><p class="eye">${e[1]} · ${e[2]}, ${e[3]} County</p><h3>${e[0]}</h3><p class="sm"><b>${e[6]}</b> · ${e[7]}</p><p class="sm mute">${e[8]} Confirm dates and times before you go. Source: ${e[10]}.</p><p class="sm"><a href="${e[9]}" target="_blank" rel="noopener">Event details ↗</a></p></div><button class="heart" aria-pressed="${S.ev.includes(e[0])}" aria-label="Save ${esc(e[0])}" data-a="evs:${i}">♥</button></article>`}
 const sportsFor=t=>[...(SPORTS.town[t.n]||[]),...(t.c==='W'||t.c==='P'?SPORTS.one:t.c==='D'?[...SPORTS.nine,SPORTS.one[0]]:SPORTS.nine)];
 const artsFor=t=>[...ARTS.filter(a=>a[3]===t.n),...ARTS.filter(a=>a[2]===t.c&&a[3]!==t.n),...ARTS.filter(a=>a[2]==='*')];
@@ -801,6 +806,7 @@ function homeGo(){const t=TOWNS[S.ht],a=$('#homego');a.href=t.g?SITE+t.g:'https:
 function rTowns(){
  $('#f-cty').innerHTML=['all',...Object.keys(CTY)].map(k=>`<button class="chip" aria-pressed="${S.f.cty===k}" data-a="cty:${k}">${k==='all'?'All counties':CTY[k]}</button>`).join('');
  $('#f-feat').innerHTML=Object.keys(FEAT).map(k=>`<button class="chip" aria-pressed="${S.f.feat.includes(k)}" data-a="feat:${k}">${FEAT[k]}</button>`).join('');
+ $('#featsum').textContent=S.f.feat.length?S.f.feat.map(f=>FEAT[f]).join(', '):'Train, riverfront, trails and more';
  const q=Q.trim().toLowerCase();
  const list=TOWNS.map((t,i)=>[t,i]).filter(([t])=>(S.f.cty==='all'||t.c===S.f.cty)&&S.f.feat.every(f=>t.f.includes(f))&&(!q||(t.n+' '+GUIDE[t.n].m+' '+GUIDE[t.n].s).toLowerCase().includes(q)));
  $('#tcount').textContent=list.length+(list.length===1?' town':' towns')+(S.f.feat.length?' with '+S.f.feat.map(f=>FEAT[f].toLowerCase()).join(' + '):'');
@@ -827,8 +833,8 @@ function townSheet(i){cur=i;const t=TOWNS[i],g=GUIDE[t.n],C=COUNTY[t.c],sv=S.tow
  else b=`<div class="card stack"><div><h3>Before closing or moving</h3><p class="sm mute">A practical list to discuss with the seller and your transaction professionals.</p></div><div>${MOVE.map((m,j)=>`<label class="tick"><input type="checkbox" id="mv${j}" data-c="mv:${i}-${j}" ${S.move[i+'-'+j]?'checked':''}><span><b>${m[0]}</b><br><span class="sm mute">${m[1]}</span></span></label>`).join('')}</div><p class="sm mute">Your checked items are stored in this browser. Share documents with your attorney or qualified professional as appropriate.</p></div>`;
  openSheet(`<div><p class="eye">${CTY[t.c]} County</p><h2>${t.n}</h2><p class="mute">${t.b}</p><p class="sm" style="margin-top:6px"><b>Municipality:</b> ${g.m}${t.rail?' · <b>Rail:</b> '+t.rail:''}</p></div>
  <p class="start"><b>Start here</b><br>${g.s}</p>
- <div class="row"><button class="btn s" data-a="save:${i}">${sv?'Saved ♥':'Save town'}</button><a class="btn o s" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.n.split(' / ')[0]+', New York')}" target="_blank" rel="noopener">View map ↗</a>${t.g?`<a class="btn o s" href="${SITE+t.g}" target="_blank" rel="noopener">Full town guide ↗</a>`:''}<button class="btn o s" data-a="ask:${i}">Ask Rick</button></div>
- <label class="field">My visit notes<textarea id="note" data-note="${esc(t.n)}" rows="2" placeholder="What did you notice? Parking, noise, the walk to the train…">${esc(S.notes[t.n]||'')}</textarea></label>
+ <div class="row"><button class="btn s" data-a="save:${i}">${sv?'Saved ♥':'Save town'}</button><button class="btn o s" data-a="ask:${i}">Ask Rick</button></div>
+ <details class="acc"${S.notes[t.n]?' open':''}><summary><span>Map, full guide and my notes</span></summary><div class="accb"><div class="ll"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.n.split(' / ')[0]+', New York')}" target="_blank" rel="noopener">View on the map</a>${t.g?`<a href="${SITE+t.g}" target="_blank" rel="noopener">Full town guide on HVRealtyTeam.com</a>`:''}</div><label class="field">My visit notes<textarea id="note" data-note="${esc(t.n)}" rows="2" placeholder="What did you notice? Parking, noise, the walk to the train…">${esc(S.notes[t.n]||'')}</textarea></label></div></details>
  <div class="seg five" role="group" aria-label="Resident guide sections">${[['who','Who to call'],['paper','Paperwork'],['home','Services'],['move','Move-in'],['events','Events']].map(x=>`<button aria-pressed="${gt===x[0]}" data-a="gtab:${x[0]}">${x[1]}</button>`).join('')}</div>
  ${b}
  <p class="sm mute">Sources: linked municipal and county offices, NY State agencies, provider websites and county hauler directories. Reviewed December 20, 2026. Contacts and service arrangements may change. Informational, not an assessment of suitability. For immediate danger, call 911.</p>`)}
