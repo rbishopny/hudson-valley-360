@@ -285,8 +285,9 @@ ul.plain{margin:0;padding-left:18px}
 .letters i{font:700 1rem/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;min-width:22px;padding:8px 4px;border-radius:5px;text-align:center;color:#fff}
 .letters .ok{background:var(--ok)}.letters .no{background:var(--red)}
 .ev{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);position:relative;padding-right:46px}
-.ev .dt{flex:none;width:52px;height:56px;border-radius:8px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ev .dt,.srow .dt{flex:none;width:52px;height:56px;border-radius:8px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .ev .dt b{font-size:1.25rem;line-height:1.1;letter-spacing:0}
+.saved{border:2px solid var(--ink);border-top:6px solid var(--red)}.srow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.srow>div:nth-child(2){flex:1;min-width:0}.srow .x2{border:1px solid var(--line);background:var(--card);border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--mute);font-size:1rem;flex:none}
 .ev h3{font-family:var(--body);font-size:1rem;font-weight:700}.ev .heart{top:12px;right:0}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
@@ -320,11 +321,11 @@ ul.plain{margin:0;padding-left:18px}
 .list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
 </style>
 <section id="v-my360" hidden><div class="wrap stack pad">
-  <div><p class="eye">Your Hudson Valley</p><h2>My 360</h2><p class="mute">Your plan, towns, links and learning in one place.</p></div>
-  <div class="tiles" id="tiles"></div>
+  <div><p class="eye">Your Hudson Valley</p><h2>My 360</h2><p class="mute">Your saved events and games, then your plan, towns and links.</p></div>
+  <div class="card stack saved" id="mysaved"></div>
   <div class="card stack" id="events"></div>
+  <div class="tiles" id="tiles"></div>
   <div class="card stack"><h3>Saved towns</h3><ul class="list" id="mytowns"></ul></div>
-  <div class="card stack"><h3>Saved events</h3><ul class="list" id="myevents"></ul></div>
   <div class="card stack"><h3>Saved home links</h3><p class="sm mute">Paste a listing link from your home search. Only the link is kept; no MLS data is copied.</p>
     <div class="fgrid"><label class="field">Name<input id="h-name" type="text" placeholder="House near Beacon" maxlength="60"></label><label class="field">Listing link<input id="h-url" type="url" placeholder="https://…"></label></div>
     <div class="row"><button class="btn s" data-a="addhome">Save link</button><a class="btn o s" href="https://hvrealtyteam.idxbroker.com/idx/search/basic" target="_blank" rel="noopener">Search homes ↗</a><span class="sm" id="h-msg" role="status"></span></div>
@@ -558,7 +559,7 @@ const SEASONS=[
 const RATE={r30:7.15,r15:6.55,asof:'December 17, 2026'};
 const avgRate=y=>+y===15?RATE.r15:RATE.r30;
 const KEY='hv360.v1';
-const DEF={path:null,done:{},towns:[],notes:{},homes:[],known:{},best:{},daily:{d:'',streak:0},math:0,sea:{},move:{},lv:{},tk:{},tq:0,ev:[],ef:'All',gt:-1,act:'vocab',ht:0,tool:'pay',topic:'buy',f:{cty:'all',feat:[]},
+const DEF={path:null,done:{},towns:[],notes:{},homes:[],known:{},best:{},daily:{d:'',streak:0},math:0,sea:{},move:{},lv:{},tk:{},tq:0,ev:[],gv:[],ew:'',ef:'All',gt:-1,act:'vocab',ht:0,tool:'pay',topic:'buy',f:{cty:'all',feat:[]},
  calc:{p:450000,dn:20,r:RATE.r30,ru:0,y:30,tx:10800,ins:1800,hoa:0,pmi:0.5,cty:'0.8',mr:0.8,len:2500,ttl:2800,att:1500,insp:650,pre:4000,ltt:0,sp:500000,pay:180000,com:0,satt:1500,rep:0,oth:0}};
 let S=JSON.parse(JSON.stringify(DEF)),G=null,Q='';
 function merge(d){if(!d||typeof d!=='object')return;for(const k in DEF)if(d[k]!==undefined&&d[k]!==null)S[k]=(DEF[k]&&typeof DEF[k]==='object'&&!Array.isArray(DEF[k]))?Object.assign({},DEF[k],d[k]):d[k]}
@@ -775,23 +776,37 @@ const GAMES=[
 const SCHOOLS={'Beacon':['Beacon'],'Cold Spring':['Haldane'],'Rhinebeck':['Rhinebeck'],'New Paltz':['New Paltz'],'Fishkill':['John Jay East Fishkill'],'Carmel':['Carmel'],'Highland':['Highland'],'Kingston':['Kingston'],'Poughkeepsie':['Poughkeepsie','Spackenkill'],'Warwick':['Warwick'],'Peekskill':['Peekskill'],'Pawling':['Pawling'],'Brewster / Southeast':['Brewster'],'East Fishkill':['John Jay East Fishkill'],'LaGrange':['Arlington'],'Mahopac':['Mahopac'],'Millbrook':['Millbrook'],'Pleasant Valley':['Arlington'],'Red Hook':['Red Hook'],'Wappingers Falls':['Roy C. Ketcham'],'Yorktown':['Yorktown','Lakeland'],'Somers':['Somers'],'Bedford & Katonah':['John Jay Cross River','Fox Lane'],'Marlboro':['Marlboro'],'Cornwall':['Cornwall']};
 const gamesUp=()=>{const t=iso();return GAMES.filter(g=>g[0]>=t)};
 const gamesFor=t=>{const names=t.n.split(/ \/ | & /),sc=SCHOOLS[t.n]||[];return gamesUp().filter(g=>names.includes(g[3])||sc.some(s=>g[2].includes(s)))};
-function gameCard(g){const d=new Date(g[0]+'T12:00');return`<article class="ev" style="padding-right:0"><div class="dt"><span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b></div><div><p class="eye">${g[1]} · ${g[3]}, ${g[4]} County</p><h3>${g[2]}</h3><p class="sm"><b>${g[5]}</b></p><p class="sm mute">Source: ${g[7]}. Confirm with the host school before you go.</p><p class="sm"><a href="${g[6]}" target="_blank" rel="noopener">Game details ↗</a></p></div></article>`}
-function sportsPanel(){const t=S.gt>=0?TOWNS[S.gt]:null,list=t?gamesFor(t):gamesUp();
- return`<div class="stack" style="padding-top:4px"><label class="field">Show games for<select id="gtown"><option value="-1">All listed schools</option>${TOWNS.map((x,i)=>`<option value="${i}" ${S.gt===i?'selected':''}>${x.n} (${(SCHOOLS[x.n]||[]).join(', ')})</option>`).join('')}</select></label>
- <p class="sm mute">${list.length} upcoming ${list.length===1?'game':'games'} · listings reviewed ${GAMES_REVIEWED}</p><div>${list.length?list.map(gameCard).join(''):'<p class="sm mute">No listed games for these schools right now. The live schedules below have the full season.</p>'}</div>
+const gkey=g=>g[0]+'|'+g[2];
+function gameCard(g){const d=new Date(g[0]+'T12:00');return`<article class="ev"><div class="dt"><span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b></div><div><p class="eye">${g[1]} · ${g[3]}, ${g[4]} County</p><h3>${g[2]}</h3><p class="sm"><b>${g[5]}</b></p><p class="sm mute">Source: ${g[7]}. Confirm with the host school before you go.</p><p class="sm"><a href="${g[6]}" target="_blank" rel="noopener">Game details ↗</a></p></div><button class="heart" aria-pressed="${S.gv.includes(gkey(g))}" aria-label="Save ${esc(g[2])}" data-a="gvs:${GAMES.indexOf(g)}">♥</button></article>`}
+/* Where filter shared by events and games: '' = everywhere, 'c:County' or 't:Town'. */
+const tnames=n=>n.split(/ \/ | & /);
+const whereTowns=()=>{const base=TOWNS.map(t=>t.n),cov=new Set(base.flatMap(tnames));return[...base,...new Set(EVENTS.map(e=>e[2]).filter(n=>!cov.has(n)))].sort()};
+const whereSel=()=>`<label class="field">Where<select id="ewhere"><option value="">All of the Hudson Valley</option><optgroup label="By county">${[...new Set([...Object.values(CTY),...EVENTS.map(e=>e[3])])].map(c=>`<option value="c:${c}" ${S.ew==='c:'+c?'selected':''}>${c} County</option>`).join('')}</optgroup><optgroup label="By town">${whereTowns().map(n=>`<option value="t:${esc(n)}" ${S.ew==='t:'+n?'selected':''}>${n}</option>`).join('')}</optgroup></select></label>`;
+const whereLabel=()=>!S.ew?'the Hudson Valley':S.ew[0]==='c'?S.ew.slice(2)+' County':S.ew.slice(2);
+const evWhere=e=>!S.ew||(S.ew[0]==='c'?e[3]===S.ew.slice(2):tnames(S.ew.slice(2)).includes(e[2]));
+const gamesWhere=()=>{if(!S.ew)return gamesUp();const v=S.ew.slice(2);if(S.ew[0]==='c')return gamesUp().filter(g=>g[4]===v);const t=TOWNS.find(x=>x.n===v);return t?gamesFor(t):gamesUp().filter(g=>g[3]===v)};
+function sportsPanel(){const list=gamesWhere(),t=S.ew[0]==='t'&&TOWNS.find(x=>x.n===S.ew.slice(2)),sc=t&&(SCHOOLS[t.n]||[]).join(', ');
+ return`<div class="stack" style="padding-top:4px"><p class="sm mute">${list.length} upcoming ${list.length===1?'game':'games'} in ${whereLabel()}${sc?' ('+sc+')':''} · listings reviewed ${GAMES_REVIEWED}</p><div>${list.length?list.map(gameCard).join(''):`<p class="sm mute">No listed games for ${whereLabel()} right now. The live schedules below have the full season.${S.ew?' <button class="lnk" data-a="ewall">Show all areas</button>':''}</p>`}</div>
  ${linkRow('Live schedules: Westchester and Putnam · Section One',SPORTS.one)}${linkRow('Live schedules: Dutchess, Ulster and Orange · Section IX',SPORTS.nine)}${linkRow('School pages',Object.values(SPORTS.town).flat())}
  <p class="sm mute">Sports listings are schedules, not a promise of a livestream. Times and venues change; confirm with the host school.</p></div>`}
 
 function rEvents(){
- const up=upcoming(),cats=['All',...new Set(up.map(([e])=>e[1])),'Sports','Saved'];if(!cats.includes(S.ef))S.ef='All';
- const list=up.filter(([e])=>S.ef==='All'||(S.ef==='Saved'?S.ev.includes(e[0]):e[1]===S.ef));
- $('#events').innerHTML=`<div><p class="eye">Hudson Valley happenings</p><h2>If you lived here…</h2><p class="sm mute">${up.length} upcoming ${up.length===1?'event':'events'} · listings reviewed ${EV_REVIEWED}</p></div>
- <div class="scroller" role="group" aria-label="Event type">${cats.map(c=>`<button class="chip" aria-pressed="${S.ef===c}" data-a="evf:${c}">${c}${c==='Saved'?' ('+S.ev.filter(n=>up.some(([e])=>e[0]===n)).length+')':''}</button>`).join('')}</div>
+ const all=upcoming(),up=all.filter(([e])=>evWhere(e)),have=new Set(all.map(([e])=>e[1])),cats=['All','Sports',...['Music','Arts','Theater'].filter(c=>have.has(c)),...[...have].filter(c=>!['Music','Arts','Theater'].includes(c))];if(!cats.includes(S.ef))S.ef='All';
+ const list=up.filter(([e])=>S.ef==='All'||e[1]===S.ef),ng=gamesWhere().length;
+ $('#events').innerHTML=`<div><p class="eye">Hudson Valley happenings</p><h2>If you lived here…</h2><p class="sm mute">${up.length} upcoming ${up.length===1?'event':'events'} and ${ng} ${ng===1?'game':'games'} in ${whereLabel()} · reviewed ${EV_REVIEWED}</p></div>
+ ${whereSel()}
+ <div class="scroller" role="group" aria-label="Event type">${cats.map(c=>`<button class="chip" aria-pressed="${S.ef===c}" data-a="evf:${c}">${c}</button>`).join('')}</div>
  ${S.ef==='Sports'?sportsPanel()
- :`<div>${list.length?list.map(evCard).join(''):`<p class="sm mute" style="padding:12px 0">${S.ef==='Saved'?'Tap the heart on an event to save it.':'No upcoming events are listed right now. Rick\u2019s full calendar has the latest.'}</p>`}</div>
+ :`<div>${list.length?list.map(evCard).join(''):`<p class="sm mute" style="padding:12px 0">No ${S.ef==='All'?'':S.ef.toLowerCase()+' '}events are listed for ${whereLabel()} right now.${S.ew?' <button class="lnk" data-a="ewall">Show all areas</button>':''}</p>`}</div>
  ${linkRow('Concerts, recitals and the arts',ARTS)}
  ${linkRow('More calendars',[...CALS,...Object.values(CCAL).flat()])}`}
- <p class="sm mute">Each town\u2019s resident guide has its own Events tab. Event and game schedules may change; confirm dates, venue, admission and postponements with the organizer. Know an event worth adding? <a href="mailto:rbishop@hvrealtyteam.com?subject=Hudson%20Valley%20event%20suggestion">Suggest it to Rick</a> (rbishop@hvrealtyteam.com).</p>`;
+ <p class="sm mute">Tap the heart on an event or game to keep it at the top of My 360. Event and game schedules may change; confirm dates, venue, admission and postponements with the organizer. Know an event worth adding? <a href="mailto:rbishop@hvrealtyteam.com?subject=Hudson%20Valley%20event%20suggestion">Suggest it to Rick</a> (rbishop@hvrealtyteam.com).</p>`;
+}
+function rSaved(){
+ const today=iso(),rows=[...EVENTS.map((e,i)=>[e,i]).filter(([e])=>S.ev.includes(e[0])&&e[5]>=today).map(([e,i])=>({d:e[4]>today?e[4]:today,on:e[4]<=today,k:e[1],t:e[0],w:e[6]+' · '+e[7],u:e[9],a:'evs:'+i})),
+  ...GAMES.map((g,i)=>[g,i]).filter(([g])=>S.gv.includes(gkey(g))&&g[0]>=today).map(([g,i])=>({d:g[0],k:'Sports',t:g[2],w:g[5]+' · '+g[1],u:g[6],a:'gvs:'+i}))].sort((a,b)=>a.d.localeCompare(b.d));
+ $('#mysaved').innerHTML=`<div><p class="eye">Saved by you</p><h2>My events and games</h2><p class="sm mute">${rows.length?rows.length+' saved, soonest first.':'Nothing saved yet. Tap the heart on any concert, event or game below and it stays here.'}</p></div>
+ ${rows.length?`<div>${rows.map(r=>{const d=new Date(r.d+'T12:00');return`<div class="srow"><div class="dt">${r.on?'<span>On</span><b>now</b>':`<span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b>`}</div><div><p class="eye">${r.k}</p><p><b>${r.t}</b></p><p class="sm mute">${r.w}</p><p class="sm"><a href="${r.u}" target="_blank" rel="noopener">Details ↗</a></p></div><button class="x2" aria-label="Remove ${esc(r.t)}" data-a="${r.a}">×</button></div>`}).join('')}</div>`:''}`;
 }
 function townEvents(t){
  const names=t.n.split(/ \/ | & /),up=upcoming(),here=up.filter(([e])=>names.includes(e[2])),near=up.filter(([e])=>e[3]===CTY[t.c]&&!names.includes(e[2]));
@@ -924,11 +939,10 @@ function letters(){const el=$('#letters'),inp=$('#sp');if(!el||!inp||!G||!G.qs)r
 
 /* ---------- my 360 ---------- */
 function rMy(){
- rEvents();
+ rSaved();rEvents();
  const st=pathStats(),kn=Object.keys(S.known).length;
  $('#tiles').innerHTML=[[st?Math.round(st.done/st.n*100)+'%':'—',st?'of your roadmap: '+st.p.label:'No path chosen yet'],[S.towns.length,'saved towns'],[kn+'/80','terms known'],[S.daily.streak||0,'day quiz streak']].map(x=>`<div class="tile"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('#mytowns').innerHTML=S.towns.length?S.towns.map(n=>{const i=TOWNS.findIndex(t=>t.n===n);return`<li><span><b>${n}</b>${S.notes[n]?`<br><span class="sm mute">${esc(S.notes[n])}</span>`:''}</span><button class="btn o s" data-a="town:${i}">Open</button></li>`}).join(''):'<li class="mute sm">Tap the heart on any town to keep it here. <button class="lnk" data-a="tab:towns">Browse towns</button></li>';
- $('#myevents').innerHTML=S.ev.length?S.ev.map(n=>{const e=EVENTS.find(x=>x[0]===n);return e?`<li><span><b>${e[0]}</b><br><span class="sm mute">${e[2]} · ${e[7]}</span></span><a class="btn o s" href="${e[9]}" target="_blank" rel="noopener">Details ↗</a></li>`:''}).join(''):'<li class="mute sm">Tap the heart on any event to keep it here.</li>';
  $('#myhomes').innerHTML=S.homes.map((h,i)=>`<li><a href="${esc(h.u)}" target="_blank" rel="noopener">${esc(h.n)} ↗</a><button class="lnk" data-a="rmhome:${i}">Remove</button></li>`).join('');
 }
 
@@ -977,7 +991,7 @@ const A={
  know:v=>{const t=G.terms[G.i][0],st=G.kind==='tcards'?S.tk:S.known;if(+v)st[t]=1;else delete st[t];G.i++;G.flip=false;save();rAcademy()},
  lvl:n=>{n=+n;if(!unl(S.topic,n))return;mkQuiz(shuffle(TOPICS[S.topic][1]),TOPICS[S.topic][1],S.topic,n);rPlay();$('#play').scrollIntoView({block:'start'})},
  spell:()=>{if(G.pick!=null)return;const v=$('#sp').value;if(!v.trim())return;G.typed=v;const q=G.qs[G.i];G.pick=norm(v)===norm(q.t[0])?1:0;if(G.pick){G.score++;S.known[q.t[0]]=1;save()}rPlay()},
- evf:k=>{S.ef=k;save();rEvents()},evs:i=>{const n=EVENTS[i][0];S.ev=S.ev.includes(n)?S.ev.filter(x=>x!==n):[...S.ev,n];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},
+ evf:k=>{S.ef=k;save();rEvents()},ewall:()=>{S.ew='';save();rEvents()},gvs:i=>{const k=gkey(GAMES[i]);S.gv=S.gv.includes(k)?S.gv.filter(x=>x!==k):[...S.gv,k];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},evs:i=>{const n=EVENTS[i][0];S.ev=S.ev.includes(n)?S.ev.filter(x=>x!==n):[...S.ev,n];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},
  daily:()=>{mkQuiz(shuffle(ALL,seeded(day())).slice(0,5),ALL,'daily');rPlay();$('#play').scrollIntoView({block:'start'})},
  ans:j=>{if(G.pick!=null)return;G.pick=+j;const q=G.qs[G.i];if(q.opts[G.pick]===q.t){G.score++;(G.kind==='ttriv'?S.tk:S.known)[q.t[0]]=1;save()}rPlay()},
  next:()=>{G.i++;G.pick=null;G.typed='';if(G.i>=G.qs.length){finish();rAcademy()}else rPlay()},
@@ -995,7 +1009,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.classList.contains('calc')){const k=t.id.slice(2);if(k==='cty'){S.calc.cty=t.value;S.calc.mr=+t.value;$('#c-mr').value=t.value}else S.calc[k]=Math.max(0,parseFloat(t.value)||0);if(k==='r')S.calc.ru=1;if(k==='y'&&!S.calc.ru){S.calc.r=avgRate(t.value);$('#c-r').value=S.calc.r}save();calc()}
  else if(t.id==='q'){Q=t.value;rTowns()}
  else if(t.id==='sp')letters()
- else if(t.id==='gtown'){S.gt=+t.value;save();rEvents()}
+ else if(t.id==='ewhere'){S.ew=t.value;save();rEvents()}
  else if(t.id==='hometown'){S.ht=+t.value;save();homeGo()}
  else if(t.dataset.note){S.notes[t.dataset.note]=t.value;if(!t.value)delete S.notes[t.dataset.note];save()}
  else if(t.id&&t.id.startsWith('a-'))prev()});
