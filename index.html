@@ -321,15 +321,9 @@ ul.plain{margin:0;padding-left:18px}
 .list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
 </style>
 <section id="v-my360" hidden><div class="wrap stack pad">
-  <div><p class="eye">Your Hudson Valley</p><h2>My 360</h2><p class="mute">Your saved events and games, then your plan, towns and links.</p></div>
+  <div><p class="eye">Your Hudson Valley</p><h2>My 360</h2><p class="mute">Everything you have saved, and your progress, in one place.</p></div>
   <div class="card stack saved" id="mysaved"></div>
   <div class="card stack" id="events"></div>
-  <div class="tiles" id="tiles"></div>
-  <div class="card stack"><h3>Saved towns</h3><ul class="list" id="mytowns"></ul></div>
-  <div class="card stack"><h3>Saved home links</h3><p class="sm mute">Paste a listing link from your home search. Only the link is kept; no MLS data is copied.</p>
-    <div class="fgrid"><label class="field">Name<input id="h-name" type="text" placeholder="House near Beacon" maxlength="60"></label><label class="field">Listing link<input id="h-url" type="url" placeholder="https://…"></label></div>
-    <div class="row"><button class="btn s" data-a="addhome">Save link</button><a class="btn o s" href="https://hvrealtyteam.idxbroker.com/idx/search/basic" target="_blank" rel="noopener">Search homes ↗</a><span class="sm" id="h-msg" role="status"></span></div>
-    <ul class="list" id="myhomes"></ul></div>
   <div class="card stack"><h3>Share your plan with Rick</h3><p class="sm mute">Builds a message with your path, progress, saved towns and latest estimate. Nothing leaves this page until you send it yourself.</p><div class="row"><button class="btn" data-a="ask">Write the message</button></div></div>
   <div class="card stack" id="installtip" hidden><h3>Put this app on your Home Screen</h3><p class="sm"><b>iPhone or iPad:</b> open this page in Safari, tap the Share button, then "Add to Home Screen."</p><p class="sm"><b>Android:</b> open it in Chrome, tap the three-dot menu, then "Install app" or "Add to Home screen."</p><p class="sm mute">It opens full screen from its own icon and keeps working without a signal.</p></div>
   <p class="sm mute">My 360 is stored in this browser only. It does not create an account, send anything to the brokerage, or sync between devices. Avoid saving private or password-protected links. <button class="lnk" data-a="reset">Erase everything saved here</button> <span id="resetmsg" role="status"></span></p>
@@ -351,6 +345,7 @@ footer .row a{font-weight:600}
 dl.who{margin:0;display:flex;flex-direction:column;gap:8px}dl.who dt{font-weight:700;font-size:.9rem}dl.who dd{margin:0;font-size:.88rem;color:var(--mute)}
 .ct{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}
 .ct span{display:flex;flex-direction:column}.ct>a{font-weight:600;white-space:nowrap}
+.seg.four{grid-template-columns:repeat(4,1fr)}.seg.four button{font-size:.78rem;padding:2px 1px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center}.seg.four b{font-size:1.05rem}
 .seg.five{grid-template-columns:repeat(5,1fr)}.seg.five button{font-size:.72rem;padding:0 1px}
 .start{border-left:4px solid var(--red);background:var(--soft);border-radius:10px;padding:12px;font-size:.92rem}
 pre.msg{white-space:pre-wrap;font:inherit;font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;overflow-wrap:anywhere}
@@ -559,7 +554,7 @@ const SEASONS=[
 const RATE={r30:7.15,r15:6.55,asof:'December 17, 2026'};
 const avgRate=y=>+y===15?RATE.r15:RATE.r30;
 const KEY='hv360.v1';
-const DEF={path:null,done:{},towns:[],notes:{},homes:[],known:{},best:{},daily:{d:'',streak:0},math:0,sea:{},move:{},lv:{},tk:{},tq:0,ev:[],gv:[],ew:'',ef:'All',gt:-1,act:'vocab',ht:0,tool:'pay',topic:'buy',f:{cty:'all',feat:[]},
+const DEF={path:null,done:{},towns:[],notes:{},homes:[],known:{},best:{},daily:{d:'',streak:0},math:0,sea:{},move:{},lv:{},tk:{},tq:0,ev:[],gv:[],ew:'',mt:'events',ef:'All',gt:-1,act:'vocab',ht:0,tool:'pay',topic:'buy',f:{cty:'all',feat:[]},
  calc:{p:450000,dn:20,r:RATE.r30,ru:0,y:30,tx:10800,ins:1800,hoa:0,pmi:0.5,cty:'0.8',mr:0.8,len:2500,ttl:2800,att:1500,insp:650,pre:4000,ltt:0,sp:500000,pay:180000,com:0,satt:1500,rep:0,oth:0}};
 let S=JSON.parse(JSON.stringify(DEF)),G=null,Q='';
 function merge(d){if(!d||typeof d!=='object')return;for(const k in DEF)if(d[k]!==undefined&&d[k]!==null)S[k]=(DEF[k]&&typeof DEF[k]==='object'&&!Array.isArray(DEF[k]))?Object.assign({},DEF[k],d[k]):d[k]}
@@ -802,11 +797,20 @@ function rEvents(){
  ${linkRow('More calendars',[...CALS,...Object.values(CCAL).flat()])}`}
  <p class="sm mute">Tap the heart on an event or game to keep it at the top of My 360. Event and game schedules may change; confirm dates, venue, admission and postponements with the organizer. Know an event worth adding? <a href="mailto:rbishop@hvrealtyteam.com?subject=Hudson%20Valley%20event%20suggestion">Suggest it to Rick</a> (rbishop@hvrealtyteam.com).</p>`;
 }
+function savedRows(){const today=iso();return[...EVENTS.map((e,i)=>[e,i]).filter(([e])=>S.ev.includes(e[0])&&e[5]>=today).map(([e,i])=>({d:e[4]>today?e[4]:today,on:e[4]<=today,k:e[1],t:e[0],w:e[6]+' · '+e[7],u:e[9],a:'evs:'+i})),
+  ...GAMES.map((g,i)=>[g,i]).filter(([g])=>S.gv.includes(gkey(g))&&g[0]>=today).map(([g,i])=>({d:g[0],k:'Sports',t:g[2],w:g[5]+' · '+g[1],u:g[6],a:'gvs:'+i}))].sort((a,b)=>a.d.localeCompare(b.d))}
 function rSaved(){
- const today=iso(),rows=[...EVENTS.map((e,i)=>[e,i]).filter(([e])=>S.ev.includes(e[0])&&e[5]>=today).map(([e,i])=>({d:e[4]>today?e[4]:today,on:e[4]<=today,k:e[1],t:e[0],w:e[6]+' · '+e[7],u:e[9],a:'evs:'+i})),
-  ...GAMES.map((g,i)=>[g,i]).filter(([g])=>S.gv.includes(gkey(g))&&g[0]>=today).map(([g,i])=>({d:g[0],k:'Sports',t:g[2],w:g[5]+' · '+g[1],u:g[6],a:'gvs:'+i}))].sort((a,b)=>a.d.localeCompare(b.d));
- $('#mysaved').innerHTML=`<div><p class="eye">Saved by you</p><h2>My events and games</h2><p class="sm mute">${rows.length?rows.length+' saved, soonest first.':'Nothing saved yet. Tap the heart on any concert, event or game below and it stays here.'}</p></div>
- ${rows.length?`<div>${rows.map(r=>{const d=new Date(r.d+'T12:00');return`<div class="srow"><div class="dt">${r.on?'<span>On</span><b>now</b>':`<span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b>`}</div><div><p class="eye">${r.k}</p><p><b>${r.t}</b></p><p class="sm mute">${r.w}</p><p class="sm"><a href="${r.u}" target="_blank" rel="noopener">Details ↗</a></p></div><button class="x2" aria-label="Remove ${esc(r.t)}" data-a="${r.a}">×</button></div>`}).join('')}</div>`:''}`;
+ const rows=savedRows(),kn=Object.keys(S.known).length,st=pathStats(),tabs=[['events','Events',rows.length],['towns','Towns',S.towns.length],['homes','Homes',S.homes.length],['academy','Academy',Math.round(kn/80*100)+'%']];
+ if(!tabs.some(t=>t[0]===S.mt))S.mt='events';let b;
+ if(S.mt==='events')b=rows.length?`<div>${rows.map(r=>{const d=new Date(r.d+'T12:00');return`<div class="srow"><div class="dt">${r.on?'<span>On</span><b>now</b>':`<span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b>`}</div><div><p class="eye">${r.k}</p><p><b>${r.t}</b></p><p class="sm mute">${r.w}</p><p class="sm"><a href="${r.u}" target="_blank" rel="noopener">Details ↗</a></p></div><button class="x2" aria-label="Remove ${esc(r.t)}" data-a="${r.a}">×</button></div>`}).join('')}</div>`:'<p class="sm mute">No saved events or games yet. Tap the heart on any concert, event or game below and it stays here.</p>';
+ else if(S.mt==='towns')b=`<ul class="list" id="mytowns">${S.towns.length?S.towns.map(n=>{const i=TOWNS.findIndex(t=>t.n===n);return`<li><span><b>${n}</b><br><span class="sm mute">${CTY[TOWNS[i].c]} County${S.notes[n]?' · '+esc(S.notes[n]):''}</span></span><button class="btn o s" data-a="town:${i}">Open</button></li>`}).join(''):'<li class="mute sm">No saved towns yet. Tap the heart on any town to keep it here.</li>'}</ul><div class="row"><button class="btn o s" data-a="tab:towns">Browse towns</button></div>`;
+ else if(S.mt==='homes')b=`<ul class="list" id="myhomes">${S.homes.length?S.homes.map((h,i)=>`<li><a href="${esc(h.u)}" target="_blank" rel="noopener">${esc(h.n)} ↗</a><button class="lnk" data-a="rmhome:${i}">Remove</button></li>`).join(''):'<li class="mute sm">No saved homes yet. Paste a listing link from your home search below.</li>'}</ul>
+  <div class="fgrid"><label class="field">Name<input id="h-name" type="text" placeholder="House near Beacon" maxlength="60"></label><label class="field">Listing link<input id="h-url" type="url" placeholder="https://…"></label></div>
+  <div class="row"><button class="btn s" data-a="addhome">Save link</button><a class="btn o s" href="https://hvrealtyteam.idxbroker.com/idx/search/basic" target="_blank" rel="noopener">Search homes ↗</a><span class="sm" id="h-msg" role="status"></span></div><p class="sm mute">Only the link is kept; no MLS data is copied.</p>`;
+ else{const mast=Object.values(S.lv).filter(v=>v.every(x=>x>=PASS)).length;
+  b=`<div class="tiles" id="tiles">${[[kn+'/80','terms known'],[mast+'/'+Object.keys(TOPICS).length,'topics mastered'],[S.daily.streak||0,'day quiz streak'],[TOWNS.filter(t=>S.tk[t.n]).length+'/'+TOWNS.length,'town cards known'],[S.math||0,'math problems solved'],[st?Math.round(st.done/st.n*100)+'%':'—',st?'of your roadmap: '+st.p.label:'no roadmap chosen yet']].map(x=>`<div class="tile"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div><div class="row"><button class="btn s" data-a="tab:academy">Open the Academy</button>${st?'<button class="btn o s" data-a="tab:home">My roadmap</button>':'<button class="btn o s" data-a="tab:home">Choose a roadmap</button>'}</div>`}
+ $('#mysaved').innerHTML=`<div><p class="eye">Saved by you</p><h2>My Hudson Valley</h2></div>
+ <div class="seg four" role="group" aria-label="What to show">${tabs.map(t=>`<button aria-pressed="${S.mt===t[0]}" data-a="mt:${t[0]}"><b>${t[2]}</b>${t[1]}</button>`).join('')}</div>${b}`;
 }
 function townEvents(t){
  const names=t.n.split(/ \/ | & /),up=upcoming(),here=up.filter(([e])=>names.includes(e[2])),near=up.filter(([e])=>e[3]===CTY[t.c]&&!names.includes(e[2]));
@@ -938,13 +942,7 @@ function rPlay(){
 function letters(){const el=$('#letters'),inp=$('#sp');if(!el||!inp||!G||!G.qs)return;const T=norm(G.qs[G.i].t[0]),raw=inp.value.trim(),v=norm(raw);el.innerHTML=[...raw].map((c,i)=>`<i class="${v[i]===T[i]?'ok':'no'}">${c===' '?'&nbsp;':esc(c)}</i>`).join('')}
 
 /* ---------- my 360 ---------- */
-function rMy(){
- rSaved();rEvents();
- const st=pathStats(),kn=Object.keys(S.known).length;
- $('#tiles').innerHTML=[[st?Math.round(st.done/st.n*100)+'%':'—',st?'of your roadmap: '+st.p.label:'No path chosen yet'],[S.towns.length,'saved towns'],[kn+'/80','terms known'],[S.daily.streak||0,'day quiz streak']].map(x=>`<div class="tile"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- $('#mytowns').innerHTML=S.towns.length?S.towns.map(n=>{const i=TOWNS.findIndex(t=>t.n===n);return`<li><span><b>${n}</b>${S.notes[n]?`<br><span class="sm mute">${esc(S.notes[n])}</span>`:''}</span><button class="btn o s" data-a="town:${i}">Open</button></li>`}).join(''):'<li class="mute sm">Tap the heart on any town to keep it here. <button class="lnk" data-a="tab:towns">Browse towns</button></li>';
- $('#myhomes').innerHTML=S.homes.map((h,i)=>`<li><a href="${esc(h.u)}" target="_blank" rel="noopener">${esc(h.n)} ↗</a><button class="lnk" data-a="rmhome:${i}">Remove</button></li>`).join('');
-}
+function rMy(){rSaved();rEvents()}
 
 /* ---------- ask rick ---------- */
 function plan(){const st=pathStats(),L=[];
@@ -991,14 +989,14 @@ const A={
  know:v=>{const t=G.terms[G.i][0],st=G.kind==='tcards'?S.tk:S.known;if(+v)st[t]=1;else delete st[t];G.i++;G.flip=false;save();rAcademy()},
  lvl:n=>{n=+n;if(!unl(S.topic,n))return;mkQuiz(shuffle(TOPICS[S.topic][1]),TOPICS[S.topic][1],S.topic,n);rPlay();$('#play').scrollIntoView({block:'start'})},
  spell:()=>{if(G.pick!=null)return;const v=$('#sp').value;if(!v.trim())return;G.typed=v;const q=G.qs[G.i];G.pick=norm(v)===norm(q.t[0])?1:0;if(G.pick){G.score++;S.known[q.t[0]]=1;save()}rPlay()},
- evf:k=>{S.ef=k;save();rEvents()},ewall:()=>{S.ew='';save();rEvents()},gvs:i=>{const k=gkey(GAMES[i]);S.gv=S.gv.includes(k)?S.gv.filter(x=>x!==k):[...S.gv,k];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},evs:i=>{const n=EVENTS[i][0];S.ev=S.ev.includes(n)?S.ev.filter(x=>x!==n):[...S.ev,n];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},
+ evf:k=>{S.ef=k;save();rEvents()},mt:k=>{S.mt=k;save();rSaved()},ewall:()=>{S.ew='';save();rEvents()},gvs:i=>{const k=gkey(GAMES[i]);S.gv=S.gv.includes(k)?S.gv.filter(x=>x!==k):[...S.gv,k];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},evs:i=>{const n=EVENTS[i][0];S.ev=S.ev.includes(n)?S.ev.filter(x=>x!==n):[...S.ev,n];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},
  daily:()=>{mkQuiz(shuffle(ALL,seeded(day())).slice(0,5),ALL,'daily');rPlay();$('#play').scrollIntoView({block:'start'})},
  ans:j=>{if(G.pick!=null)return;G.pick=+j;const q=G.qs[G.i];if(q.opts[G.pick]===q.t){G.score++;(G.kind==='ttriv'?S.tk:S.known)[q.t[0]]=1;save()}rPlay()},
  next:()=>{G.i++;G.pick=null;G.typed='';if(G.i>=G.qs.length){finish();rAcademy()}else rPlay()},
  math:()=>{mkMath();rPlay();$('#play').scrollIntoView({block:'start'})},
  mcheck:()=>{const v=parseFloat($('#m-ans').value);if(isNaN(v))return;G.val=v;G.res=Math.abs(v-G.q.ans)<=Math.max(1,Math.abs(G.q.ans)*.005);if(G.res){S.math++;save()}rAcademy()},
  quit:()=>{G=null;rAcademy()},
- addhome:()=>{const n=$('#h-name').value.trim(),u=$('#h-url').value.trim(),m=$('#h-msg');if(!/^https:\/\/\S+\.\S+/.test(u)){m.textContent='Enter a full link that starts with https://';return}S.homes.push({n:n||'Saved home',u});$('#h-name').value='';$('#h-url').value='';m.textContent='Saved.';save();rMy()},
+ addhome:()=>{const n=$('#h-name').value.trim(),u=$('#h-url').value.trim(),m=$('#h-msg');if(!/^https:\/\/\S+\.\S+/.test(u)){m.textContent='Enter a full link that starts with https://';return}S.homes.push({n:n||'Saved home',u});save();rMy();$('#h-msg').textContent='Saved.'},
  rmhome:i=>{S.homes.splice(+i,1);save();rMy()},
  reset:()=>{$('#resetmsg').innerHTML='Erase your roadmap, towns, links and progress? <button class="lnk" data-a="reset2">Yes, erase</button> · <button class="lnk" data-a="tab:my360">Keep it</button>'},
  reset2:()=>{S=JSON.parse(JSON.stringify(DEF));G=null;save();show('my360');$('#resetmsg').textContent='Erased.'}
