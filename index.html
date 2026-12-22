@@ -270,6 +270,7 @@ ul.plain{margin:0;padding-left:18px}
 .topics button[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
 .topics b{display:block;font-size:.92rem}.topics span{font-size:.78rem;color:var(--mute)}
 .flash{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1000px}
+.flash{touch-action:pan-y}.flash.sl{animation:swl .22s ease-out}.flash.sr{animation:swr .22s ease-out}@keyframes swl{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes swr{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
 .fc{display:block;position:relative;min-height:200px;transform-style:preserve-3d;transition:transform .55s}
 .flash.on .fc{transform:rotateY(180deg)}
 .fc>span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
@@ -979,14 +980,14 @@ function mathQ(){const r=(a,b,s)=>a+s*Math.floor(Math.random()*((b-a)/s+1));cons
 function mkMath(){G={kind:'math',q:mathQ(),res:null}}
 let NX=null;
 function rNumEx(){if(!NX)NX={q:mathQ(),res:null,val:''};const d=NX.res!=null;$('#numex').innerHTML=`<div><p class="eye">Practice</p><h3>Try one yourself</h3></div><p>${NX.q.text}</p><label class="field">Your answer (${NX.q.u})<input id="nx-ans" type="number" inputmode="decimal" step="any" ${d?'disabled':''} value="${NX.val}"></label>${d?`<p><b style="color:var(--${NX.res?'ok':'red'})">${NX.res?'Correct.':'Not quite.'}</b> ${NX.q.why}</p><div class="row"><button class="btn" data-a="nxnext">Next problem</button><span class="sm mute">${S.math} solved</span></div>`:'<div class="row"><button class="btn" data-a="nxcheck">Check my answer</button><button class="btn o" data-a="nxnext">Skip</button></div>'}`}
-const flipCard=(front,back,on,sub,tall)=>`<button class="flash${on?' on':''}${tall?' tall':''}" data-a="flip" aria-label="Flip card"><span class="fc"><span class="f"><b>${front}</b>${sub||''}<small>Tap to flip</small></span><span class="bk">${back}</span></span></button>`;
+const flipCard=(front,back,on,sub,tall)=>`<button class="flash${on?' on':''}${tall?' tall':''}${G&&G.dir?' '+G.dir:''}" data-a="flip" aria-label="Flip card"><span class="fc"><span class="f"><b>${front}</b>${sub||''}<small>Tap to flip</small></span><span class="bk">${back}</span></span></button>`;
 function rPlay(){
  const el=$('#play');if(!G){el.hidden=true;return}el.hidden=false;let h='';
  const head=t=>`<div class="rowb"><p class="eye">${t}</p><button class="lnk" data-a="quit">Close</button></div>`;
  const name=G.kind==='ttriv'?'Town trivia':G.kind==='daily'?'Daily five':TOPICS[G.kind]?TOPICS[G.kind][0]+' · Level '+(G.lvl+1)+' '+LV[G.lvl][0]:'';
  if(G.kind==='flash'||G.kind==='tcards'){const tc=G.kind==='tcards',ttl=tc?'Town learning cards':TOPICS[G.key][0];
   if(G.i>=G.terms.length)h=head(ttl)+`<h3>Deck complete</h3><p class="mute">${tc?TOWNS.filter(t=>S.tk[t.n]).length:G.terms.filter(t=>S.known[t[0]]).length} of ${G.terms.length} marked known.</p><div class="row">${tc?'<button class="btn" data-a="ttriv">Play town trivia</button>':'<button class="btn" data-a="lvl:0">Play Word Recognition</button>'}<button class="btn o" data-a="${tc?'tcards':'flash'}">Study again</button></div>`;
-  else{const t=G.terms[G.i];h=head(`${ttl} · Card ${G.i+1} of ${G.terms.length}`)+flipCard(t[0],tc?t[1]:`<span>${t[1]}</span>`,G.flip,tc?`<span class="sm">${t[2]} County</span><span class="sm mute">Which municipality handles the paperwork here, and what is it known for?</span>`:'',tc)+`<div class="row"><button class="btn" data-a="know:1">I know it</button><button class="btn o" data-a="know:0">Still learning</button></div>`}
+  else{const t=G.terms[G.i];h=head(`${ttl} · Card ${G.i+1} of ${G.terms.length}`)+flipCard(t[0],tc?t[1]:`<span>${t[1]}</span>`,G.flip,tc?`<span class="sm">${t[2]} County</span><span class="sm mute">Which municipality handles the paperwork here, and what is it known for?</span>`:'',tc)+`<div class="row"><button class="btn" data-a="know:1">I know it</button><button class="btn o" data-a="know:0">Still learning</button></div><div class="rowb"><button class="lnk" data-a="card:-1" ${G.i?'':'disabled style="visibility:hidden"'}>‹ Previous</button><span class="sm mute">Swipe to change cards</span><button class="lnk" data-a="card:1">Next ›</button></div>`;G.dir=''}
  }else if(G.kind==='math'){
   h=head('Crunch the numbers')+`<h3>${G.q.text}</h3><label class="field">Your answer (${G.q.u})<input id="m-ans" type="number" inputmode="decimal" step="any" ${G.res!=null?'disabled':''} value="${G.val??''}"></label>${G.res==null?'<div class="row"><button class="btn" data-a="mcheck">Check</button></div>':`<p><b style="color:var(--${G.res?'ok':'red'})">${G.res?'Correct.':'Not quite.'}</b> ${G.q.why}</p><div class="row"><button class="btn" data-a="math">Next problem</button></div>`}`;
  }else if(G.i>=G.qs.length&&G.kind==='ttriv'){
@@ -1047,7 +1048,8 @@ const A={
  flash:()=>{G={kind:'flash',key:S.topic,terms:TOPICS[S.topic][1],i:0,flip:false};rPlay();$('#play').scrollIntoView({block:'start'})},
  ttriv:()=>{const pool=TOWNS.map(t=>[t.n,FACTS[t.n][0]]);G={kind:'ttriv',i:0,score:0,pick:null,typed:'',qs:shuffle(pool).slice(0,10).map(t=>({t,mode:0,opts:shuffle([t,...shuffle(pool.filter(x=>x!==t)).slice(0,3)])}))};rPlay();$('#play').scrollIntoView({block:'start'})},
  tcards:()=>{G={kind:'tcards',terms:shuffle(TOWNS).map(t=>[t.n,townBack(t),CTY[t.c]]),i:0,flip:false};rPlay();$('#play').scrollIntoView({block:'start'})},
- flip:()=>{G.flip=!G.flip;const f=$('.flash');f&&f.classList.toggle('on',G.flip)},
+ card:d=>{if(!G||(G.kind!=='flash'&&G.kind!=='tcards'))return;d=+d;if(d<0&&!G.i)return;G.i=Math.min(G.terms.length,G.i+d);G.flip=false;G.dir=d>0?'sl':'sr';rPlay()},
+ flip:()=>{if(Date.now()-SW.t<450)return;G.flip=!G.flip;const f=$('.flash');f&&f.classList.toggle('on',G.flip)},
  know:v=>{const t=G.terms[G.i][0],st=G.kind==='tcards'?S.tk:S.known;if(+v)st[t]=1;else delete st[t];G.i++;G.flip=false;save();rAcademy()},
  lvl:n=>{n=+n;if(!unl(S.topic,n))return;mkQuiz(shuffle(TOPICS[S.topic][1]),TOPICS[S.topic][1],S.topic,n);rPlay();$('#play').scrollIntoView({block:'start'})},
  spell:()=>{if(G.pick!=null)return;const v=$('#sp').value;if(!v.trim())return;G.typed=v;const q=G.qs[G.i];G.pick=norm(v)===norm(q.t[0])?1:0;if(G.pick){G.score++;S.known[q.t[0]]=1;save();cheer('Correct')}rPlay()},
@@ -1064,6 +1066,11 @@ const A={
  reset2:()=>{S=JSON.parse(JSON.stringify(DEF));G=null;save();show('my360');$('#resetmsg').textContent='Erased.'}
 };
 document.addEventListener('click',e=>{if(e.target.id==='sheet')return closeSheet();const el=e.target.closest('[data-a]');if(!el)return;const[v,...r]=el.dataset.a.split(':');A[v]&&A[v](r.length?r.join(':'):undefined)});
+/* Swipe left or right on a learning card to move through the deck; arrow keys do the same. */
+const SW={x:0,y:0,on:false,t:0};
+document.addEventListener('touchstart',e=>{const f=e.target.closest&&e.target.closest('.flash');SW.on=!!f;if(f){SW.x=e.touches[0].clientX;SW.y=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchend',e=>{if(!SW.on)return;SW.on=false;const c=e.changedTouches[0],dx=c.clientX-SW.x,dy=c.clientY-SW.y;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy)){SW.t=Date.now();A.card(dx<0?1:-1)}},{passive:true});
+document.addEventListener('keydown',e=>{if(!$('.flash')||!$('#sheet').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')A.card(1);else if(e.key==='ArrowLeft')A.card(-1)});
 document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;const[v,k]=c.split(':');if(e.target.checked)cheer(v==='step'?'Step complete':'Checked off');if(v==='step'){S.done[S.path+k]=e.target.checked;save();rHome()}else{S[v==='mv'?'move':'sea'][k]=e.target.checked;save();if(v==='mv')townSheet(cur)}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.classList.contains('calc')){const k=t.id.slice(2);if(k==='cty'){S.calc.cty=t.value;S.calc.mr=+t.value;$('#c-mr').value=t.value}else S.calc[k]=Math.max(0,parseFloat(t.value)||0);if(k==='r')S.calc.ru=1;if(k==='y'&&!S.calc.ru){S.calc.r=avgRate(t.value);$('#c-r').value=S.calc.r}save();calc()}
