@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: phone-first single column on snow white; black type and rules, red as the one accent; fixed bottom tabs. Single light theme by choice. */
 :root{color-scheme:light;--paper:#FFFFFF;--card:#FFFFFF;--ink:#111111;--mute:#595959;--line:#E3E3E3;--deep:#111111;--river:#C8102E;--red:#C8102E;--ok:#1F7A52;--soft:#F5F5F5;
---display:"Fraunces",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+--display:"Playfair Display",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);padding-bottom:84px;-webkit-text-size-adjust:100%}
@@ -41,16 +41,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{background:#fff;color:var(--ink);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--red)}
+.top{background:#0b0b0b;color:#fff;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--red)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
-.brand b{font-family:var(--display);font-size:1.15rem;font-weight:600}.brand b i{color:#C8102E;font-style:normal}
+.brand b{font-family:var(--display);font-size:1.15rem;font-weight:600}.brand b i{color:#E8203C;font-style:normal}
 .brandrow{display:flex;gap:10px;align-items:center;min-width:0}.brandrow img{height:60px;width:42px;object-fit:contain;border-radius:4px;flex:none;background:#000}
 .head{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--red);flex:none;background:#fff}
-.brand small{display:block;font-size:.72rem;color:var(--mute)}
+.brand small{display:block;font-size:.72rem;color:#d0d0d0}
 
 </style>
 <header class="top"><div class="wrap">
-  <div class="brandrow"><img src="logo.jpg" alt="Briante Realty Group logo" width="42" height="60"><div class="brand"><b>Hudson Valley 360<i>°</i></b><small>Richard Bishop · Briante Realty Group, LLC · Private concept</small></div></div>
+  <div class="brandrow"><img src="logo.jpg" alt="Briante Realty Group logo" width="42" height="60"><div class="brand"><b>Hudson Valley <i>360°</i></b><small>Richard Bishop · Briante Realty Group, LLC · Private concept</small></div></div>
   <button class="btn s" data-a="ask">Ask Rick</button>
 </div></header>
 
@@ -58,9 +58,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 <!-- ================= HOME ================= -->
 <style>
 .hero{background:#1b1b1b url(hero.jpg) center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.28) 60%,rgba(0,0,0,.05))}
-.hero .wrap{position:relative;padding-top:56px;padding-bottom:150px}
-.hero h1{font-size:clamp(2rem,8vw,3rem);max-width:14ch}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.42) 55%,rgba(0,0,0,.08))}
+.hero .wrap{position:relative;padding-top:64px;padding-bottom:160px}
+.hero h1{font-size:clamp(2.5rem,10.5vw,4.2rem);font-weight:500;line-height:1.05;letter-spacing:-.01em}.hero .row{margin-top:18px}.hero .btn.w{background:#fff;border-color:#fff;color:var(--red)}.hero .btn.g{background:transparent;border-color:#fff;color:#fff}
 .hero p{max-width:40ch;color:#fff;margin-top:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}.hero h1{text-shadow:0 2px 10px rgba(0,0,0,.45)}
 .hero .eye{color:#fff}
 .lift{margin-top:-84px;position:relative}
@@ -89,8 +89,9 @@ ul.plain{margin:0;padding-left:18px}
   <div class="hero">
     <div class="wrap">
       <p class="eye">New York's Hudson Valley</p>
-      <h1>Live the Valley.</h1>
+      <h1>Find your place.<br>Live the Valley.</h1>
       <p>Explore communities, discover local experiences, and make your next move with confidence.</p>
+      <div class="row"><button class="btn w" data-a="tab:towns">Explore the Valley</button><button class="btn" data-a="events:1">What's happening</button><button class="btn g" id="heroinstall" data-a="install" hidden>Install app</button></div>
     </div>
   </div>
   <div class="wrap stack lift">
@@ -1013,7 +1014,7 @@ function openSheet(h){$('#sheetbody').innerHTML=h;$('#sheet').hidden=false;$('#s
 function closeSheet(){$('#sheet').hidden=true;$('#sheetbody').innerHTML='';R[tab]()}
 function finish(){if(G.kind==='ttriv'){S.tq=Math.max(S.tq||0,G.score)}else if(G.kind==='daily'){if(S.daily.d!==day()){S.daily={d:day(),streak:S.daily.d===day(-1)?(S.daily.streak||0)+1:1}}}else{const a=S.lv[G.kind]=S.lv[G.kind]||[0,0,0,0];a[G.lvl]=Math.max(a[G.lvl]||0,G.score)}save()}
 const A={
- tab:t=>show(t),nxcheck:()=>{const v=parseFloat($('#nx-ans').value);if(isNaN(v))return;NX.val=v;NX.res=Math.abs(v-NX.q.ans)<=Math.max(1,Math.abs(NX.q.ans)*.005);if(NX.res){S.math++;save();cheer('Correct')}rNumEx()},nxnext:()=>{NX=null;rNumEx()},events:()=>{if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#sheetbody').innerHTML=''}show('my360');const e=$('#events');e&&e.scrollIntoView({block:'start'})},jump:id=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},learn:k=>{S.act=k;G=null;save();show('academy')},hguide:()=>{gt='who';townSheet(S.ht)},
+ tab:t=>show(t),install:()=>{show('my360');const e=$('#installtip');e&&e.scrollIntoView({block:'center'})},nxcheck:()=>{const v=parseFloat($('#nx-ans').value);if(isNaN(v))return;NX.val=v;NX.res=Math.abs(v-NX.q.ans)<=Math.max(1,Math.abs(NX.q.ans)*.005);if(NX.res){S.math++;save();cheer('Correct')}rNumEx()},nxnext:()=>{NX=null;rNumEx()},events:()=>{if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#sheetbody').innerHTML=''}show('my360');const e=$('#events');e&&e.scrollIntoView({block:'start'})},jump:id=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},learn:k=>{S.act=k;G=null;save();show('academy')},hguide:()=>{gt='who';townSheet(S.ht)},
  path:k=>{S.path=k;save();rHome()},
  repath:()=>{S.path=null;save();rHome()},
  tool:k=>{S.tool=k;save();show('tools')},tsel:k=>{S.tool=k;save();rTools()},
@@ -1057,7 +1058,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sp'){
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==tab)show(h,true)});
 function start(d){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&!o.v){o.done={};o.move={};o.v=2}merge(o)}catch(e){}merge(d);migrate();calc();show(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home',true)}
 /* Standalone hosting only (not inside Claude): offline support and the install tip. */
-try{const hosted=location.protocol==='https:'&&!/claude/i.test(location.hostname)&&!window.claude,alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(hosted&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(hosted&&!alone)document.getElementById('installtip').hidden=false}catch(e){}
+try{const hosted=location.protocol==='https:'&&!/claude/i.test(location.hostname)&&!window.claude,alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(hosted&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(hosted&&!alone){document.getElementById('installtip').hidden=false;document.getElementById('heroinstall').hidden=false}}catch(e){}
 try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>S)}catch(e){}
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start(window.claude&&window.claude.hot&&window.claude.hot.data||{});
 </script>
