@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hudson Valley 360</title>
+<meta name="claude:search" content="Hudson Valley 360 is a real estate companion app for New York's Hudson Valley from Richard Bishop of Briante Realty Group. A visitor picks a path such as buying, selling or relocating and gets a step-by-step roadmap, opens the home search, browses local events, filters 25 towns with resident guides, runs monthly payment, cash-to-close and seller net calculators, and studies real estate vocabulary with flip cards and leveled games. It is a phone-first tabbed app on white with black and red accents and a river photo.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HV 360">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: phone-first single column on snow white; black type and rules, red as the one accent; fixed bottom tabs. Single light theme by choice. */
+:root{color-scheme:light;--paper:#FFFFFF;--card:#FFFFFF;--ink:#111111;--mute:#595959;--line:#E3E3E3;--deep:#111111;--river:#C8102E;--red:#C8102E;--ok:#1F7A52;--soft:#F5F5F5;
+--display:"Fraunces",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);padding-bottom:84px;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:1.5rem}h3{font-size:1.15rem}p{margin:0}a{color:var(--river)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #C8102E;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.stack{display:flex;flex-direction:column;gap:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.rowb{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.eye{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.mute{color:var(--mute)}.sm{font-size:.86rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--red);background:var(--red);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--red)}.btn.s{min-height:36px;padding:0 12px;font-size:.88rem}
+.lnk{background:none;border:0;padding:0;color:var(--river);font-weight:600;text-decoration:underline;cursor:pointer}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+section[hidden]{display:none}
+#events,#season{scroll-margin-top:90px}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#fff;color:var(--ink);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--red)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand b{font-family:var(--display);font-size:1.15rem;font-weight:600}.brand b i{color:#C8102E;font-style:normal}
+.brandrow{display:flex;gap:10px;align-items:center;min-width:0}.brandrow img{height:60px;width:42px;object-fit:contain;border-radius:4px;flex:none;background:#000}
+.head{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--red);flex:none;background:#fff}
+.brand small{display:block;font-size:.72rem;color:var(--mute)}
+
+</style>
+<header class="top"><div class="wrap">
+  <div class="brandrow"><img src="logo.jpg" alt="Briante Realty Group logo" width="42" height="60"><div class="brand"><b>Hudson Valley 360<i>°</i></b><small>Richard Bishop · Briante Realty Group, LLC · Private concept</small></div></div>
+  <button class="btn s" data-a="ask">Ask Rick</button>
+</div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<style>
+.hero{background:#1b1b1b url(hero.jpg) center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.28) 60%,rgba(0,0,0,.05))}
+.hero .wrap{position:relative;padding-top:56px;padding-bottom:150px}
+.hero h1{font-size:clamp(2rem,8vw,3rem);max-width:14ch}
+.hero p{max-width:40ch;color:#fff;margin-top:10px;text-shadow:0 1px 6px rgba(0,0,0,.5)}.hero h1{text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.hero .eye{color:#fff}
+.lift{margin-top:-84px;position:relative}
+.fh{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paths button{text-align:left;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:12px;padding:14px;cursor:pointer;min-height:92px}
+.paths b{display:block;font-size:1.02rem}.paths span{font-size:.84rem;color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.steps li.next{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.steps li.done b{text-decoration:line-through;color:var(--mute)}
+.steps label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.steps input,.tick input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok);flex:none}
+.steps small{display:block;color:var(--mute);font-size:.88rem;margin-top:2px}
+.steps .btn{align-self:flex-start;margin-left:34px}
+.pill{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--red);color:#fff;font-size:.7rem;font-style:normal;font-weight:700;vertical-align:middle}
+.tick{display:flex;gap:12px;align-items:flex-start;padding:6px 0}
+.two{display:grid;gap:14px}@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.rick{border-left:4px solid var(--red)}
+ul.plain{margin:0;padding-left:18px}
+</style>
+<section id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eye">New York's Hudson Valley</p>
+      <h1>Know your next step in the Valley.</h1>
+      <p>Tell us what you're here to do. You'll get a plan, the numbers and the towns that go with it.</p>
+    </div>
+  </div>
+  <div class="wrap stack lift">
+    <p class="sm fh"><a href="https://dos.ny.gov/system/files/documents/2025/03/nys-housing-and-anti-discrimination-notice_02.2025.pdf" target="_blank" rel="noopener">NYS Fair Housing &amp; Anti-Discrimination Notice</a> · Equal Housing Opportunity</p>
+    <div class="card stack" id="picker">
+      <div><p class="eye">Start here</p><h2>What brings you to the Valley?</h2></div>
+      <div class="paths">
+        <button data-a="path:buy"><b>Buying a home</b><span>First home or next home</span></button>
+        <button data-a="path:move"><b>Moving up from the city</b><span>Trading the subway for space</span></button>
+        <button data-a="path:sell"><b>Selling a home</b><span>From records to closing</span></button>
+        <button data-a="path:retire"><b>Rightsizing my home</b><span>Planning the next chapter</span></button>
+        <button data-a="path:life"><b>Building a Hudson Valley lifestyle</b><span>Events, outdoors and local life</span></button>
+        <button data-a="path:own"><b>Taking care of my home</b><span>Seasonal upkeep, records and who to call</span></button>
+      </div>
+      <p class="sm mute">Just looking? <button class="lnk" data-a="events">See what's happening this week</button>, <button class="lnk" data-a="tab:towns">browse the 25 towns</button> or <button class="lnk" data-a="tab:academy">take today's five-question quiz</button>.</p>
+    </div>
+    <div class="card stack" id="road" hidden></div>
+    <div class="card stack" id="evteaser"></div>
+    <div class="two">
+      <div class="card stack" id="season"></div>
+      <div class="card stack rick">
+        <div class="row" style="flex-wrap:nowrap;gap:14px"><img class="head" src="rick.jpg" alt="Richard Bishop" width="88" height="88"><div><p class="eye">Your Education Realtor</p><h3>Richard Bishop</h3><p class="sm mute">Briante Realty Group, LLC</p></div></div>
+        <p class="sm">New York State Licensed Real Estate Salesperson with <b>Briante Realty Group, LLC</b>. Rick helps you learn the market and make informed decisions.</p>
+        <p class="sm">Cell <a href="tel:+19142042546">914-204-2546</a><br>Email <a href="mailto:rbishop@hvrealtyteam.com">rbishop@hvrealtyteam.com</a></p>
+        <div class="row"><button class="btn s" data-a="ask">Send Rick my plan</button><a class="btn o s" href="https://www.hvrealtyteam.com/" target="_blank" rel="noopener">HVRealtyTeam.com ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOMES ================= -->
+<style>
+.big{display:flex;flex-direction:column;gap:10px}.big .btn{min-height:52px;font-size:1.02rem}
+</style>
+<section id="v-homes" hidden><div class="wrap stack pad">
+  <div><p class="eye">Real estate &amp; homeownership</p><h2>Find a home in the Valley</h2>
+  <p class="mute">Search listings through Rick's home search, then come back to save the ones you like and run the numbers.</p></div>
+  <div class="card stack">
+    <h3>Search homes for sale</h3>
+    <div class="big">
+      <a class="btn" href="https://hvrealtyteam.idxbroker.com/idx/search/basic" target="_blank" rel="noopener">Open Rick's home search ↗</a>
+      <a class="btn o" href="https://mls-client.com/180998B7" target="_blank" rel="noopener">MLS search app ↗</a>
+      <a class="btn o" href="https://hvrealtyteam.com/hudson-valley" target="_blank" rel="noopener">Homes and towns on HVRealtyTeam.com ↗</a>
+    </div>
+    <p class="sm mute">Listings open on Rick's existing search pages in a new tab. Hudson Valley 360 does not copy or display MLS listing data.</p>
+  </div>
+  <div class="card stack">
+    <h3>Start from a town</h3>
+    <label class="field">Town<select id="hometown"></select></label>
+    <div class="row"><a class="btn" id="homego" href="#" target="_blank" rel="noopener"></a><button class="btn o" id="homeguide" data-a="hguide">Resident guide</button></div>
+  </div>
+  <div class="two">
+    <div class="card stack"><h3>Found one you like?</h3><p class="sm mute">Copy the listing's link and keep it in My 360 beside your notes. Then check what it would cost each month.</p>
+      <div class="row"><button class="btn s" data-a="tab:my360">Save a home link</button><button class="btn o s" data-a="tool:pay">Monthly cost</button><button class="btn o s" data-a="tool:close">Cash to close</button></div></div>
+    <div class="card stack"><h3>Thinking of selling?</h3><p class="sm mute">Ask for a valuation, estimate what you would net, or read the seller's guide first.</p>
+      <div class="row"><a class="btn s" href="https://hvrealtyteam.idxbroker.com/idx/homevaluation" target="_blank" rel="noopener">Request a valuation ↗</a><button class="btn o s" data-a="tool:net">Seller net</button><a class="btn o s" href="https://hvrealtyteam.com/the-hudson-valley-transition" target="_blank" rel="noopener">Seller's academy ↗</a></div></div>
+  </div>
+  <div class="card stack"><div><h3>The Real Estate Playbook</h3><p class="sm mute">Pick the guide that fits your situation.</p></div>
+    <div class="row">
+      <a class="btn o s" href="https://hvrealtyteam.com/the-playbook-1" target="_blank" rel="noopener">First-time buyers ↗</a>
+      <a class="btn o s" href="https://hvrealtyteam.com/down-payment-resource" target="_blank" rel="noopener">Down payment resources ↗</a>
+      <a class="btn o s" href="https://hvrealtyteam.com/real-estate-investments" target="_blank" rel="noopener">Investment properties ↗</a>
+      <a class="btn o s" href="https://hvrealtyteam.com/moving-to-the-hudson-valley" target="_blank" rel="noopener">Moving to the Hudson Valley ↗</a>
+      <a class="btn o s" href="https://hvrealtyteam.com/relocating-in-retirement" target="_blank" rel="noopener">Retirement move ↗</a>
+      <a class="btn o s" href="https://hvrealtyteam.com/florida" target="_blank" rel="noopener">Florida relocation ↗</a>
+    </div></div>
+  <div class="card stack rick"><div class="row" style="flex-wrap:nowrap;gap:14px"><img class="head" src="rick.jpg" alt="Richard Bishop" width="88" height="88" style="width:64px;height:64px"><div><h3>Work with Rick</h3><p class="sm mute">Richard Bishop · NYS Licensed Real Estate Salesperson · Briante Realty Group, LLC</p></div></div>
+    <div class="row"><button class="btn s" data-a="ask">Ask Rick about a home</button><span class="sm">Cell <a href="tel:+19142042546">914-204-2546</a></span></div></div>
+  <p class="sm mute">Where applicable, a written buyer agreement is needed before touring with an MLS participant working with you. Broker compensation is negotiable. <a href="https://dos.ny.gov/system/files/documents/2025/03/nys-housing-and-anti-discrimination-notice_02.2025.pdf" target="_blank" rel="noopener">NYS Fair Housing &amp; Anti-Discrimination Notice</a> · Equal Housing Opportunity.</p>
+</div></section>
+
+<!-- ================= TOWNS ================= -->
+<style>
+.pad{padding-top:22px}
+.field{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.88rem}
+.field input,.field select,.field textarea{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:400;font-size:1rem;width:100%}
+.scroller{display:flex;gap:8px;flex-wrap:wrap}
+.tgrid{display:grid;gap:10px}@media(min-width:640px){.tgrid{grid-template-columns:1fr 1fr}}
+.town{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 52px 14px 14px;text-align:left;cursor:pointer;width:100%}
+.town .cty{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--river)}
+.town h3{margin:2px 0 4px}.town p{font-size:.9rem;color:var(--mute)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tags span{font-size:.74rem;padding:2px 8px;border-radius:99px;background:var(--soft)}
+.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;line-height:1;color:var(--mute)}
+.heart[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.tw{position:relative}
+</style>
+<section id="v-towns" hidden><div class="wrap stack pad">
+  <div><p class="eye">25 communities · 5 counties</p><h2>Find towns by what's there</h2>
+  <p class="mute">Filter by physical features, save the ones you like and keep your own visit notes.</p></div>
+  <label class="field">Search towns<input id="q" type="search" placeholder="Beacon, Carmel, Kingston…" autocomplete="off"></label>
+  <div class="scroller" id="f-cty" role="group" aria-label="County"></div>
+  <div class="scroller" id="f-feat" role="group" aria-label="Features"></div>
+  <p class="sm mute" id="tcount"></p>
+  <div class="tgrid" id="tlist"></div>
+  <p class="sm mute">Filters use physical features only. Community descriptions are informational, not assessments of suitability. Review official school, tax, accessibility and transportation resources independently.</p>
+</div></section>
+
+<!-- ================= TOOLS ================= -->
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);padding:4px;border-radius:12px}
+.seg button{min-height:44px;border:0;background:transparent;border-radius:9px;font-weight:600;cursor:pointer;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--red);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:16px}.out .big{color:var(--red)}
+.out .big{font-family:var(--display);font-size:2.4rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.out .sm{color:var(--mute)}
+.split{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:12px 0 8px;background:#E3E3E3}.split i{display:block}
+.leg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.leg li{display:flex;justify-content:space-between;gap:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.ex{font-weight:400;color:var(--mute);font-size:.76rem}
+</style>
+<section id="v-tools" hidden><div class="wrap stack pad">
+  <div><p class="eye">Run the numbers</p><h2>What it really costs</h2>
+  <p class="mute">Three calculators that share your figures. Fields marked "example" are placeholders. Replace them with your own quotes.</p></div>
+  <div class="seg" role="group" aria-label="Calculator">
+    <button data-a="tsel:pay">Monthly cost</button><button data-a="tsel:close">Cash to close</button><button data-a="tsel:net">Seller net</button>
+  </div>
+
+  <div id="t-pay" class="stack">
+    <div class="card fgrid">
+      <label class="field">Home price ($)<input id="c-p" class="calc" type="number" inputmode="decimal" min="0" step="1000"></label>
+      <label class="field">Down payment (%)<input id="c-dn" class="calc" type="number" inputmode="decimal" min="0" max="100" step="0.5"></label>
+      <label class="field">Interest rate (%) <span class="ex" id="ratenote"></span><input id="c-r" class="calc" type="number" inputmode="decimal" min="0" step="0.01"></label>
+      <label class="field">Term<select id="c-y" class="calc"><option value="30">30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></label>
+      <label class="field">Property taxes per year ($) <span class="ex">from the listing or tax bill</span><input id="c-tx" class="calc" type="number" inputmode="decimal" min="0" step="100"></label>
+      <label class="field">Home insurance per year ($) <span class="ex">example</span><input id="c-ins" class="calc" type="number" inputmode="decimal" min="0" step="50"></label>
+      <label class="field">HOA or common charges per month ($)<input id="c-hoa" class="calc" type="number" inputmode="decimal" min="0" step="10"></label>
+      <label class="field">PMI rate per year (%) <span class="ex">applies under 20% down</span><input id="c-pmi" class="calc" type="number" inputmode="decimal" min="0" step="0.05"></label>
+    </div>
+    <div class="out"><p class="sm">Estimated total monthly cost</p><p class="big" id="o-total"></p><div class="split" id="o-bar"></div><ul class="leg" id="o-leg"></ul><p class="sm" id="o-loan" style="margin-top:10px"></p></div>
+    <p class="sm mute">In the Hudson Valley, property taxes are often the second-largest part of the payment, so this adds them to principal and interest. The rate starts at Freddie Mac's weekly national average; your own rate depends on your lender, credit, loan type and points. Illustrative only. Not a financing offer or rate quote.</p>
+  </div>
+
+  <div id="t-close" class="stack" hidden>
+    <div class="card fgrid">
+      <label class="field">County<select id="c-cty" class="calc"><option value="0.8">Dutchess, Putnam or Orange</option><option value="1.05">Westchester (outside Yonkers)</option><option value="0">Ulster or other (enter rate)</option></select></label>
+      <label class="field">Borrower's mortgage tax rate (%)<input id="c-mr" class="calc" type="number" inputmode="decimal" min="0" step="0.05"></label>
+      <label class="field">Lender and appraisal fees ($) <span class="ex">example</span><input id="c-len" class="calc" type="number" inputmode="decimal" min="0" step="50"></label>
+      <label class="field">Title insurance and search ($) <span class="ex">example</span><input id="c-ttl" class="calc" type="number" inputmode="decimal" min="0" step="50"></label>
+      <label class="field">Your attorney ($) <span class="ex">example</span><input id="c-att" class="calc" type="number" inputmode="decimal" min="0" step="50"></label>
+      <label class="field">Inspections ($) <span class="ex">example</span><input id="c-insp" class="calc" type="number" inputmode="decimal" min="0" step="25"></label>
+      <label class="field">Prepaid taxes, insurance, escrow ($) <span class="ex">example</span><input id="c-pre" class="calc" type="number" inputmode="decimal" min="0" step="100"></label>
+      <label class="field">Local transfer tax paid by buyer (%)<input id="c-ltt" class="calc" type="number" inputmode="decimal" min="0" step="0.05"></label>
+    </div>
+    <div class="out"><p class="sm">Estimated cash to close</p><p class="big" id="o-close"></p><ul class="leg" id="o-closeleg" style="margin-top:10px"></ul></div>
+    <p class="sm mute">Uses the price and down payment from Monthly cost. Mortgage recording tax is estimated at the borrower's share for a one- or two-family home (county rate less the 0.25% the lender pays, less $30). A 1% state "mansion tax" is added at $1,000,000 and above. A few municipalities, including Red Hook, Warwick and Peekskill, charge their own transfer tax. Your attorney and lender provide the real figures.</p>
+  </div>
+
+  <div id="t-net" class="stack" hidden>
+    <div class="card fgrid">
+      <label class="field">Sale price ($)<input id="c-sp" class="calc" type="number" inputmode="decimal" min="0" step="1000"></label>
+      <label class="field">Mortgage payoff ($)<input id="c-pay" class="calc" type="number" inputmode="decimal" min="0" step="1000"></label>
+      <label class="field">Total broker compensation (%) <span class="ex">negotiable; enter your agreed figure</span><input id="c-com" class="calc" type="number" inputmode="decimal" min="0" step="0.25"></label>
+      <label class="field">Your attorney ($) <span class="ex">example</span><input id="c-satt" class="calc" type="number" inputmode="decimal" min="0" step="50"></label>
+      <label class="field">Repairs or buyer credits ($)<input id="c-rep" class="calc" type="number" inputmode="decimal" min="0" step="100"></label>
+      <label class="field">Other costs ($)<input id="c-oth" class="calc" type="number" inputmode="decimal" min="0" step="100"></label>
+    </div>
+    <div class="out"><p class="sm">Estimated net proceeds</p><p class="big" id="o-net"></p><ul class="leg" id="o-netleg" style="margin-top:10px"></ul></div>
+    <p class="sm mute">New York State transfer tax is figured at $2 per $500 of price. Broker compensation is not set by law and is fully negotiable. Estimate only; it leaves out tax adjustments, liens and any local transfer tax.</p>
+  </div>
+</div></section>
+
+<!-- ================= ACADEMY ================= -->
+<style>
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.topics button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.topics button[aria-pressed="true"]{border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+.topics b{display:block;font-size:.92rem}.topics span{font-size:.78rem;color:var(--mute)}
+.flash{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1000px}
+.fc{display:block;position:relative;min-height:200px;transform-style:preserve-3d;transition:transform .55s}
+.flash.on .fc{transform:rotateY(180deg)}
+.fc>span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
+.fc .f{background:#fff;color:var(--ink);border:2px solid var(--ink);border-bottom:6px solid var(--red)}.fc .f b{font-family:var(--display);font-size:1.6rem}.fc .f small{color:var(--mute)}
+.fc .bk{background:var(--card);border:2px solid var(--red);transform:rotateY(180deg)}
+.flash.tall .fc{min-height:470px}.flash.tall .bk{justify-content:flex-start;align-items:stretch;text-align:left;gap:10px;overflow:auto}.flash.tall .bk>b{font-size:1.05rem;color:var(--red)}
+.acts{display:flex;flex-direction:column;gap:8px}
+.acts button,.lv button{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;width:100%}
+.acts i,.lv i{flex:none;width:36px;height:36px;border-radius:8px;background:var(--soft);color:var(--red);display:grid;place-items:center;font-style:normal;font-weight:700}
+.acts b,.lv b{display:block}.acts small,.lv small{display:block;color:var(--mute);font-size:.82rem}
+.acts button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),inset 0 -4px 0 var(--red)}
+.acts button[aria-pressed="true"] i{background:var(--red);color:#fff}
+.lv{display:flex;flex-direction:column;gap:8px}.lv button:disabled{opacity:.55;cursor:not-allowed}
+.clue{font:600 1.3rem/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;overflow-wrap:anywhere}
+.letters{display:flex;flex-wrap:wrap;gap:3px;min-height:34px}
+.letters i{font:700 1rem/1 ui-monospace,Menlo,Consolas,monospace;font-style:normal;min-width:22px;padding:8px 4px;border-radius:5px;text-align:center;color:#fff}
+.letters .ok{background:var(--ok)}.letters .no{background:var(--red)}
+.ev{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);position:relative;padding-right:46px}
+.ev .dt{flex:none;width:52px;height:56px;border-radius:8px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ev .dt b{font-size:1.25rem;line-height:1.1;letter-spacing:0}
+.ev h3{font-family:var(--body);font-size:1rem;font-weight:700}.ev .heart{top:12px;right:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card));font-weight:600}
+.opt.no{border-color:var(--red);background:var(--soft)}
+.daily{border-left:4px solid var(--red)}
+
+</style>
+<section id="v-academy" hidden><div class="wrap stack pad">
+  <div><p class="eye">Hudson Valley Real Estate Academy</p><h2>Speak the language before you sign</h2>
+  <p class="mute">Study the language, numbers and communities of Hudson Valley real estate. 80 concepts, four game levels per topic.</p></div>
+  <div class="card daily stack" id="dailycard"></div>
+  <div class="acts" id="acts" role="group" aria-label="Choose an academy activity"></div>
+  <div class="card stack" id="play" hidden></div>
+  <div class="stack" id="actpanel"></div>
+  <div class="card stack"><h3>Go deeper with Rick's guides</h3>
+    <div class="row">
+      <a class="btn o s" href="https://hvrealtyteam.com/1st-time-buyers-course" target="_blank" rel="noopener">First-time buyer course ↗</a>
+      <a class="btn o s" href="https://hvrealtyteam.com/the-hudson-valley-transition" target="_blank" rel="noopener">Buyer &amp; Seller Academy ↗</a>
+      <a class="btn o s" href="https://hvrealtyteam.com/the-playbook" target="_blank" rel="noopener">Real Estate Playbook ↗</a>
+      <a class="btn o s" href="https://hvrealtyteam.com/real-estate-investing" target="_blank" rel="noopener">Investing ↗</a>
+    </div></div>
+  <p class="sm mute">Your progress is saved in this browser. Definitions are simplified for learning. Consult your attorney, lender or another qualified professional about your own transaction.</p>
+</div></section>
+
+<!-- ================= MY 360 ================= -->
+<style>
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--river);border-radius:12px;padding:12px}
+.tile b{display:block;font-family:var(--display);font-size:1.7rem;font-variant-numeric:tabular-nums}.tile span{font-size:.84rem;color:var(--mute)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+</style>
+<section id="v-my360" hidden><div class="wrap stack pad">
+  <div><p class="eye">Your Hudson Valley</p><h2>My 360</h2><p class="mute">Your plan, towns, links and learning in one place.</p></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card stack" id="events"></div>
+  <div class="card stack"><h3>Saved towns</h3><ul class="list" id="mytowns"></ul></div>
+  <div class="card stack"><h3>Saved events</h3><ul class="list" id="myevents"></ul></div>
+  <div class="card stack"><h3>Saved home links</h3><p class="sm mute">Paste a listing link from your home search. Only the link is kept; no MLS data is copied.</p>
+    <div class="fgrid"><label class="field">Name<input id="h-name" type="text" placeholder="House near Beacon" maxlength="60"></label><label class="field">Listing link<input id="h-url" type="url" placeholder="https://…"></label></div>
+    <div class="row"><button class="btn s" data-a="addhome">Save link</button><a class="btn o s" href="https://hvrealtyteam.idxbroker.com/idx/search/basic" target="_blank" rel="noopener">Search homes ↗</a><span class="sm" id="h-msg" role="status"></span></div>
+    <ul class="list" id="myhomes"></ul></div>
+  <div class="card stack"><h3>Share your plan with Rick</h3><p class="sm mute">Builds a message with your path, progress, saved towns and latest estimate. Nothing leaves this page until you send it yourself.</p><div class="row"><button class="btn" data-a="ask">Write the message</button></div></div>
+  <div class="card stack" id="installtip" hidden><h3>Put this app on your Home Screen</h3><p class="sm"><b>iPhone or iPad:</b> open this page in Safari, tap the Share button, then "Add to Home Screen."</p><p class="sm"><b>Android:</b> open it in Chrome, tap the three-dot menu, then "Install app" or "Add to Home screen."</p><p class="sm mute">It opens full screen from its own icon and keeps working without a signal.</p></div>
+  <p class="sm mute">My 360 is stored in this browser only. It does not create an account, send anything to the brokerage, or sync between devices. Avoid saving private or password-protected links. <button class="lnk" data-a="reset">Erase everything saved here</button> <span id="resetmsg" role="status"></span></p>
+</div></section>
+</main>
+
+<!-- ================= FOOTER / NAV / SHEET ================= -->
+<style>
+footer{margin-top:28px;border-top:1px solid var(--line);padding:20px 0;font-size:.8rem;color:var(--mute)}
+footer .row a{font-weight:600}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#000;border-top:3px solid var(--red);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border:0;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.66rem;font-weight:600;color:#fff;cursor:pointer;padding:0}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current="page"]{background:var(--red);color:#fff}
+#sheet{position:fixed;inset:0;z-index:10;background:rgba(8,16,14,.6);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#sheet>div{background:var(--paper);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 28px;position:relative}
+#sheet .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.3rem;cursor:pointer}
+dl.who{margin:0;display:flex;flex-direction:column;gap:8px}dl.who dt{font-weight:700;font-size:.9rem}dl.who dd{margin:0;font-size:.88rem;color:var(--mute)}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.92rem}
+.ct span{display:flex;flex-direction:column}.ct>a{font-weight:600;white-space:nowrap}
+.seg.five{grid-template-columns:repeat(5,1fr)}.seg.five button{font-size:.72rem;padding:0 1px}
+.start{border-left:4px solid var(--red);background:var(--soft);border-radius:10px;padding:12px;font-size:.92rem}
+pre.msg{white-space:pre-wrap;font:inherit;font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;overflow-wrap:anywhere}
+</style>
+<footer><div class="wrap stack">
+  <img src="logo.jpg" alt="Briante Realty Group logo" width="63" height="90" style="width:63px;height:90px;object-fit:contain;background:#000;border-radius:4px">
+  <p><b>Hudson Valley 360°</b> is a private prototype for Richard Bishop, New York State Licensed Real Estate Salesperson. Real estate services through <b>Briante Realty Group, LLC</b> · Angela Briante, Licensed Real Estate Broker · 38 Gleneida Avenue, Carmel, NY 10512 · Office 845-225-2020 · Rick's cell 914-204-2546 · rbishop@hvrealtyteam.com</p>
+  <p>Not an independent brokerage. No MLS affiliation or approval implied. Equal Housing Opportunity. This prototype does not collect or transmit personal information; saved items and progress stay in your browser. Educational content is not legal, tax, lending or inspection advice.</p>
+  <div class="row">
+    <a href="https://dos.ny.gov/system/files/documents/2025/03/nys-housing-and-anti-discrimination-notice_02.2025.pdf" target="_blank" rel="noopener">NYS Fair Housing &amp; Anti-Discrimination Notice</a>
+    <a href="https://www.brianterealtygroup.com/img/NYS-SOP.pdf" target="_blank" rel="noopener">Standard operating procedures</a>
+    <a href="https://hcr.ny.gov/system/files/documents/2025/12/dhrreasonableaccomnotice2025.pdf" target="_blank" rel="noopener">Tenants' accommodation rights</a>
+    <a href="https://dos.ny.gov/fair-housing-guidance" target="_blank" rel="noopener">Fair housing guidance</a>
+    <a href="https://www.brianterealtygroup.com/" target="_blank" rel="noopener">Brokerage website</a>
+  </div>
+</div></footer>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-a="tab:home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</button>
+  <button data-a="tab:homes"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Homes</button>
+  <button data-a="tab:towns"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.800 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Towns</button>
+  <button data-a="tab:tools"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h0M16 12h0M8 16h2M12 16h0M16 16h0"/></svg>Numbers</button>
+  <button data-a="tab:academy"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5"/></svg>Academy</button>
+  <button data-a="tab:my360"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.600-7 8-7s8 3 8 7"/></svg>My 360</button>
+</nav>
+
+<div id="sheet" hidden><div role="dialog" aria-modal="true" aria-label="Details"><button class="x" data-a="close" aria-label="Close">×</button><div id="sheetbody" class="stack"></div></div></div>
+
+<script>
+const SITE='https://hvrealtyteam.com/';
+const PATHS={
+ buy:{label:'Buying a home',steps:[
+  {t:'Set your monthly comfort number',d:'Decide what you can pay each month with taxes and insurance included, before you look at prices.',a:['tool','pay','Run monthly cost']},
+  {t:'Talk to a lender and get pre-approved',d:'A pre-approval shows sellers you can close and tells you your real ceiling. Ask about down payment programs too.',a:['url','down-payment-resource','Down payment resources']},
+  {t:'Understand how representation works',d:'You choose how you are represented. Broker compensation is negotiable, and a written buyer agreement comes before touring with an MLS participant working with you.',a:['topic','fair','Learn the terms']},
+  {t:'Shortlist your towns',d:'Filter by what matters to your days, save three or four, then visit.',a:['tab','towns','Browse towns']},
+  {t:'Tour homes and compare',d:'Save listing links in My 360 so your notes stay with each house.',a:['tab','homes','Search homes']},
+  {t:'Make an offer',d:'Price is one term. Contingencies, timing and financing can matter as much.',a:['topic','offer','Offer vocabulary']},
+  {t:'Inspect, then go to contract',d:'In New York, inspections usually follow the accepted offer and attorneys prepare the contract of sale.',a:['topic','home','Inspection terms']},
+  {t:'Plan your cash to close',d:'Add mortgage recording tax, title, attorney and prepaid items to your down payment.',a:['tool','close','Estimate cash to close']}]},
+ move:{label:'Moving up from the city',steps:[
+  {t:'Name what you are moving toward',d:'Space, a yard, a trailhead. Write your top three so every town visit has a test.',a:['url','moving-to-the-hudson-valley','Relocation guide']},
+  {t:'Test the trip',d:'Ride or drive your real commute at the real hour before you fall for a house.',a:['feat','train','Towns with a train station']},
+  {t:'Spend a weekend in two or three towns',d:'Coffee, groceries, a walk at dusk. Add your notes to each saved town.',a:['tab','towns','Browse towns']},
+  {t:'Learn the systems you have not owned',d:'Wells, septic, oil or propane heat and private roads are common here. Know the questions to ask.',a:['topic','land','Land and utilities']},
+  {t:'Set your monthly comfort number',d:'Property taxes change the picture. Put them in the estimate from day one.',a:['tool','pay','Run monthly cost']},
+  {t:'Get pre-approved and choose representation',d:'Compensation is negotiable and your buyer agreement is signed before touring.',a:['topic','fair','Learn the terms']},
+  {t:'Tour, offer and go to contract',d:'Attorneys prepare the contract after an accepted offer.',a:['tab','homes','Search homes']},
+  {t:'Plan your cash to close',d:'Closing costs here differ from a co-op purchase in the city.',a:['tool','close','Estimate cash to close']}]},
+ sell:{label:'Selling a home',steps:[
+  {t:'Decide your timing and next address',d:'Your move-out date shapes pricing, preparation and contract terms.',a:['url','the-hudson-valley-transition','Seller\u2019s academy']},
+  {t:'Gather your records',d:'Deed, survey, tax bills, permits and certificates of occupancy, utility costs, well and septic records.',a:['topic','close','Closing and title terms']},
+  {t:'Complete the property condition disclosure',d:'New York\u2019s Property Condition Disclosure Statement goes to the buyer before a contract is signed. Your attorney can walk you through it.',a:['topic','sell','Selling vocabulary']},
+  {t:'Talk price and marketing with Rick',d:'Review recent comparable sales and agree on a plan.',a:['url','https://hvrealtyteam.idxbroker.com/idx/homevaluation','Request a valuation']},
+  {t:'Prepare the house',d:'Fix the small things, clear the surfaces and let the light in before photos.'},
+  {t:'Estimate your net',d:'See what is left after payoff, transfer tax, compensation and attorney fees.',a:['tool','net','Run seller net']},
+  {t:'Review offers on all their terms',d:'Financing, contingencies and closing date sit beside price.',a:['topic','offer','Offer vocabulary']},
+  {t:'Contract, then closing',d:'Attorneys handle the contract; you prepare for the walkthrough and the move.'}]},
+ retire:{label:'Rightsizing my home',steps:[
+  {t:'Picture the next chapter',d:'One floor, less upkeep, a shorter drive to the people you see most, or somewhere warmer. Start with the life, then the house.',a:['url','relocating-in-retirement','Retirement move guide']},
+  {t:'Know what your home could net',d:'A realistic number makes every later choice easier.',a:['tool','net','Run seller net']},
+  {t:'Price out the next place',d:'Compare the monthly cost of owning with what you pay now.',a:['tool','pay','Run monthly cost']},
+  {t:'Compare destinations',d:'Stay in the Valley or look farther. Save the towns you want to visit.',a:['tab','towns','Browse towns']},
+  {t:'Plan the sequence',d:'Sell first, buy first or bridge the gap. Talk it through with your attorney and lender.',a:['url','florida','Thinking about Florida?']},
+  {t:'Sort, donate and pass along',d:'Start with the rooms you use least. Give it more time than you think.'},
+  {t:'List and move',d:'When the plan is set, talk timing and pricing with Rick.',a:['url','https://hvrealtyteam.idxbroker.com/idx/homevaluation','Request a valuation']}]},
+ life:{label:'Building a Hudson Valley lifestyle',steps:[
+  {t:'Find your weekend rhythm',d:'Pick one thing from this week\u2019s list and go. Save the ones you want to remember.',a:['events','1','See what\u2019s happening']},
+  {t:'Get outside',d:'River walks, rail trails, mountain views. Start with the parks nearest you.',a:['url','https://parks.ny.gov/','New York State Parks']},
+  {t:'Shop and eat local',d:'Farm stands, markets and Main Street shops are how you meet a place.',a:['url','https://connecthv.com/directory?type=businesses','Local business directory']},
+  {t:'Visit a new town each month',d:'Filter by what you enjoy, save a few and keep notes on each visit.',a:['tab','towns','Browse towns']},
+  {t:'Join in',d:'A library card, a volunteer shift or a club is a quick way to get to know a place.',a:['url','https://www.uwdor.org/volunteer','Volunteer opportunities']},
+  {t:'Learn the local know-how',d:'Which town is that hamlet in? The town cards teach the names behind the mailing addresses.',a:['learn','towns','Town learning cards']},
+  {t:'Keep your favorites in one place',d:'Saved towns, events and notes live in My 360.',a:['tab','my360','Open My 360']}]},
+ own:{label:'Taking care of my home',steps:[
+  {t:'Work through this season\u2019s checklist',d:'Four upkeep tasks that change with the season, right on the Home screen.',a:['jump','season','This season\u2019s list']},
+  {t:'Know who to call',d:'Your town\u2019s resident guide lists the clerk, building department, utilities and haulers.',a:['tab','towns','Find my town\u2019s guide']},
+  {t:'Gather your house records',d:'Deed, survey, permits, certificate of occupancy, warranties and repair receipts in one folder.',a:['topic','close','Closing and title terms']},
+  {t:'Stay ahead of your systems',d:'Well, septic, heating and oil tank each have a service schedule. Write the dates down.',a:['topic','land','Land and utilities terms']},
+  {t:'Review your taxes and exemptions',d:'Check your assessment and whether you qualify for STAR or another exemption.',a:['topic','tax','Tax terms']},
+  {t:'Check insurance and escrow each year',d:'Premiums and taxes move, and your payment moves with them.',a:['tool','pay','Re-run monthly cost']},
+  {t:'Keep an eye on your home\u2019s value',d:'A current estimate helps with insurance, refinancing and future plans.',a:['url','https://hvrealtyteam.idxbroker.com/idx/homevaluation','Request a valuation']}]}
+};
+const CTY={D:'Dutchess',P:'Putnam',U:'Ulster',O:'Orange',W:'Westchester'};
+const FEAT={train:'Train station',river:'Riverfront',village:'Village center',trails:'Trails',lakes:'Lakes & reservoirs',farms:'Farms & orchards',arts:'Arts'};
+const TOWNS=[
+ {n:'Beacon',c:'D',b:'Riverfront, Mount Beacon and Main Street arts venues.',f:['train','river','village','trails','arts'],rail:'Metro-North Hudson Line',g:'beacon'},
+ {n:'Cold Spring',c:'P',b:'Hudson Highlands, historic village streets and riverfront paths.',f:['train','river','village','trails'],rail:'Metro-North Hudson Line',g:'cold-spring'},
+ {n:'Rhinebeck',c:'D',b:'Historic village, local dining and independently owned shops.',f:['train','village','farms','arts'],rail:'Amtrak at Rhinecliff',g:'rhinebeck'},
+ {n:'New Paltz',c:'U',b:'Shawangunk landscapes, historic sites and outdoor recreation.',f:['village','trails','farms']},
+ {n:'Fishkill',c:'D',b:'Historic village, regional road connections and local shops.',f:['village'],g:'fishkill'},
+ {n:'Carmel',c:'P',b:'Reservoir landscapes, local parks and village businesses.',f:['lakes'],g:'carmel'},
+ {n:'Highland',c:'U',b:'Walkway access, nearby orchards and Hudson River scenery.',f:['river','trails','farms']},
+ {n:'Kingston',c:'U',b:'Historic districts, waterfront and arts venues.',f:['river','village','arts']},
+ {n:'Poughkeepsie',c:'D',b:'Hudson River waterfront, Walkway and rail connections.',f:['train','river','trails','arts'],rail:'Metro-North Hudson Line and Amtrak',g:'poughkeepsie'},
+ {n:'Warwick',c:'O',b:'Village businesses, farms and orchards.',f:['village','farms']},
+ {n:'Peekskill',c:'W',b:'Riverfront parks, performing arts and rail connections.',f:['train','river','arts'],rail:'Metro-North Hudson Line',g:'peekskill'},
+ {n:'Pawling',c:'D',b:'Village center, trails and Harlem Line rail access.',f:['train','village','trails'],rail:'Metro-North Harlem Line',g:'pawling'},
+ {n:'Brewster / Southeast',c:'P',b:'Rail access, village businesses and local recreation.',f:['train','village','lakes'],rail:'Metro-North Harlem Line',g:'southeast'},
+ {n:'East Fishkill',c:'D',b:'Parks, Hopewell Junction and access to the Taconic State Parkway.',f:['trails'],g:'east-fishkill'},
+ {n:'LaGrange',c:'D',b:'Local parks and road connections in central Dutchess.',f:['trails']},
+ {n:'Mahopac',c:'P',b:'Lake Mahopac, shops and local recreation.',f:['lakes'],g:'carmel'},
+ {n:'Millbrook',c:'D',b:'Village shops, countryside and equestrian recreation.',f:['village','farms'],g:'millbrook'},
+ {n:'Pleasant Valley',c:'D',b:'Open spaces, local parks and businesses.',f:[]},
+ {n:'Red Hook',c:'D',b:'Farm stands, village streets and cultural attractions.',f:['village','farms','arts']},
+ {n:'Wappingers Falls',c:'D',b:'Historic village, Wappinger Creek and shopping corridors.',f:['village'],g:'wappingers-falls'},
+ {n:'Yorktown',c:'W',b:'Trails, parks and local business districts.',f:['trails'],g:'yorktown'},
+ {n:'Somers',c:'W',b:'Open space, local recreation and historic places.',f:['trails','lakes'],g:'somers'},
+ {n:'Bedford & Katonah',c:'W',b:'Hamlet centers, arts and wooded landscapes.',f:['train','village','arts'],rail:'Metro-North Harlem Line'},
+ {n:'Marlboro',c:'U',b:'Orchards, vineyards and river scenery along Route 9W.',f:['river','farms'],g:'marlboro'},
+ {n:'Cornwall',c:'O',b:'Hudson Highlands, village streets and outdoor arts.',f:['river','village','trails','arts']}
+];
+/* Resident guide data carried over from the original Hudson Valley 360 (reviewed December 20, 2026). Contact = [name, phone, url]. */
+const DDIR='https://www.dutchessny.gov/Municipalities/Municipality-Contact-and-Court-Information.htm',UDIR='https://www.ulstercountyny.gov/Our-County/Local-Directory/Municipalities';
+const CARMEL=[['Town Clerk','845-628-1500','https://www.townofcarmelny.gov/223/Town-Clerk'],['Town Building Department','845-628-1500','https://www.townofcarmelny.gov/163/Building-Department']];
+const GUIDE={
+ 'Beacon':{m:'City of Beacon',s:'Beacon is an incorporated city; use city offices for property and local services.',k:[['Building Department','845-838-5020','https://beaconny.gov/index.php/departments/building-department/'],['City Hall','845-838-5000','https://beaconny.gov/']],tr:['The city offers a resident drop-off facility. Check city collection rules.',['City transfer station','','https://beaconny.gov/index.php/departments/transfer-station/']]},
+ 'Cold Spring':{m:'Village of Cold Spring',s:'Cold Spring is an incorporated village within Philipstown; confirm village versus town jurisdiction.',k:[['Village Clerk','845-265-3611','https://www.coldspringny.gov/217/Village-Clerk-Treasurers-Office'],['Town of Philipstown','845-265-5200','https://philipstown.com/'],['Village building department directory','','https://coldspringny.gov/m/directory']],tr:['The village posts curbside garbage and recycling information.',['Village waste and recycling','','https://www.coldspringny.gov/223/Recycling-and-Waste-Disposal-Information']]},
+ 'Rhinebeck':{m:'Town of Rhinebeck',s:'Rhinebeck has both a town and an incorporated village; ask which handles your parcel.',k:[['Town Clerk','845-876-3409','https://www.rhinebeckny.gov/contact-info.html'],['Village Clerk','845-876-7015','https://villageofrhinebeck.gov/village-clerk'],['Town Building Department','845-876-6296','https://www.rhinebeckny.gov/building-department.html']]},
+ 'New Paltz':{m:'Town of New Paltz',s:'The Village of New Paltz is within the town; identify the correct building and utility jurisdiction.',k:[['Town Clerk / Tax Collector','845-255-0100','https://www.townofnewpaltzny.gov/town-clerktax-collector'],['Village Clerk','845-255-0130','https://villageofnewpaltz.gov/clerks-office/'],['Village Building Department','845-255-0102','https://villageofnewpaltz.gov/building-department/']],tr:['Check town recycling and reuse facility rules and village services.',['Town recycling / reuse','','https://www.townofnewpaltzny.gov/recyclingreuse/pages/about-us']]},
+ 'Fishkill':{m:'Town of Fishkill',s:'The Town of Fishkill and Village of Fishkill have distinct offices and service arrangements.',k:[['Town Hall / Clerk','845-831-7800','https://www.fishkill-ny.gov/contact-form---town-clerk.html'],['Village Office','845-897-4430','https://www.vofishkill.gov/sanitation/'],['Town Building / Fire / Zoning','845-831-7800','https://www.fishkill-ny.gov/buildingfirezoning.html']]},
+ 'Carmel':{m:'Town of Carmel',s:'Carmel hamlet is in the Town of Carmel; postal addresses alone do not establish the municipality.',k:CARMEL},
+ 'Highland':{m:'Town of Lloyd',s:'Highland is a hamlet within the Town of Lloyd. For a Highland mailing address, verify the actual town before requesting records.',k:[['Town Hall / directory','845-691-2144','https://www.townoflloyd.gov/about/contacts_directory.php'],['Highway Department','845-691-7631','https://www.townoflloyd.gov/about/contacts_directory.php'],['Lloyd building permit application','845-691-2144','https://www.townoflloyd.com/sites/g/files/vyhlif3371/f/uploads/building_permit_long_form_application_02072025_0.pdf']]},
+ 'Kingston':{m:'City of Kingston',s:'The City of Kingston and Town of Kingston are separate municipalities. Check the parcel before choosing an office.',k:[['City Building Safety','845-331-1217','https://kingston-ny.gov/Building'],['City Hall','845-331-0080','https://kingston-ny.gov/'],['Town of Kingston','845-336-8853',UDIR]]},
+ 'Poughkeepsie':{m:'Town of Poughkeepsie',s:'The city and town of Poughkeepsie are different municipalities. A Poughkeepsie postal address is not enough to identify the jurisdiction.',k:[['Town Clerk / Town Hall','845-485-3600','https://www.townofpoughkeepsie-ny.gov/204/Clerk'],['City Hall','845-451-4200',DDIR],['Town Building Department','','https://www.townofpoughkeepsie-ny.gov/202/Building']]},
+ 'Warwick':{m:'Town of Warwick',s:'The Town of Warwick includes incorporated villages; check whether the property is in the Village of Warwick, Florida, Greenwood Lake or outside a village.',k:[['Town Hall / Clerk','845-986-1124','https://townofwarwickny.gov/staff-directory/'],['Town Building Department','845-986-1127','https://townofwarwickny.gov/building-department/']],tr:['The town lists curbside recycling and private garbage arrangements; villages may differ.',['Town recycling rules','','https://townofwarwickny.gov/recycling/']]},
+ 'Peekskill':{m:'City of Peekskill',s:'Peekskill is a city. Use the city Building / Code Enforcement office for property permit questions.',k:[['Building / Code Enforcement','914-734-4140','https://www.cityofpeekskillny.gov/221/Building-Code-Enforcement'],['City Hall','914-737-3400','https://www.cityofpeekskillny.gov/']],tr:['City DPW provides refuse collection and related services.',['City Public Works / refuse','','https://www.cityofpeekskillny.gov/189/City-Services-Department-of-Public-Works']]},
+ 'Pawling':{m:'Town of Pawling',s:'Pawling has both a town and a village. Village residents should check both where relevant.',k:[['Town Clerk','845-855-5040','https://pawling.org/contact-us/'],['Village Clerk','845-855-1122','https://villageofpawling.org/1211/Village-Clerk'],['Town Building Department','845-855-3244','https://pawling.org/building-department/']]},
+ 'Brewster / Southeast':{m:'Town of Southeast',s:'The Village of Brewster is within Southeast. Brewster mailing addresses can be outside the village and even outside the town.',k:[['Town Clerk','845-279-2196','https://southeast-ny.gov/m/directory/department?did=12'],['Village of Brewster Clerk','845-279-3760','https://www.brewstervillage-ny.gov/index.php/government/village-administration'],['Town Building / Code Enforcement','','https://www.southeast-ny.gov/m/directory/department?did=10']]},
+ 'East Fishkill':{m:'Town of East Fishkill',s:'Hopewell Junction is an East Fishkill hamlet. East Fishkill is separate from the Town and Village of Fishkill.',k:[['Town Clerk / Town Hall','845-221-9191','https://eastfishkillny.gov/town-clerk/'],['Construction permitting','845-221-2427','https://eastfishkillny.gov/permit-applications/']]},
+ 'LaGrange':{m:'Town of LaGrange',s:'LaGrangeville mailing addresses may cross town boundaries; confirm the parcel municipality before filing paperwork.',k:[['Town Clerk','845-452-1830','https://www.lagrangeny.gov/departments/town-clerk'],['Building and Fire Prevention','845-452-1830','https://www.lagrangeny.gov/departments/building-zoning-and-fire-prevention-department']]},
+ 'Mahopac':{m:'Town of Carmel',s:'Mahopac is a hamlet in the Town of Carmel; the town hall is in Mahopac. Verify the parcel for other postal areas.',k:CARMEL},
+ 'Millbrook':{m:'Village of Millbrook',s:'The Village of Millbrook is in the Town of Washington; verify whether the property is inside the village.',k:[['Village Clerk','845-677-3939','https://villageofmillbrookny.gov/departments/village-clerk/'],['Town of Washington','845-677-3419',DDIR],['Village Building Department','845-677-3939','https://villageofmillbrookny.gov/building-department/']]},
+ 'Pleasant Valley':{m:'Town of Pleasant Valley',s:'Use the Town of Pleasant Valley for local property and road questions, after confirming the exact municipal boundary.',k:[['Town Clerk','845-635-1111','https://www.pleasantvalley-ny.gov/']]},
+ 'Red Hook':{m:'Town of Red Hook',s:'The town includes the villages of Red Hook and Tivoli. Service and permit responsibilities can differ by village.',k:[['Town Clerk','','https://www.redhookny.gov/187/Town-Clerk'],['Village contacts','',DDIR],['Town Building & Zoning','845-758-4623','https://www.redhookny.gov/m/directory/department?did=6']]},
+ 'Wappingers Falls':{m:'Village of Wappingers Falls',s:'The incorporated village spans the towns of Wappinger and Poughkeepsie. Wappingers Falls mailing addresses often extend beyond the village.',k:[['Village Clerk','845-297-8773','https://wappingersfallsny.gov/village-clerk/'],['Town of Wappinger','845-297-4158',DDIR],['Town of Poughkeepsie','845-485-3600','https://www.townofpoughkeepsie-ny.gov/204/Clerk'],['Town of Wappinger Building Department','845-297-6256','https://townofwappingerny.gov/building-department/']]},
+ 'Yorktown':{m:'Town of Yorktown',s:'Yorktown Heights, Mohegan Lake and other postal names can include different jurisdictions. Verify the parcel.',k:[['Town Clerk','914-962-5722','https://www.yorktownny.gov/town-departments/town-clerk'],['Town building department directory','','https://www.yorktownny.gov/directory']]},
+ 'Somers':{m:'Town of Somers',s:'Somers includes hamlets rather than an incorporated Village of Somers. Confirm the town for a particular address.',k:[['Town Clerk','914-277-3323','https://www.somersny.gov/departments/town-clerk'],['Town Building Department','914-277-3539','https://www.somersny.gov/departments/building']]},
+ 'Bedford & Katonah':{m:'Town of Bedford',s:'Bedford and Katonah are hamlets within the Town of Bedford; parts of postal areas may lie elsewhere.',k:[['Town Clerk','914-666-4534','https://bedfordny.gov/365/Town-Clerk'],['Town Building Department','','https://www.bedfordny.gov/168/Building-Department']]},
+ 'Marlboro':{m:'Town of Marlborough',s:'Marlboro is a hamlet within the Town of Marlborough (note the spelling difference).',k:[['Town Clerk','845-795-5100','https://www.townofmarlboroughny.gov/m/directory/department?did=26'],['Town Building Department','845-795-2406','https://www.townofmarlboroughny.gov/m/directory/department?did=21']]},
+ 'Cornwall':{m:'Town of Cornwall',s:'Cornwall-on-Hudson is an incorporated village within the Town of Cornwall. Verify the correct office for your address.',k:[['Town Clerk','845-534-9100','https://cornwallny.gov/Town-Hall/Departments/Town-Clerk'],['Village Clerk','845-534-4200','https://cornwall-on-hudson.gov/Village-Clerk/Village-Clerk-Information'],['Town Building Department','845-534-9429','https://cornwallny.com/Town-Hall/Departments/Building-Department']]}
+};
+const CH=['Central Hudson','845-452-2700','https://www.cenhud.com/en/start-service-app/welcome-start-service/'],NYSEG=['NYSEG','','https://www.nyseg.com/en/moving'],ROYAL=['Royal Carting / Welsh (Casella)','845-896-6000','https://www.royalcarting.com/'],AAA=['AAA Carting','','https://www.aaacarting.com/contact-us'],HERRING=['Herring Septic','845-226-5405','https://www.herringseptic.com/septic-service-areas'],PUTSEP=['Putnam Septic','845-225-1118','https://www.putnamseptic.com/'],BOTTINI=['Bottini Fuel','','https://www.bottinifuel.com/about-us/service-area/'],KIMLIN=['Kimlin Energy','845-255-7324','https://www.kimlinenergy.com/heating-oil'],BURKE=['Burke Energy','','https://www.burkeenergy.com/oil-propane/heating-oil-services'];
+const DPDF='https://www.dutchessny.gov/Departments/Solid-Waste-Management/Docs/Weekly-curbside-pick-up-2025.pdf',PPDF='https://putnamcountyny.gov/images/Departments/Department_of_Health/recycle/PCDOH-SW-haulers-List-May2023.pdf';
+const WELL='If privately served, ask county environmental health about historical system plans, approvals, inspections and existing well records.';
+const COUNTY={
+ D:{dir:['Municipal directory','',DDIR],health:['Public Health Engineers','','https://www.dutchessny.gov/Departments/DBCH/42253.htm'],parcel:[['Municipal assessor directory','','https://www.dutchessny.gov/Municipalities/assessors.htm'],['Tax collection contacts','','https://www.dutchessny.gov/Municipalities/tax-collection-locations.htm']],clerk:['County Clerk document search','845-486-3404','https://www.dutchessny.gov/Departments/County-Clerk/document-search.htm'],foil:['County FOIL requests','','https://www.dutchessny.gov/County-Government/Dutchess-County-Government-FOIL-Request.htm'],well:WELL,power:[CH,NYSEG],trash:[['County-listed curbside haulers (2025 list; check current status)','',DPDF],ROYAL,AAA,['LaMela Sanitation','845-236-4222',DPDF],['Recycle Depot','845-452-3939',DPDF]],septic:[HERRING,PUTSEP],fuel:[BOTTINI,KIMLIN]},
+ P:{dir:['County municipal contacts','','https://www.putnamcountyny.gov/county-historian/'],health:['Well & septic public access portal','','https://putnamcountyny.gov/public-access-portal'],parcel:[['Putnam Image Mate parcel lookup','','https://putnam.sdgnys.com/search.aspx']],clerk:['County Clerk land records','','https://www.searchiqs.com/nyput/Login.aspx'],well:'Look up existing files using municipality, section/block/lot (SBL) and property type. Missing documents do not establish that there is no system or that it was approved.',power:[CH,NYSEG],trash:[['County hauler list (May 2023; confirm current status)','',PPDF],ROYAL,AAA,['Superior Waste Disposal','845-363-1064',PPDF]],septic:[HERRING,PUTSEP],fuel:[BOTTINI,KIMLIN,BURKE]},
+ U:{dir:['Municipal directory','',UDIR],health:['Water & wastewater regulation','','https://www.ulstercountyny.gov/Departments/Health/Environmental-Health-Division/Water-Wastewater-Regulation'],parcel:[['Tax maps & parcel viewer','','https://www.ulstercountyny.gov/Departments/Finance/Real-Property/Tax-Mapping']],clerk:['County Clerk records access','845-340-3288','https://clerk.ulstercountyny.gov/FAQ/archives/how-do-i-get-access-records'],foil:['County FOIL information','','https://www.ulstercountyny.gov/Government/Transparency/FOIL-Information'],well:WELL,power:[CH,NYSEG],trash:[['UCRRA waste & recycling','','https://ucrra.org/waste-recycling/'],ROYAL,['LaMela Sanitation','845-236-4222',DPDF]],septic:[HERRING,['Inspector Septic','','https://inspectorseptic.com/service-areas']],fuel:[BOTTINI,KIMLIN]},
+ O:{health:['Environmental Health','845-862-6201','https://www.orangecountyny.gov/535/Environmental-Health'],parcel:[['Orange County GIS','','https://gis.orangecountygov.com/ContactUs.html']],clerk:['County Clerk online records','','https://www.orangecountyny.gov/234/Online-Records'],well:WELL,power:[['Orange & Rockland','877-434-4100','https://www.oru.com/en/services-and-outages/service-management-page'],CH,NYSEG],trash:[['County transfer stations','845-862-7600','https://www.orangecountyny.gov/453/Orange-County-Transfer-Stations'],ROYAL],septic:[['Busy Bee Septic','845-204-3642','https://www.busybeesepticservices.com/septic-tank-pumping/']],fuel:[BOTTINI,KIMLIN]},
+ W:{health:['County health department','','https://health.westchestergov.com/'],parcel:[['County GeoHub & municipal parcel viewer','','https://gis.westchestercountyny.gov/']],clerk:['Westchester Records Online','','https://wro.westchesterclerk.com/Login/Login.aspx'],well:'Ask for the division responsible for private wells and onsite wastewater systems, and how to obtain existing property records.',power:[['Con Edison','800-752-6633','https://www.coned.com/en/services-and-outages/service-management-page'],NYSEG],trash:[AAA],septic:[PUTSEP],fuel:[KIMLIN,BURKE]}
+};
+/* Town learning cards: [fun fact written without the town's name so it doubles as a trivia clue, how to say it (optional)] */
+const FACTS={
+ 'Beacon':['Named for the signal fires patriots lit on the mountain above it during the Revolutionary War. A former Nabisco box-printing plant here now holds one of the country\u2019s largest contemporary art museums.'],
+ 'Cold Spring':['Its riverside foundry cast the Parrott guns used in the Civil War. The ruins are now a wooded preserve you can walk through.'],
+ 'Rhinebeck':['Home to an inn that has been welcoming guests since 1766, and to the fairgrounds that host the Dutchess County Fair every August.'],
+ 'New Paltz':['French Huguenots settled here in 1678, and a street of their stone houses from the early 1700s still stands.','new PAWLTS'],
+ 'Fishkill':['Its name comes from the Dutch for \u201cfish creek.\u201d During the Revolution it held a major supply depot for the Continental Army.'],
+ 'Carmel':['The county seat of Putnam. Its 1814 courthouse is among the oldest still in use in New York and sits beside Lake Gleneida.'],
+ 'Highland':['The western end of a 1.28-mile former railroad bridge, opened in 1889 and reborn in 2009 as a park 212 feet above the river.'],
+ 'Kingston':['New York\u2019s first capital, in 1777. One intersection in its Stockade District has pre-Revolutionary stone buildings on all four corners.'],
+ 'Poughkeepsie':['New York ratified the U.S. Constitution here in 1788. Its nickname is the Queen City of the Hudson.','puh-KIP-see'],
+ 'Warwick':['Its \u201cblack dirt\u201d farmland around Pine Island is famous for onions, and its fall Applefest fills the village.'],
+ 'Peekskill':['Named for the Dutch trader Jan Peeck. The company that became Crayola started here as a chemical works in the 1860s.'],
+ 'Pawling':['The only town where the Appalachian Trail has its own Metro-North stop, a small platform right on the trail.','PAW-ling'],
+ 'Brewster / Southeast':['The town\u2019s name describes its corner of the county. Gail Borden built a condensed milk factory in its village in the 1860s.'],
+ 'East Fishkill':['Its hamlet of Hopewell Junction has a restored 1873 train depot beside the Dutchess Rail Trail, and was long home to a major IBM chip plant.'],
+ 'LaGrange':['First named Freedom in 1821, then renamed for the French country estate of the Marquis de Lafayette.'],
+ 'Mahopac':['Its lake has three islands, and one of them holds a house built from a Frank Lloyd Wright design.','MAY-oh-pack'],
+ 'Millbrook':['Home to Innisfree Garden and the Cary Institute of Ecosystem Studies, with horse farms all around the village.'],
+ 'Pleasant Valley':['Wappinger Creek runs through the center of its hamlet, and the town also takes in Salt Point and part of Washington Hollow.'],
+ 'Red Hook':['Its name comes from the Dutch \u201cRoode Hoek.\u201d It holds a Frank Gehry concert hall at Bard College and a famous aerodrome of antique airplanes that carries a neighboring town\u2019s name.'],
+ 'Wappingers Falls':['Named for the area\u2019s original people and for the cascade on the creek that once powered its mills. The village sits in two different towns.','WOP-in-jerz'],
+ 'Yorktown':['Renamed in 1788 to honor the victory that ended the Revolutionary War. French troops under Rochambeau camped here.'],
+ 'Somers':['Known as the cradle of the American circus. An elephant named Old Bet toured from here in the early 1800s, and the Elephant Hotel is now the town hall.','SUM-erz'],
+ 'Bedford & Katonah':['In 1897 one of its hamlets was moved about half a mile to make way for a reservoir, with buildings pulled along tracks by horses.','kuh-TOE-nuh, for Katonah'],
+ 'Marlboro':['A fruit-growing hamlet on Route 9W whose hillside winery holds New York Farm Winery license number 1.'],
+ 'Cornwall':['Home to a 500-acre outdoor sculpture park, and to the mountain whose defense in the 1960s helped launch modern environmental law.']
+};
+function townBack(t){const g=GUIDE[t.n],f=FACTS[t.n],k=g.k[0];return`<b>${g.m} · ${CTY[t.c]} County</b>${f[1]?`<span class="sm"><b>Say it:</b> ${f[1]}</span>`:''}<span class="sm"><b>Did you know?</b> ${f[0]}</span>${t.f.length||t.rail?`<span class="sm"><b>You\u2019ll find:</b> ${[...t.f.filter(x=>x!=='train').map(x=>FEAT[x].toLowerCase()),...(t.rail?[t.rail]:[])].join(', ')}</span>`:''}<span class="sm"><b>Before you file paperwork:</b> ${g.s}</span><span class="sm"><b>First call:</b> ${k[0]}${k[1]?', '+k[1]:''}</span>`}
+const NET=[['FCC National Broadband Map','','https://broadbandmap.fcc.gov/home'],['NY Broadband Map','','https://www.mapmybroadband.dps.ny.gov/explore'],['Spectrum','','https://www.spectrum.com/address/localization'],['Optimum','','https://www.optimum.com/check-availability/communities'],['Verizon Home Internet','','https://www.verizon.com/home/internet/faq/']];
+const MOVE=[['Verify municipality and parcel ID','Confirm which offices hold your records.'],['Request property records','Permits, occupancy certificates, assessment and tax information.'],['Identify water and sewer','Public connection or private well/septic; request existing records.'],['Check electric and fuel','Set up the correct utility and oil/propane if used.'],['Arrange trash and internet','Confirm collection method and exact-address broadband.'],['Learn local services','Ask town offices for road maintenance, bulk pickup and emergency contacts.']];
+const WHO=[['Clerk / records access','Municipal forms, licenses, local records and FOIL requests.'],['Building / zoning','Permits, certificates of occupancy or compliance, prior approvals and open violations.'],['Assessor / tax receiver','Parcel identification, assessment, exemptions and property tax bills.'],['Highway / public works','Town-maintained roads, snow removal, drainage and local sanitation instructions.'],['Water / sewer district','Connection, bills, shutoff and transfer procedures. Confirm whether service is public or private.'],['County environmental health','Existing well and septic records and applicable health approvals.']];
+const TOPICS={
+ buy:['Buying a home',[['Pre-approval','A lender\u2019s written, conditional commitment to lend up to a set amount after reviewing your finances.'],['Contract deposit','Good-faith money paid at contract signing and held in escrow until closing.'],['Contingency','A condition in the contract that must be met for the sale to go forward.'],['Buyer\u2019s agent','A licensed agent who represents the buyer\u2019s interests in a purchase.'],['Listing','A home offered for sale through a broker under an agreement with the owner.'],['Final walkthrough','The buyer\u2019s last visit before closing to confirm the home\u2019s condition.']]],
+ fin:['Mortgage & financing',[['Principal','The amount borrowed, not counting interest.'],['APR','The yearly cost of a loan, including interest and certain fees, shown as a percentage.'],['PMI','Insurance that protects the lender when a conventional loan has less than 20% down.'],['Escrow account','An account the lender uses to collect and pay property taxes and insurance.'],['Loan-to-value','The loan amount divided by the home\u2019s value.'],['Rate lock','A lender\u2019s promise to hold an interest rate for a set period.']]],
+ offer:['Offers & contracts',[['Accepted offer','Terms the buyer and seller agree on before attorneys draft the contract.'],['Contract of sale','The binding agreement, prepared by attorneys in New York, that sets the terms of the sale.'],['Mortgage contingency','A clause that lets the buyer cancel if financing is not approved by a deadline.'],['Appraisal gap','The shortfall when an appraisal comes in below the contract price.'],['Escalation clause','Offer language that raises the price in set steps above competing offers, up to a cap.'],['Deal sheet','A summary of agreed terms sent to both attorneys to start the contract.']]],
+ sell:['Selling & marketing',[['Comparative market analysis','An agent\u2019s estimate of likely sale price based on similar recent sales.'],['Listing agreement','The contract that authorizes a broker to market and sell a property.'],['Days on market','How long a listing has been active before going under contract.'],['Staging','Arranging furniture and decor so buyers can picture living in the home.'],['Property condition disclosure','The New York form where a seller reports known conditions of the home.'],['Net proceeds','What the seller keeps after the payoff, taxes, fees and other costs.']]],
+ market:['Market intelligence',[['Inventory','The number of homes for sale at a given time.'],['Months of supply','How long current inventory would last at the present pace of sales.'],['Median sale price','The middle price when all sales are ranked from low to high.'],['Comparable','A recently sold home similar in location, size and condition.'],['Seller\u2019s market','Conditions where buyer demand outpaces the homes available.'],['List-to-sale ratio','Sale price divided by list price, shown as a percentage.']]],
+ home:['Home condition & systems',[['Home inspection','A professional\u2019s visual review of a home\u2019s structure and systems.'],['Radon','A naturally occurring gas that can collect indoors and is measured by testing.'],['Certificate of occupancy','A municipal document confirming a structure meets code for its use.'],['Heat pump','A system that heats and cools by moving heat instead of burning fuel.'],['Sump pump','A pump that removes water collecting in a basement pit.'],['Open permit','A building permit that was issued but never closed out by the municipality.']]],
+ land:['Hudson Valley land & utilities',[['Septic system','A private underground system that treats household wastewater on the property.'],['Well','A private water source drilled on the property and tested for flow and quality.'],['Easement','A right for someone else to use part of a property for a specific purpose.'],['Survey','A licensed surveyor\u2019s map showing boundaries and structures.'],['Wetlands buffer','A regulated area around wetlands where building is limited.'],['Private road','A road maintained by its owners instead of the municipality, often under a shared agreement.']]],
+ close:['Closing & title',[['Title insurance','A policy protecting against losses from defects in ownership records.'],['Title search','A review of public records for liens, claims and ownership history.'],['Deed','The document that transfers ownership of real property.'],['Closing disclosure','The lender\u2019s final statement of loan terms and closing costs, delivered before closing.'],['Mortgage recording tax','A New York tax paid when a mortgage is recorded, at a rate that varies by county.'],['Adjustments','Closing credits and charges that split costs such as taxes and fuel between buyer and seller.']]],
+ tax:['Taxes & ownership costs',[['Assessed value','The value a municipality assigns a property for tax purposes.'],['STAR','A New York program that reduces school taxes on a primary residence for eligible owners.'],['Equalization rate','The state\u2019s measure of a municipality\u2019s assessments relative to market value.'],['School tax','The property tax bill that funds the local school district, usually billed separately.'],['Transfer tax','A tax on the sale of real property, generally paid by the seller in New York.'],['HOA dues','Recurring fees paid to an association for shared amenities and upkeep.']]],
+ fair:['Representation & fair housing',[['Agency disclosure','The New York form explaining whom an agent represents in a transaction.'],['Dual agency','One brokerage representing both buyer and seller, allowed only with informed written consent.'],['Fair housing','Laws that prohibit discrimination in housing based on protected characteristics.'],['Steering','Illegally guiding buyers toward or away from areas based on protected characteristics.'],['Fiduciary duty','An agent\u2019s obligation of loyalty, confidentiality and care to a client.'],['Negotiable compensation','Broker fees are not set by law; client and broker agree on them.']]]
+};
+const SEASONS=[
+ ['Winter in the Valley',['Indoor gallery days at Dia Beacon and local museums','Clear-day winter hikes with long river views','Ski hills and tubing in the nearby Catskills'],['Service the heating system and check fuel levels','Watch gutters and eaves for ice dams','Test smoke and carbon monoxide alarms','Find and label your main water shutoff']],
+ ['Spring in the Valley',['Farmers markets move back outdoors','Waterfalls at full flow after the thaw','Garden and historic estate tours'],['Inspect the roof and gutters after winter','Test the sump pump before spring rain','Schedule septic pumping if it is due','Check grading and drainage around the foundation']],
+ ['Summer in the Valley',['Lake swimming and kayaking on the river','Outdoor concerts and theater','Pick-your-own berries at local farms'],['Service the air conditioning or heat pump','Seal the driveway and stain the deck','Test well water once a year','Trim trees away from the roof and lines']],
+ ['Fall in the Valley',['Apple and pumpkin picking','Foliage hikes in the Hudson Highlands','Harvest festivals and cideries'],['Book a chimney sweep and heating tune-up','Clean gutters after the leaves drop','Shut off and drain outdoor spigots','Review insurance and emergency contacts']]
+];
+
+/* ---------- state ---------- */
+/* Freddie Mac Primary Mortgage Market Survey weekly U.S. averages. Update all three values together. */
+const RATE={r30:7.15,r15:6.55,asof:'December 17, 2026'};
+const avgRate=y=>+y===15?RATE.r15:RATE.r30;
+const KEY='hv360.v1';
+const DEF={path:null,done:{},towns:[],notes:{},homes:[],known:{},best:{},daily:{d:'',streak:0},math:0,sea:{},move:{},lv:{},tk:{},tq:0,ev:[],ef:'All',gt:-1,act:'vocab',ht:0,tool:'pay',topic:'buy',f:{cty:'all',feat:[]},
+ calc:{p:450000,dn:20,r:RATE.r30,ru:0,y:30,tx:10800,ins:1800,hoa:0,pmi:0.5,cty:'0.8',mr:0.8,len:2500,ttl:2800,att:1500,insp:650,pre:4000,ltt:0,sp:500000,pay:180000,com:0,satt:1500,rep:0,oth:0}};
+let S=JSON.parse(JSON.stringify(DEF)),G=null,Q='';
+function merge(d){if(!d||typeof d!=='object')return;for(const k in DEF)if(d[k]!==undefined&&d[k]!==null)S[k]=(DEF[k]&&typeof DEF[k]==='object'&&!Array.isArray(DEF[k]))?Object.assign({},DEF[k],d[k]):d[k]}
+function migrate(){if(!S.calc.ru)S.calc.r=avgRate(S.calc.y);for(const k in S.best||{})if(!S.lv[k])S.lv[k]=[S.best[k],0,0,0]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>(n<0?'-$':'$')+Math.abs(Math.round(n)).toLocaleString('en-US');
+const day=o=>{const d=new Date();d.setDate(d.getDate()+(o||0));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function shuffle(a,rnd){a=a.slice();rnd=rnd||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function seeded(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const MORE={
+ buy:[['Buyer representation agreement','A written agreement that sets out an agent\u2019s services and compensation before touring homes.'],['Showing','A scheduled visit to tour a home that is for sale.']],
+ fin:[['Debt-to-income ratio','Monthly debt payments divided by gross monthly income.'],['Points','Fees paid to the lender up front to lower the interest rate.']],
+ offer:[['Attorney review','The period when each side\u2019s lawyer negotiates and approves the contract terms.'],['Closing date','The target day in the contract for transferring ownership.']],
+ sell:[['List price','The price at which a home is offered for sale.'],['Seller concession','A credit from the seller toward the buyer\u2019s costs.']],
+ market:[['Absorption rate','The share of available homes that sell in a given period.'],['Price per square foot','Sale price divided by the home\u2019s finished living area.']],
+ home:[['Oil tank','A tank that stores heating oil, above ground or buried, with age and condition worth checking.'],['Punch list','A list of items to finish or repair before closing or final payment.']],
+ land:[['Flood zone','A mapped area with elevated flood risk that can require flood insurance.'],['Setback','The minimum distance zoning requires between a structure and a property line.']],
+ close:[['Lien','A legal claim against a property for an unpaid debt.'],['Bargain and sale deed','A common New York deed in which the seller covenants against their own acts affecting title.']],
+ tax:[['Tax exemption','A reduction in assessed value for owners who qualify under a state or local program.'],['Escrow shortage','A gap in the escrow account when taxes or insurance rise, which raises the monthly payment.']],
+ fair:[['Protected class','A characteristic, such as race, disability or source of income, that fair housing law shields from discrimination.'],['Reasonable accommodation','A change in rules or services that gives a person with a disability equal use of housing.']]
+};
+for(const k in MORE)TOPICS[k][1].push(...MORE[k]);
+/* Real-life scenario for each term (level 3). ____ marks the missing term. */
+const SC={
+ 'Pre-approval':'Before touring, Maya asked her lender for a ____ so sellers would know she could finance the purchase.',
+ 'Contract deposit':'At contract signing, the buyers sent a 10% ____ to the seller\u2019s attorney to hold in escrow.',
+ 'Contingency':'The sale depended on the buyers getting a loan, a ____ written into the contract.',
+ 'Buyer\u2019s agent':'Sam hired a ____ to represent his side of the purchase.',
+ 'Listing':'A new ____ on Main Street came on the market Thursday through a local broker.',
+ 'Final walkthrough':'The morning of closing, the buyers did a ____ to confirm the house was empty and in the agreed condition.',
+ 'Buyer representation agreement':'Before the first tour, Dana signed a ____ spelling out her agent\u2019s services and pay.',
+ 'Showing':'The agent booked a 4 PM ____ so the buyers could tour the colonial.',
+ 'Principal':'Each payment covers interest first, then reduces the ____ still owed.',
+ 'APR':'Two loans had the same rate, but the one with higher fees showed a higher ____.',
+ 'PMI':'With 10% down on a conventional loan, the lender added monthly ____.',
+ 'Escrow account':'The lender pays the school tax bill out of the borrower\u2019s ____.',
+ 'Loan-to-value':'Borrowing $360,000 on a $450,000 home gives an 80% ____.',
+ 'Rate lock':'Worried rates would rise before closing, the buyers asked for a 60-day ____.',
+ 'Debt-to-income ratio':'The lender compared car and student loan payments with income to figure the ____.',
+ 'Points':'They paid ____ at closing to buy down the interest rate.',
+ 'Accepted offer':'Once both sides agreed on price and terms, they had an ____ and the attorneys took over.',
+ 'Contract of sale':'Both attorneys reviewed the ____ before the buyers signed it and sent the deposit.',
+ 'Mortgage contingency':'The loan was denied before the deadline, so the ____ let the buyers cancel and recover their deposit.',
+ 'Appraisal gap':'The home appraised $15,000 under the contract price, leaving an ____ to resolve.',
+ 'Escalation clause':'Their offer used an ____ to beat any competing bid by $2,000, up to a cap.',
+ 'Deal sheet':'The agents sent a ____ listing the price, parties and attorneys so the contract could be drafted.',
+ 'Attorney review':'During ____, the lawyers negotiated repair credits and contract language.',
+ 'Closing date':'The contract set an on-or-about ____ of March 15.',
+ 'Comparative market analysis':'To suggest a price, the agent prepared a ____ from three recent nearby sales.',
+ 'Listing agreement':'The owners signed a ____ authorizing the brokerage to market the home.',
+ 'Days on market':'After 45 ____ without an offer, the sellers revisited their price.',
+ 'Staging':'They rented furniture for ____ so the empty rooms would photograph well.',
+ 'Property condition disclosure':'On the ____, the sellers noted the roof\u2019s age and a past basement leak.',
+ 'Net proceeds':'After the payoff, transfer tax and fees, the sellers\u2019 ____ came to $210,000.',
+ 'List price':'The home went on the market at a ____ of $525,000.',
+ 'Seller concession':'The buyers asked for a $5,000 ____ toward their closing costs.',
+ 'Inventory':'With only 40 homes for sale in town, ____ was tight.',
+ 'Months of supply':'At the current sales pace, the county had about three ____.',
+ 'Median sale price':'Half the homes sold for more and half for less than the ____.',
+ 'Comparable':'The ranch that sold last month two streets over was the best ____.',
+ 'Seller\u2019s market':'Multiple offers within days are typical of a ____.',
+ 'List-to-sale ratio':'Homes selling at 102% of asking gave the town a high ____.',
+ 'Absorption rate':'Twenty sales a month out of 100 listings is a 20% ____.',
+ 'Price per square foot':'At $400,000 for 2,000 square feet, the ____ is $200.',
+ 'Home inspection':'The buyers scheduled a ____ to check the roof, furnace and foundation.',
+ 'Radon':'A test kit left in the basement for two days measured the ____ level.',
+ 'Certificate of occupancy':'The building department had no ____ on file for the finished basement.',
+ 'Heat pump':'The house heats and cools with an electric ____ in place of an oil boiler.',
+ 'Sump pump':'During heavy rain, the ____ kept the basement dry.',
+ 'Open permit':'The municipal search turned up an ____ for a deck built in 2009.',
+ 'Oil tank':'The inspector flagged a buried ____ and recommended testing.',
+ 'Punch list':'The builder finished the ____ of small fixes before closing.',
+ 'Septic system':'With no public sewer on the road, the home relies on a ____ in the back yard.',
+ 'Well':'The lender required a water test because the house has a private ____.',
+ 'Easement':'The utility company holds an ____ to run lines across the rear of the lot.',
+ 'Survey':'A new ____ showed the neighbor\u2019s fence sat two feet over the line.',
+ 'Wetlands buffer':'The planned addition fell inside the ____, so it needed approval.',
+ 'Private road':'Owners on the ____ split plowing costs under a maintenance agreement.',
+ 'Flood zone':'The lender required flood insurance because the lot sits in a ____.',
+ 'Setback':'Zoning requires a 30-foot front ____, which limited where the garage could go.',
+ 'Title insurance':'The buyers bought ____ in case an old ownership claim surfaced later.',
+ 'Title search':'The ____ uncovered an unpaid contractor\u2019s claim from 2015.',
+ 'Deed':'At closing, the seller signed the ____ transferring ownership.',
+ 'Closing disclosure':'Three business days before closing, the lender sent the ____ with final loan costs.',
+ 'Mortgage recording tax':'Their closing costs included the ____, figured on the loan amount and the county.',
+ 'Adjustments':'The buyer reimbursed the seller for prepaid taxes and leftover oil through closing ____.',
+ 'Lien':'The unpaid tax bill created a ____ that had to be cleared before the sale.',
+ 'Bargain and sale deed':'The contract called for a ____ with covenant against grantor\u2019s acts.',
+ 'Assessed value':'The town set the home\u2019s ____ at $310,000 for tax purposes.',
+ 'STAR':'As primary residents, they applied for ____ to lower their school taxes.',
+ 'Equalization rate':'To relate the town\u2019s assessments to market value, the attorney looked up its ____.',
+ 'School tax':'The September ____ bill arrived separately from the town and county bill.',
+ 'Transfer tax':'At closing, the seller paid the state ____ of $2 per $500 of price.',
+ 'HOA dues':'The townhouse\u2019s monthly ____ cover snow removal and the pool.',
+ 'Tax exemption':'After checking the eligibility rules, the homeowner applied for a ____ that lowered the assessment.',
+ 'Escrow shortage':'When taxes rose, the lender\u2019s yearly review found an ____ and raised the payment.',
+ 'Agency disclosure':'At their first substantive contact, the agent presented the ____ form to sign.',
+ 'Dual agency':'With one brokerage on both sides, the parties signed an informed consent to ____.',
+ 'Fair housing':'Refusing to show a home because of a buyer\u2019s religion violates ____ law.',
+ 'Steering':'Suggesting neighborhoods based on a buyer\u2019s ethnicity is illegal ____.',
+ 'Fiduciary duty':'Keeping a client\u2019s top price confidential is part of an agent\u2019s ____.',
+ 'Negotiable compensation':'Broker fees agreed between client and broker, with no rate fixed by law, are known as ____.',
+ 'Protected class':'Under New York law, lawful source of income is a ____.',
+ 'Reasonable accommodation':'Allowing a service animal despite a no-pets rule is a ____.'
+};
+/* Events carried over from the original app's community list, reviewed December 21, 2026.
+   [title, category, town, county, start, end, venue, when, note, url, source] */
+const EV_REVIEWED='December 21, 2026';
+const EVENTS=[
+ ['Catskill Mountain Railroad: The Polar Express','Seasonal','Kingston','Ulster','2026-12-21','2026-12-30','Westbrook Station, Kingston Plaza','Dec 21\u201323 and 27\u201330; reserved departure times','Holiday train ride. Check the operator\u2019s ticket calendar for availability and boarding times.','https://catskillmountainrailroad.com/event/the-polar-express/','Catskill Mountain Railroad'],
+ ['Kevin McCurdy\u2019s Holiday Spirit Festival','Seasonal','Wappingers Falls','Dutchess','2026-11-27','2026-12-26','Holiday Spirit Festival','Dec 23 from 5:30 PM; select dates through Dec 26','Outdoor seasonal lights; time-slot reservation required. Check ticket availability and weather notices.','https://www.holidayspiritfestival.com/dates---admission.html','Holiday Spirit Festival'],
+ ['Lumina: Magical Lights at Harvest Moon','Seasonal','North Salem','Westchester','2026-11-20','2026-12-30','Harvest Moon Farm & Orchard','Dec 17\u201330, 5\u20138 PM; closed Dec 24\u201325','Walk through the orchard\u2019s holiday light displays. Tickets and available sessions vary.','https://www.luminahm.com/','Harvest Moon Farm & Orchard'],
+ ['Peace, Love & Lights','Seasonal','Bethel','Sullivan','2026-11-27','2027-01-02','Bethel Woods Center for the Arts','Through Jan 2; drive-through Tue\u2013Sun 5\u201310 PM, Monday walk-through only','Last drive-through entry 9 PM. Check special holiday hours.','https://www.bethelwoodscenter.org/visit/kbyg-lights/','Bethel Woods Center for the Arts'],
+ ['Westchester\u2019s Winter Wonderland','Seasonal','Valhalla','Westchester','2026-11-19','2026-12-31','Kensico Dam Plaza','Select nights through Dec 31, 5:30\u20139:45 PM','Drive-through holiday light displays; check ticket sessions.','https://wwinterwonderland.com/','Westchester\u2019s Winter Wonderland'],
+ ['Wilderstein Holiday Tours','Seasonal','Rhinebeck','Dutchess','2026-12-26','2026-12-27','Wilderstein Historic Site','Dec 26 and 27: noon, 1, 2 and 3 PM','Guided tours of the holiday-decorated mansion. Limited space; check organizer for tickets.','https://wilderstein.org/calendar/','Wilderstein Historic Site'],
+ ['Rachael Sage: Back Home in a Holidaze','Music','Beacon','Dutchess','2026-12-27','2026-12-27','Towne Crier, 379 Main Street','Sun, Dec 27 · 6:30 PM','Solo acoustic performance on the Salon Stage.','https://townecrier.com/events/rachael-sage-back-home-in-a-holidaze-salon-stage/','Towne Crier Cafe'],
+ ['Paul Winter\u2019s Winter Solstice Celebration','Music','Woodstock','Ulster','2026-12-27','2026-12-27','Woodstock Playhouse','Sun, Dec 27 · 7:00 PM','A seasonal concert by Paul Winter and the Paul Winter Consort.','https://www.woodstockplayhouse.org/paulwinterconsort','Woodstock Playhouse'],
+ ['Medeski, Martin, Metzger, Cline','Music','Woodstock','Ulster','2026-12-29','2026-12-29','Bearsville Theater','Tue, Dec 29 · 8:00 PM','Concert; doors open 7 PM. Check ticket availability.','https://bearsvilletheater.com/event/medeski-martin-metzger-cline','Bearsville Theater'],
+ ['New Year\u2019s Eve Early Countdown at Bethel Woods','Seasonal','Bethel','Sullivan','2026-12-31','2026-12-31','Bethel Woods Center for the Arts, Holiday Hub','Thu, Dec 31 · 5:00\u20139:00 PM','Early-evening celebration with a 7 PM countdown.','https://www.bethelwoodscenter.org/peace-love-lights','Bethel Woods Center for the Arts'],
+ ['New Year\u2019s Eve: Chris Wells & The Silver Spaceship','Music','Woodstock','Ulster','2026-12-31','2027-01-01','Colony, 22 Rock City Road','Thu, Dec 31 · 9:00 PM to midnight','Live music with Freek\u2019s Garage; doors at 8 PM. Check the venue\u2019s admission policy.','https://www.eventbrite.com/e/nye-party-ft-chris-wells-and-the-silver-spaceship-w-freeks-garage-tickets-1986041270904','Colony Woodstock (Eventbrite)'],
+ ['Apple Eve','Seasonal','Warwick','Orange','2026-12-31','2027-01-01','Railroad Green, Railroad Avenue','Thu, Dec 31 · 11:30 PM to midnight','Free hometown New Year\u2019s celebration and midnight apple drop.','https://villageofwarwickny.gov/event/%F0%9F%8D%8E-apple-eve-2/?instance_id=4916','Village of Warwick']
+];
+const CALS=[['Rick\u2019s full calendar','https://hvrealtyteam.com/hv-things-to-do'],['ConnectHV events','https://connecthv.com/events'],['I Love NY','https://www.iloveny.com/']];
+const CCAL={D:[['Destination Dutchess','https://destinationdutchess.com/']],P:[['Putnam County Tourism','https://www.putnamcountyny.gov/tourism-home/']],U:[['Ulster County events','https://visitulstercountyny.com/events/']]};
+/* School sports. Westchester and Putnam play in Section One; Dutchess, Ulster and Orange mostly in Section IX. Add a town's own school link under town. */
+const SPORTS={
+ one:[['Section One schedules and scores (The Winning Moments)','https://section1.thewinningmoments.com/'],['Watch on NBC SportsEngine Play','https://www.sportsengineplay.com/'],['Section One Athletics','https://athletics.swboces.org/']],
+ nine:[['Section IX schedules and scores (Bound)','https://www.gobound.com/ny/nysphsaa-section-ix'],['Hudl fan pages','https://fan.hudl.com/'],['Section IX schedules','https://section9sports.org/'],['Kings of the 845 results','https://kot845.com/winter-sports/results/'],['Section IX on NFHS Network','https://www.nfhsnetwork.com/associations/nysphsaasix/basketball']],
+ town:{'Carmel':[['Carmel High School athletics','https://carmelhs.digitalsports.com/pages/schedule/schedule.php']],'Beacon':[['Beacon High School calendar','https://bhs.beaconk12.org/beacon-high-school-calendar']]}
+};
+/* Concert, recital and arts venues: [name, url, county code or * for regional, town (optional)] */
+const ARTS=[
+ ['Towne Crier Cafe','https://townecrier.com/','D','Beacon'],['Howland Cultural Center','https://www.howlandculturalcenter.org/','D','Beacon'],
+ ['Bardavon Opera House and Hudson Valley Philharmonic','https://www.bardavon.org/','D','Poughkeepsie'],['Fisher Center at Bard','https://fishercenter.bard.edu/','D','Red Hook'],
+ ['Center for Performing Arts at Rhinebeck','https://www.centerforperformingarts.org/','D','Rhinebeck'],['Arts Mid-Hudson','https://www.artsmidhudson.org/','D'],
+ ['UPAC in Kingston (Bardavon)','https://www.bardavon.org/','U','Kingston'],['Bearsville Theater','https://bearsvilletheater.com/','U'],['Woodstock Playhouse','https://www.woodstockplayhouse.org/','U'],
+ ['Chapel Restoration concerts','https://www.chapelrestoration.org/','P','Cold Spring'],['Putnam Arts Council','https://www.putnamartscouncil.com/','P'],
+ ['Paramount Hudson Valley Theater','https://paramounthudsonvalley.com/','W','Peekskill'],['Caramoor','https://caramoor.org/','W','Bedford & Katonah'],['Tarrytown Music Hall','https://tarrytownmusichall.org/','W'],['ArtsWestchester','https://artswestchester.org/','W'],
+ ['Sugar Loaf Performing Arts Center','https://www.sugarloafpac.org/','O'],['Orange County Arts Council','https://ocartscouncil.org/','O'],
+ ['Bethel Woods Center for the Arts','https://www.bethelwoodscenter.org/','*']
+];
+
+const N=8,PASS=6;
+const ALL=Object.values(TOPICS).flatMap(t=>t[1]);
+const act=a=>!a?'':a[0]==='url'?`<a class="btn o s" href="${a[1].startsWith('http')?a[1]:SITE+a[1]}" target="_blank" rel="noopener">${a[2]} ↗</a>`:`<button class="btn o s" data-a="${a[0]}:${a[1]}">${a[2]}</button>`;
+
+/* ---------- home ---------- */
+function pathStats(){const p=PATHS[S.path];if(!p)return null;const done=p.steps.filter((_,i)=>S.done[S.path+i]).length;return{p,done,n:p.steps.length}}
+function rHome(){
+ const st=pathStats();$('#picker').hidden=!!st;$('#road').hidden=!st;
+ if(st){const next=st.p.steps.findIndex((_,i)=>!S.done[S.path+i]);
+  $('#road').innerHTML=`<div class="rowb"><div><p class="eye">Your roadmap</p><h2>${st.p.label}</h2></div><button class="lnk" data-a="repath">Change path</button></div>
+  <div><div class="bar"><i style="width:${st.done/st.n*100}%"></i></div><p class="sm mute" style="margin-top:6px">${st.done===st.n?'Every step checked. Nicely done.':st.done+' of '+st.n+' steps done'}</p></div>
+  <ol class="steps">${st.p.steps.map((s,i)=>{const d=S.done[S.path+i];return`<li class="${d?'done':i===next?'next':''}"><label><input type="checkbox" id="st${i}" data-c="step:${i}" ${d?'checked':''}><span><b>${s.t}</b>${i===next?'<em class="pill">Next</em>':''}<small>${s.d}</small></span></label>${act(s.a)}</li>`}).join('')}</ol>`}
+ {const up=upcoming();$('#evteaser').innerHTML=`<div class="rowb"><div><p class="eye">Hudson Valley happenings</p><h3>${up.length?up.length+' events coming up':'What\u2019s happening'}</h3><p class="sm mute">${up.slice(0,2).map(([e])=>e[0]).join(' · ')}</p></div><button class="btn s" data-a="events">See events</button></div>`}
+ const si=Math.floor(((new Date().getMonth()+1)%12)/3),se=SEASONS[si];
+ $('#season').innerHTML=`<div><p class="eye">In season now</p><h3>${se[0]}</h3></div><ul class="plain sm">${se[1].map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div><p class="sm" style="font-weight:700">Around the house this season</p>${se[2].map((x,i)=>`<label class="tick sm"><input type="checkbox" id="se${si}${i}" data-c="sea:${si}-${i}" ${S.sea[si+'-'+i]?'checked':''}><span>${x}</span></label>`).join('')}</div>`;
+}
+
+/* ---------- events ---------- */
+const iso=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const upcoming=()=>{const today=iso();return EVENTS.map((e,i)=>[e,i]).filter(([e])=>e[5]>=today).sort((a,b)=>(a[0][4]>today?a[0][4]:today).localeCompare(b[0][4]>today?b[0][4]:today)||a[0][5].localeCompare(b[0][5]))};
+const links=a=>a.map(x=>`<a class="btn o s" href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('');
+const linkRow=(h,a)=>a.length?`<div><p class="sm" style="font-weight:700;margin-bottom:6px">${h}</p><div class="row">${links(a)}</div></div>`:'';
+function evCard([e,i]){const on=e[4]<=iso(),d=new Date(e[4]+'T12:00');return`<article class="ev"><div class="dt">${on?'<span>On</span><b>now</b>':`<span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b>`}</div><div><p class="eye">${e[1]} · ${e[2]}, ${e[3]} County</p><h3>${e[0]}</h3><p class="sm"><b>${e[6]}</b> · ${e[7]}</p><p class="sm mute">${e[8]} Confirm dates and times before you go. Source: ${e[10]}.</p><p class="sm"><a href="${e[9]}" target="_blank" rel="noopener">Event details ↗</a></p></div><button class="heart" aria-pressed="${S.ev.includes(e[0])}" aria-label="Save ${esc(e[0])}" data-a="evs:${i}">♥</button></article>`}
+const sportsFor=t=>[...(SPORTS.town[t.n]||[]),...(t.c==='W'||t.c==='P'?SPORTS.one:t.c==='D'?[...SPORTS.nine,SPORTS.one[0]]:SPORTS.nine)];
+const artsFor=t=>[...ARTS.filter(a=>a[3]===t.n),...ARTS.filter(a=>a[2]===t.c&&a[3]!==t.n),...ARTS.filter(a=>a[2]==='*')];
+/* School and local sports listings: [date, time, title, host town, county, venue, url, source]. Keep sorted by date then time.
+   Carried over from the original app's sports list, reviewed December 21, 2026. */
+const GAMES_REVIEWED='December 21, 2026';
+const WM='https://section1.thewinningmoments.com/basketball/games/',NF='https://www.nfhsnetwork.com/events/',S1='Winning Moments · Section One',N9='NFHS Network · Section IX',K9='Kings of the 845 · Section IX',R9='Section IX schedule report';
+const BW='https://bluewaterhealthyliving.com/news/national-news/new-york/',KB='https://kot845.com/winter-sports/results/?winter_kind=game&winter_school_id=school-1310&winter_sport=girls-basketball&winter_when=all';
+const GAMES=[
+ ['2026-12-22','3:15 PM','John Jay East Fishkill at Roy C. Ketcham • Boys JV basketball','Wappingers Falls','Dutchess','Roy C. Ketcham High School',WM+'aec9d8ed-0a78-4ea1-bff1-2623cee2d54b',S1],
+ ['2026-12-22','4:15 PM','Highland at Pine Plains • Boys JV basketball','Pine Plains','Dutchess','Stissing Mountain High School','https://www.nfhsnetwork.com/associations/nysphsaasix/basketball',N9],
+ ['2026-12-22','4:30 PM','Cornwall at Goshen • Boys JV basketball','Goshen','Orange','Goshen Central High School',NF+'goshen-central-high-school-goshen-ny/gam0ea4cd0c55',N9],
+ ['2026-12-22','4:30 PM','Hendrick Hudson at Walter Panas • Boys varsity basketball','Cortlandt Manor','Westchester','Walter Panas High School',WM+'57488993-8008-4c9f-b455-cc9a0e24917f',S1],
+ ['2026-12-22','4:30 PM','Mahopac at Lakeland • Girls varsity basketball','Shrub Oak','Westchester','Lakeland High School',WM+'c2b81873-5fec-44de-a6e5-c437e85d95fb',S1],
+ ['2026-12-22','4:30 PM','Ossining at Yorktown • Girls varsity basketball','Yorktown Heights','Westchester','Yorktown High School',WM+'dfae9246-5ac9-4c69-8d97-c1eee95c7649',S1],
+ ['2026-12-22','4:30 PM','Putnam Valley at Pleasantville • Boys varsity basketball','Pleasantville','Westchester','Pleasantville High School',WM+'aef9772a-e6f8-49af-b647-f46152d5e4b8',S1],
+ ['2026-12-22','4:30 PM','Yorktown at Hastings • Boys varsity basketball','Hastings-on-Hudson','Westchester','Hastings High School',WM+'306ef365-8b7e-4b3d-b137-2c3fe3f30c76',S1],
+ ['2026-12-22','4:45 PM','Brewster at John Jay Cross River • Boys JV basketball','Cross River','Westchester','John Jay Cross River High School',WM+'ed3bc5dc-dd58-4dfa-a4a6-20b77b579168',S1],
+ ['2026-12-22','4:45 PM','Lakeland at Mahopac • Boys JV basketball','Mahopac','Putnam','Mahopac High School Blue Gym',WM+'16c08ae1-05c7-43c6-ad46-5c8960047a8a',S1],
+ ['2026-12-22','5:00 PM','Carmel at Peekskill • Boys JV basketball','Peekskill','Westchester','Peekskill High School',WM+'b9fb5a04-7fbc-4db9-96b9-f0a98823db88',S1+'; Carmel High School athletics. Sources differ on the start time (5:00 or 6:45 PM)'],
+ ['2026-12-22','5:00 PM','Warwick Valley at Minisink Valley • Boys JV basketball','Slate Hill','Orange','Minisink Valley High School',NF+'minisink-valley-high-school-slate-hill-ny/gam6c351ad048',N9],
+ ['2026-12-22','5:15 PM','John Jay East Fishkill at Roy C. Ketcham • Girls varsity basketball','Wappingers Falls','Dutchess','Roy C. Ketcham High School',WM+'bc8afce1-6f27-4374-bf4d-973cf0c03486',S1],
+ ['2026-12-22','5:45 PM','Highland at Pine Plains • Boys varsity basketball','Pine Plains','Dutchess','Stissing Mountain High School (confirm venue)',BW+'section-9-boys-basketball-scores-schedule-for-the-2026-27-season/',R9],
+ ['2026-12-22','5:45 PM','Pine Plains at Highland • Girls basketball','Highland','Ulster','Highland High School',BW+'section-9-girls-basketball-scores-schedules-for-2026-27-season/',R9],
+ ['2026-12-22','6:00 PM','Cornwall at Beacon • Boys varsity wrestling','Beacon','Dutchess','Beacon High School','https://bhs.beaconk12.org/beacon-high-school-calendar','Beacon High School calendar'],
+ ['2026-12-22','6:00 PM','Cornwall at Goshen • Boys varsity basketball','Goshen','Orange','Goshen Central High School',NF+'goshen-central-high-school-goshen-ny/gamab5557fbd4',N9],
+ ['2026-12-22','6:00 PM','Poughkeepsie at Wallkill • Boys varsity basketball','Wallkill','Ulster','Wallkill High School gym','https://kot845.com/basketball/game-night/?fixture=h2026081002554173917a22b6b349e42',K9],
+ ['2026-12-22','6:15 PM','Mahopac at Lakeland • Girls JV basketball','Shrub Oak','Westchester','Lakeland High School',WM+'4be899fd-eb31-4dbd-8fa5-004c810cf269',S1],
+ ['2026-12-22','6:30 PM','Brewster at John Jay Cross River • Boys varsity basketball','Cross River','Westchester','JJHS Main Gym',WM+'677425f8-58f7-440c-9848-fb3358e8dce2',S1],
+ ['2026-12-22','6:30 PM','Lakeland at Mahopac • Boys varsity basketball','Mahopac','Putnam','Mahopac High School Blue Gym',WM+'92f6cafb-80b5-41cd-9ea7-6ef936bd1e37',S1],
+ ['2026-12-22','6:30 PM','Pine Bush at Kingston • Boys varsity basketball','Kingston','Ulster','Kingston High School','https://kot845.com/basketball/game-night/?fixture=h20260721115751728b8b81a0f44f743',K9],
+ ['2026-12-22','6:30 PM','Warwick Valley at Minisink Valley • Boys varsity basketball','Slate Hill','Orange','Minisink Valley High School',NF+'minisink-valley-high-school-slate-hill-ny/gambc07e65b12',N9],
+ ['2026-12-22','6:45 PM','Carmel at Peekskill • Boys varsity basketball','Peekskill','Westchester','Peekskill High School',WM+'7c1800d6-14f9-422b-b1b5-6d3ef6d22c50',S1+'; Carmel High School athletics. Sources differ on the start time (5:00 or 6:45 PM)'],
+ ['2026-12-22','7:00 PM','John Jay East Fishkill at Roy C. Ketcham • Boys varsity basketball','Wappingers Falls','Dutchess','Roy C. Ketcham High School',WM+'27b6499f-46b5-44b6-99d8-478c68147ea3',S1],
+ ['2026-12-23','5:00 PM','Warwick Valley at Minisink Valley • Girls JV basketball','Slate Hill','Orange','Minisink Valley High School',NF+'minisink-valley-high-school-slate-hill-ny/gam86e4967fc6',N9],
+ ['2026-12-23','6:30 PM','Warwick Valley at Minisink Valley • Girls varsity basketball','Slate Hill','Orange','Minisink Valley High School',NF+'minisink-valley-high-school-slate-hill-ny/gam3f162f1c08',N9],
+ ['2026-12-28','1:00 PM','Beacon at Monroe-Woodbury • Girls basketball tournament','Central Valley','Orange','Monroe-Woodbury tournament (confirm location)',BW+'section-9-girls-basketball-scores-schedules-for-2026-27-season/',R9],
+ ['2026-12-29','5:00 PM','Carmel at Mahopac • Boys varsity basketball','Mahopac','Putnam','Venue to be announced',WM+'bca4d900-dc99-41de-a767-7c3cae15581f',S1],
+ ['2026-12-31','12:00 PM and 5:00 PM','Harlem Globetrotters Rivalry Tour','White Plains','Westchester','Westchester County Center','https://www.harlemglobetrotters.com/world-tour/schedule/westchester-county-center/','Harlem Globetrotters'],
+ ['2027-01-05','6:00 PM','Beacon at Port Jervis • Girls varsity basketball','Port Jervis','Orange','Port Jervis High School',KB,K9],
+ ['2027-01-06','6:00 PM','Beacon at Washingtonville • Girls varsity basketball','Washingtonville','Orange','Washingtonville High School Gym',KB,K9],
+ ['2027-01-06','6:30 PM','Carmel at Brewster • Boys varsity basketball','Brewster','Putnam','Brewster High School gym',WM+'3a26409d-cd7e-446c-a53b-2990a94ef3ec',S1],
+ ['2027-01-06','6:45 PM','North Rockland at Roy C. Ketcham • Boys varsity basketball','Wappingers Falls','Dutchess','Roy C. Ketcham High School',WM+'4ccba3bc-3796-42ee-8894-9fc6a8015453',S1]
+];
+/* Which school names to look for in a listing's title for each town guide. */
+const SCHOOLS={'Beacon':['Beacon'],'Cold Spring':['Haldane'],'Rhinebeck':['Rhinebeck'],'New Paltz':['New Paltz'],'Fishkill':['John Jay East Fishkill'],'Carmel':['Carmel'],'Highland':['Highland'],'Kingston':['Kingston'],'Poughkeepsie':['Poughkeepsie','Spackenkill'],'Warwick':['Warwick'],'Peekskill':['Peekskill'],'Pawling':['Pawling'],'Brewster / Southeast':['Brewster'],'East Fishkill':['John Jay East Fishkill'],'LaGrange':['Arlington'],'Mahopac':['Mahopac'],'Millbrook':['Millbrook'],'Pleasant Valley':['Arlington'],'Red Hook':['Red Hook'],'Wappingers Falls':['Roy C. Ketcham'],'Yorktown':['Yorktown','Lakeland'],'Somers':['Somers'],'Bedford & Katonah':['John Jay Cross River','Fox Lane'],'Marlboro':['Marlboro'],'Cornwall':['Cornwall']};
+const gamesUp=()=>{const t=iso();return GAMES.filter(g=>g[0]>=t)};
+const gamesFor=t=>{const names=t.n.split(/ \/ | & /),sc=SCHOOLS[t.n]||[];return gamesUp().filter(g=>names.includes(g[3])||sc.some(s=>g[2].includes(s)))};
+function gameCard(g){const d=new Date(g[0]+'T12:00');return`<article class="ev" style="padding-right:0"><div class="dt"><span>${MON[d.getMonth()]}</span><b>${d.getDate()}</b></div><div><p class="eye">${g[1]} · ${g[3]}, ${g[4]} County</p><h3>${g[2]}</h3><p class="sm"><b>${g[5]}</b></p><p class="sm mute">Source: ${g[7]}. Confirm with the host school before you go.</p><p class="sm"><a href="${g[6]}" target="_blank" rel="noopener">Game details ↗</a></p></div></article>`}
+function sportsPanel(){const t=S.gt>=0?TOWNS[S.gt]:null,list=t?gamesFor(t):gamesUp();
+ return`<div class="stack" style="padding-top:4px"><label class="field">Show games for<select id="gtown"><option value="-1">All listed schools</option>${TOWNS.map((x,i)=>`<option value="${i}" ${S.gt===i?'selected':''}>${x.n} (${(SCHOOLS[x.n]||[]).join(', ')})</option>`).join('')}</select></label>
+ <p class="sm mute">${list.length} upcoming ${list.length===1?'game':'games'} · listings reviewed ${GAMES_REVIEWED}</p><div>${list.length?list.map(gameCard).join(''):'<p class="sm mute">No listed games for these schools right now. The live schedules below have the full season.</p>'}</div>
+ ${linkRow('Live schedules: Westchester and Putnam · Section One',SPORTS.one)}${linkRow('Live schedules: Dutchess, Ulster and Orange · Section IX',SPORTS.nine)}${linkRow('School pages',Object.values(SPORTS.town).flat())}
+ <p class="sm mute">Sports listings are schedules, not a promise of a livestream. Times and venues change; confirm with the host school.</p></div>`}
+
+function rEvents(){
+ const up=upcoming(),cats=['All',...new Set(up.map(([e])=>e[1])),'Sports','Saved'];if(!cats.includes(S.ef))S.ef='All';
+ const list=up.filter(([e])=>S.ef==='All'||(S.ef==='Saved'?S.ev.includes(e[0]):e[1]===S.ef));
+ $('#events').innerHTML=`<div><p class="eye">Hudson Valley happenings</p><h2>If you lived here…</h2><p class="sm mute">${up.length} upcoming ${up.length===1?'event':'events'} · listings reviewed ${EV_REVIEWED}</p></div>
+ <div class="scroller" role="group" aria-label="Event type">${cats.map(c=>`<button class="chip" aria-pressed="${S.ef===c}" data-a="evf:${c}">${c}${c==='Saved'?' ('+S.ev.filter(n=>up.some(([e])=>e[0]===n)).length+')':''}</button>`).join('')}</div>
+ ${S.ef==='Sports'?sportsPanel()
+ :`<div>${list.length?list.map(evCard).join(''):`<p class="sm mute" style="padding:12px 0">${S.ef==='Saved'?'Tap the heart on an event to save it.':'No upcoming events are listed right now. Rick\u2019s full calendar has the latest.'}</p>`}</div>
+ ${linkRow('Concerts, recitals and the arts',ARTS)}
+ ${linkRow('More calendars',[...CALS,...Object.values(CCAL).flat()])}`}
+ <p class="sm mute">Each town\u2019s resident guide has its own Events tab. Event and game schedules may change; confirm dates, venue, admission and postponements with the organizer. Know an event worth adding? <a href="mailto:rbishop@hvrealtyteam.com?subject=Hudson%20Valley%20event%20suggestion">Suggest it to Rick</a> (rbishop@hvrealtyteam.com).</p>`;
+}
+function townEvents(t){
+ const names=t.n.split(/ \/ | & /),up=upcoming(),here=up.filter(([e])=>names.includes(e[2])),near=up.filter(([e])=>e[3]===CTY[t.c]&&!names.includes(e[2]));
+ return`<div class="card stack"><div><h3>Events in ${t.n}</h3><p class="sm mute">Listings reviewed ${EV_REVIEWED}.</p></div><div>${here.length?here.map(evCard).join(''):`<p class="sm mute">No listed events in ${t.n} right now.</p>`}</div></div>
+ ${near.length?`<div class="card stack"><h3>Elsewhere in ${CTY[t.c]} County</h3><div>${near.map(evCard).join('')}</div></div>`:''}
+ <div class="card stack"><div><h3>School sports</h3><p class="sm mute">${(SCHOOLS[t.n]||[]).join(', ')} · listings reviewed ${GAMES_REVIEWED}</p></div><div>${gamesFor(t).length?gamesFor(t).map(gameCard).join(''):'<p class="sm mute">No listed games right now. Check the live schedules.</p>'}</div>${linkRow('Live schedules',sportsFor(t))}</div>
+ <div class="card stack">${linkRow('Concerts, recitals and the arts',artsFor(t))}${linkRow('Local calendars',[...(CCAL[t.c]||[]),CALS[0]])}<div class="row"><button class="btn s" data-a="events">See all Hudson Valley events</button></div></div>`;
+}
+
+/* ---------- homes ---------- */
+function rHomes(){const sel=$('#hometown');if(!sel.options.length)sel.innerHTML=Object.keys(CTY).map(c=>`<optgroup label="${CTY[c]} County">${TOWNS.map((t,i)=>t.c===c?`<option value="${i}">${t.n}</option>`:'').join('')}</optgroup>`).join('');sel.value=S.ht;homeGo()}
+function homeGo(){const t=TOWNS[S.ht],a=$('#homego');a.href=t.g?SITE+t.g:'https://hvrealtyteam.idxbroker.com/idx/search/basic';a.textContent=t.g?`Homes and guide for ${t.n} ↗`:'Open the home search ↗'}
+
+/* ---------- towns ---------- */
+function rTowns(){
+ $('#f-cty').innerHTML=['all',...Object.keys(CTY)].map(k=>`<button class="chip" aria-pressed="${S.f.cty===k}" data-a="cty:${k}">${k==='all'?'All counties':CTY[k]}</button>`).join('');
+ $('#f-feat').innerHTML=Object.keys(FEAT).map(k=>`<button class="chip" aria-pressed="${S.f.feat.includes(k)}" data-a="feat:${k}">${FEAT[k]}</button>`).join('');
+ const q=Q.trim().toLowerCase();
+ const list=TOWNS.map((t,i)=>[t,i]).filter(([t])=>(S.f.cty==='all'||t.c===S.f.cty)&&S.f.feat.every(f=>t.f.includes(f))&&(!q||(t.n+' '+GUIDE[t.n].m+' '+GUIDE[t.n].s).toLowerCase().includes(q)));
+ $('#tcount').textContent=list.length+(list.length===1?' town':' towns')+(S.f.feat.length?' with '+S.f.feat.map(f=>FEAT[f].toLowerCase()).join(' + '):'');
+ $('#tlist').innerHTML=list.length?list.map(([t,i])=>`<div class="tw"><button class="town" data-a="town:${i}"><span class="cty">${CTY[t.c]} County</span><h3>${t.n}</h3><p>${t.b}</p><span class="tags">${t.f.map(f=>`<span>${FEAT[f]}</span>`).join('')}</span></button><button class="heart" aria-pressed="${S.towns.includes(t.n)}" aria-label="Save ${t.n}" data-a="save:${i}">♥</button></div>`).join(''):'<p class="card">No towns match all of those. Remove a filter to widen the list.</p>';
+}
+let gt='who',cur=0;
+const ct=c=>`<div class="ct"><span><b>${c[0]}</b>${c[1]?`<a href="tel:+1${c[1].replace(/\D/g,'')}">${c[1]}</a>`:''}</span>${c[2]?`<a href="${c[2]}" target="_blank" rel="noopener">Website ↗</a>`:''}</div>`;
+const tips=a=>`<dl class="who">${a.map(w=>`<div><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join('')}</dl>`;
+const box=(h,p,rows,extra)=>`<div class="card stack"><div><h3>${h}</h3>${p?`<p class="sm mute">${p}</p>`:''}</div><div>${rows.map(ct).join('')}</div>${extra||''}</div>`;
+function townSheet(i){cur=i;const t=TOWNS[i],g=GUIDE[t.n],C=COUNTY[t.c],sv=S.towns.includes(t.n);let b;
+ if(gt==='who')b=box('Municipal contacts','Start with the office for your legal municipality, then ask for the correct department.',[...g.k,...(C.dir?[C.dir]:[])])+box('Which office handles what?','Use these as starting points; responsibilities vary by municipality.',[C.health],tips(WHO));
+ else if(gt==='paper')b=box('Find your parcel','Use a tax map or assessor to get the official SBL before requesting records.',C.parcel,tips([['Town tax and assessment records','Ask the assessor for parcel data and the tax receiver for tax bill history, including separate school and village bills where applicable.']]))
+  +box('Deed &amp; recorded documents','The county clerk is the starting point for recorded deeds, mortgages and other land records.',[C.clerk],tips([['Survey','Ask the seller, attorney, title company or licensed surveyor for a survey; the clerk may have recorded maps, but a current individual survey may not be filed there.']]))
+  +box('Permits &amp; occupancy','Request the property file from the local building or code office. Ask about permits, approvals, certificates and outstanding violations.',[...g.k,...(C.foil?[C.foil]:[])],tips([['Records request preparation','Have the address, parcel number, current owner if known, and the exact documents or date range requested. Ask the agency about its records access process.']]))
+  +box('Well, septic &amp; water documents',C.well,[C.health],tips([['Public connections','If the home uses public water or sewer, obtain district/billing and connection information from the municipality or operator.']]));
+ else if(gt==='home')b=`<p class="start"><b>Check your actual address.</b> These ${CTY[t.c]} County leads are examples, not guaranteed service coverage or endorsements. Verify service area, availability, rates, license/insurance where applicable and any municipal requirements directly.</p>`
+  +box('Electricity &amp; natural gas','Use the previous bill or the state territory map to identify the delivery utility. Electricity and gas may have different service territories.',C.power,'<p class="sm"><a href="https://dps.ny.gov/electric-and-gas-utility-service-territory-county" target="_blank" rel="noopener">NY utility territory by county ↗</a></p>')
+  +box('Garbage &amp; recycling','Ask your municipality whether collection is municipal, contracted, private or drop-off. If private, ask about routes, bins and recycling.'+(g.tr?' <b>Local collection:</b> '+g.tr[0]:''),[...(g.tr?[g.tr[1]]:[]),...C.trash])
+  +box('Cable, internet &amp; phone','Check the exact street address. Availability can differ even on the same road.',NET)
+  +box('Septic &amp; private wells','For a private system, ask for pumping, inspection or repair service coverage and relevant credentials. Ask the health department for well contractors and applicable requirements.',[...C.septic,C.health])
+  +box('Heating oil &amp; propane','Confirm the fuel and equipment at the property. Ask about delivery, minimum orders, tank ownership and service plans.',C.fuel)
+  +box('Water &amp; sewer','Call the local office to identify the district/operator, account transfer, meter and bill procedures. Private wells and septic systems have different responsibilities.',g.k.slice(0,2));
+ else if(gt==='events')b=townEvents(t);
+ else b=`<div class="card stack"><div><h3>Before closing or moving</h3><p class="sm mute">A practical list to discuss with the seller and your transaction professionals.</p></div><div>${MOVE.map((m,j)=>`<label class="tick"><input type="checkbox" id="mv${j}" data-c="mv:${i}-${j}" ${S.move[i+'-'+j]?'checked':''}><span><b>${m[0]}</b><br><span class="sm mute">${m[1]}</span></span></label>`).join('')}</div><p class="sm mute">Your checked items are stored in this browser. Share documents with your attorney or qualified professional as appropriate.</p></div>`;
+ openSheet(`<div><p class="eye">${CTY[t.c]} County</p><h2>${t.n}</h2><p class="mute">${t.b}</p><p class="sm" style="margin-top:6px"><b>Municipality:</b> ${g.m}${t.rail?' · <b>Rail:</b> '+t.rail:''}</p></div>
+ <p class="start"><b>Start here</b><br>${g.s}</p>
+ <div class="row"><button class="btn s" data-a="save:${i}">${sv?'Saved ♥':'Save town'}</button><a class="btn o s" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(t.n.split(' / ')[0]+', New York')}" target="_blank" rel="noopener">View map ↗</a>${t.g?`<a class="btn o s" href="${SITE+t.g}" target="_blank" rel="noopener">Full town guide ↗</a>`:''}<button class="btn o s" data-a="ask:${i}">Ask Rick</button></div>
+ <label class="field">My visit notes<textarea id="note" data-note="${esc(t.n)}" rows="2" placeholder="What did you notice? Parking, noise, the walk to the train…">${esc(S.notes[t.n]||'')}</textarea></label>
+ <div class="seg five" role="group" aria-label="Resident guide sections">${[['who','Who to call'],['paper','Paperwork'],['home','Services'],['move','Move-in'],['events','Events']].map(x=>`<button aria-pressed="${gt===x[0]}" data-a="gtab:${x[0]}">${x[1]}</button>`).join('')}</div>
+ ${b}
+ <p class="sm mute">Sources: linked municipal and county offices, NY State agencies, provider websites and county hauler directories. Reviewed December 20, 2026. Contacts and service arrangements may change. Informational, not an assessment of suitability. For immediate danger, call 911.</p>`)}
+
+/* ---------- tools ---------- */
+const pmt=(P,r,n)=>{const m=r/1200;return m?P*m/(1-Math.pow(1+m,-n*12)):P/(n*12)};
+function rTools(){
+ for(const k of['pay','close','net']){$('#t-'+k).hidden=S.tool!==k;$(`[data-a="tsel:${k}"]`).setAttribute('aria-pressed',S.tool===k)}
+ for(const k in S.calc){const e=$('#c-'+k);if(e&&document.activeElement!==e)e.value=S.calc[k]}
+ $('#ratenote').textContent=`Freddie Mac U.S. average, ${RATE.asof}: ${RATE.r30}% (30-year), ${RATE.r15}% (15-year)`;
+ calc();
+}
+function calc(){
+ const c=S.calc,down=c.p*c.dn/100,loan=Math.max(0,c.p-down);
+ const parts=[['Principal & interest',pmt(loan,c.r,c.y),'#C8102E'],['Property taxes',c.tx/12,'#111111'],['Insurance',c.ins/12,'#8C8C8C'],['PMI',c.dn<20?loan*c.pmi/1200:0,'#C4C4C4'],['HOA',c.hoa,'#5F5F5F']].filter(x=>x[1]>0);
+ const tot=parts.reduce((a,x)=>a+x[1],0);S.lastTotal=tot;
+ $('#o-total').textContent=usd(tot)+' / mo';
+ $('#o-bar').innerHTML=parts.map(x=>`<i style="width:${x[1]/tot*100}%;background:${x[2]}"></i>`).join('');
+ $('#o-leg').innerHTML=parts.map(x=>`<li><span><i style="background:${x[2]}"></i>${x[0]}</span><span>${usd(x[1])}</span></li>`).join('');
+ $('#o-loan').textContent='Loan amount '+usd(loan)+' · Down payment '+usd(down);
+ const lines=[['Down payment',down],['Mortgage recording tax (est.)',Math.max(0,loan*c.mr/100-(loan>0?30:0))],['Mansion tax (1%)',c.p>=1e6?c.p*.01:0],['Local transfer tax',c.p*c.ltt/100],['Lender and appraisal',c.len],['Title insurance and search',c.ttl],['Attorney',c.att],['Inspections',c.insp],['Prepaids and escrow',c.pre]].filter(x=>x[1]>0);
+ $('#o-close').textContent=usd(lines.reduce((a,x)=>a+x[1],0));
+ $('#o-closeleg').innerHTML=lines.map(x=>`<li><span>${x[0]}</span><span>${usd(x[1])}</span></li>`).join('');
+ const nl=[['Sale price',c.sp],['Mortgage payoff',-c.pay],['Broker compensation',-c.sp*c.com/100],['NYS transfer tax',-Math.ceil(c.sp/500)*2],['Attorney',-c.satt],['Repairs or credits',-c.rep],['Other costs',-c.oth]].filter((x,i)=>i===0||x[1]!==0);
+ $('#o-net').textContent=usd(nl.reduce((a,x)=>a+x[1],0));
+ $('#o-netleg').innerHTML=nl.map(x=>`<li><span>${x[0]}</span><span>${usd(x[1])}</span></li>`).join('');
+}
+
+/* ---------- academy ---------- */
+const LV=[['Word Recognition','Read the meaning, choose the term.'],['Definition Match','See the term, choose its meaning.'],['Real-life Scenarios','Choose the term that completes the example.'],['Blizzard Spell','First letter and length clues, with letter-by-letter spelling feedback.']];
+const ACTS=[['vocab','Aa','Valley Vocabulary','Concept cards & word games'],['math','±','Crunch the Numbers','Real estate math exercises'],['towns','◎','Town Learning Cards','Communities, records & local know-how']];
+const best=(k,l)=>(S.lv[k]||[])[l]||0,unl=(k,l)=>l===0||best(k,l-1)>=PASS;
+const norm=s=>s.toLowerCase().replace(/\u2019/g,"'").trim();
+function rAcademy(){
+ const done=S.daily.d===day();
+ $('#dailycard').innerHTML=`<div class="rowb"><div><p class="eye">Daily five</p><h3>${done?'Done for today':'Five questions, any topic'}</h3></div><div style="text-align:right"><b style="font-family:var(--display);font-size:1.6rem">${S.daily.streak||0}</b><div class="sm mute">day streak</div></div></div><p class="sm mute">${done?'Come back tomorrow to keep the streak going, or replay for practice.':'A new mix every day. Finish it to build your streak.'}</p><div class="row"><button class="btn" data-a="daily">${done?'Replay today\u2019s five':'Start today\u2019s five'}</button></div>`;
+ $('#acts').innerHTML=ACTS.map(a=>`<button aria-pressed="${S.act===a[0]}" data-a="act:${a[0]}"><i>${a[1]}</i><span><b>${a[2]}</b><small>${a[3]}</small></span></button>`).join('');
+ let h;
+ if(S.act==='math')h=`<div class="card stack"><div><p class="eye">Learn · Practice · Master</p><h3>Crunch the numbers</h3></div><p class="mute sm">Fresh practice problems on down payments, loan-to-value, monthly taxes, price per square foot and transfer tax.</p><div class="row"><button class="btn" data-a="math">Start practice</button><span class="sm mute">${S.math?S.math+' solved':''}</span></div></div>`;
+ else if(S.act==='towns'){const n=TOWNS.filter(t=>S.tk[t.n]).length;h=`<div class="card stack"><div><p class="eye">Learn · Practice · Master</p><h3>Town learning cards</h3></div><p class="mute sm">25 flip cards. Each one gives the legal municipality, a piece of local history, what you\u2019ll find there, how to say the tricky names and who to call first. Then test yourself with town trivia.</p><div class="bar"><i style="width:${n/25*100}%"></i></div><div class="row"><button class="btn" data-a="tcards">Study town cards</button><button class="btn o" data-a="ttriv">Play town trivia</button><span class="sm mute">${n}/25 known · trivia best ${S.tq||0}/10</span></div></div>`}
+ else{const t=TOPICS[S.topic],kn=t[1].filter(x=>S.known[x[0]]).length;
+  h=`<h3>Choose a topic</h3><div class="topics">${Object.keys(TOPICS).map(k=>{const tt=TOPICS[k],n=tt[1].filter(x=>S.known[x[0]]).length,l=[0,1,2,3].filter(i=>best(k,i)>=PASS).length;return`<button aria-pressed="${S.topic===k}" data-a="tp:${k}"><b>${tt[0]}</b><span>${n}/${N} cards · ${l}/4 levels</span></button>`}).join('')}</div>
+  <div class="card stack"><div class="rowb"><div><h3>${t[0]}</h3><p class="sm mute">${kn} of ${N} terms marked known</p></div><button class="btn s" data-a="flash">Study flashcards</button></div><div class="bar"><i style="width:${kn/N*100}%"></i></div>
+  <div><h3>Play a vocabulary game</h3><p class="sm mute">Answer at least ${PASS} of ${N} correctly to unlock the next level for this topic.</p></div>
+  <div class="lv">${LV.map((v,i)=>{const o=unl(S.topic,i);return`<button data-a="lvl:${i}" ${o?'':'disabled'}><i>${i+1}</i><span><b>${v[0]}</b><small>${v[1]}</small><small>${o?'':'Locked · '}Best: ${best(S.topic,i)}/${N}</small></span></button>`}).join('')}</div></div>`}
+ $('#actpanel').innerHTML=h;rPlay();
+}
+function mkQuiz(terms,pool,kind,lvl){G={kind,lvl,i:0,score:0,pick:null,typed:'',qs:terms.map((t,i)=>({t,mode:kind==='daily'?i%2:lvl,opts:shuffle([t,...shuffle(pool.filter(x=>x!==t)).slice(0,3)])}))}}
+function mkMath(){const r=(a,b,s)=>a+s*Math.floor(Math.random()*((b-a)/s+1));const k=Math.floor(Math.random()*5);let q;
+ if(k===0){const p=r(250000,800000,25000),d=[3.5,5,10,20][r(0,3,1)];q={text:`A home costs ${usd(p)}. How many dollars is a ${d}% down payment?`,ans:p*d/100,why:`${usd(p)} × ${d}% = ${usd(p*d/100)}`,u:'$'}}
+ else if(k===1){const v=r(300000,700000,50000),l=v*[0.8,0.9,0.75,0.95][r(0,3,1)];q={text:`A ${usd(l)} loan on a home valued at ${usd(v)}. What is the loan-to-value, in percent?`,ans:l/v*100,why:`${usd(l)} ÷ ${usd(v)} = ${(l/v*100).toFixed(0)}%`,u:'%'}}
+ else if(k===2){const t=r(6000,18000,600);q={text:`Property taxes are ${usd(t)} a year. How much is that per month?`,ans:t/12,why:`${usd(t)} ÷ 12 = ${usd(t/12)}`,u:'$'}}
+ else if(k===3){const s=r(1200,3000,100),pp=r(180,320,10);q={text:`A ${s.toLocaleString()} sq ft home sells for ${usd(s*pp)}. What is the price per square foot?`,ans:pp,why:`${usd(s*pp)} ÷ ${s.toLocaleString()} = ${usd(pp)}`,u:'$'}}
+ else{const p=r(300000,900000,50000);q={text:`New York State transfer tax is $2 per $500 of price. How much is it on a ${usd(p)} sale?`,ans:p/250,why:`${usd(p)} ÷ 500 × $2 = ${usd(p/250)}`,u:'$'}}
+ G={kind:'math',q,res:null}}
+const flipCard=(front,back,on,sub,tall)=>`<button class="flash${on?' on':''}${tall?' tall':''}" data-a="flip" aria-label="Flip card"><span class="fc"><span class="f"><b>${front}</b>${sub||''}<small>Tap to flip</small></span><span class="bk">${back}</span></span></button>`;
+function rPlay(){
+ const el=$('#play');if(!G){el.hidden=true;return}el.hidden=false;let h='';
+ const head=t=>`<div class="rowb"><p class="eye">${t}</p><button class="lnk" data-a="quit">Close</button></div>`;
+ const name=G.kind==='ttriv'?'Town trivia':G.kind==='daily'?'Daily five':TOPICS[G.kind]?TOPICS[G.kind][0]+' · Level '+(G.lvl+1)+' '+LV[G.lvl][0]:'';
+ if(G.kind==='flash'||G.kind==='tcards'){const tc=G.kind==='tcards',ttl=tc?'Town learning cards':TOPICS[G.key][0];
+  if(G.i>=G.terms.length)h=head(ttl)+`<h3>Deck complete</h3><p class="mute">${tc?TOWNS.filter(t=>S.tk[t.n]).length:G.terms.filter(t=>S.known[t[0]]).length} of ${G.terms.length} marked known.</p><div class="row">${tc?'<button class="btn" data-a="ttriv">Play town trivia</button>':'<button class="btn" data-a="lvl:0">Play Word Recognition</button>'}<button class="btn o" data-a="${tc?'tcards':'flash'}">Study again</button></div>`;
+  else{const t=G.terms[G.i];h=head(`${ttl} · Card ${G.i+1} of ${G.terms.length}`)+flipCard(t[0],tc?t[1]:`<span>${t[1]}</span>`,G.flip,tc?`<span class="sm">${t[2]} County</span><span class="sm mute">Which municipality handles the paperwork here, and what is it known for?</span>`:'',tc)+`<div class="row"><button class="btn" data-a="know:1">I know it</button><button class="btn o" data-a="know:0">Still learning</button></div>`}
+ }else if(G.kind==='math'){
+  h=head('Crunch the numbers')+`<h3>${G.q.text}</h3><label class="field">Your answer (${G.q.u})<input id="m-ans" type="number" inputmode="decimal" step="any" ${G.res!=null?'disabled':''} value="${G.val??''}"></label>${G.res==null?'<div class="row"><button class="btn" data-a="mcheck">Check</button></div>':`<p><b style="color:var(--${G.res?'ok':'red'})">${G.res?'Correct.':'Not quite.'}</b> ${G.q.why}</p><div class="row"><button class="btn" data-a="math">Next problem</button></div>`}`;
+ }else if(G.i>=G.qs.length&&G.kind==='ttriv'){
+  h=head(name)+`<h3>${G.score} of ${G.qs.length} correct</h3><p class="mute">Best so far: ${S.tq||0} of 10.</p><div class="row"><button class="btn" data-a="ttriv">Play again</button><button class="btn o" data-a="tcards">Study the cards</button><button class="btn o" data-a="quit">Done</button></div>`;
+ }else if(G.i>=G.qs.length){const n=G.qs.length,d=G.kind==='daily',pass=!d&&G.score>=PASS,nx=pass&&G.lvl<3;
+  h=head(name)+`<h3>${G.score} of ${n} correct</h3><p class="mute">${d?`Streak: ${S.daily.streak} day${S.daily.streak===1?'':'s'}.`:pass?(nx?LV[G.lvl+1][0]+' is unlocked.':'All four levels passed. Topic mastered.'):'Score '+PASS+' or better to unlock the next level.'}</p><div class="row">${nx?`<button class="btn" data-a="lvl:${G.lvl+1}">Start ${LV[G.lvl+1][0]}</button>`:''}<button class="btn${nx?' o':''}" data-a="${d?'daily':'lvl:'+G.lvl}">Play again</button><button class="btn o" data-a="quit">Done</button></div>`;
+ }else{const q=G.qs[G.i],a=G.pick!=null,nextBtn=`<div class="row"><button class="btn" data-a="next">${G.i===G.qs.length-1?'See my score':'Next question'}</button></div>`;
+  h=head(`${name} · Question ${G.i+1} of ${G.qs.length}`);
+  if(q.mode===3){const T=q.t[0];
+   h+=`<p class="sm mute">Spell the term that fits this meaning.</p><h3>${q.t[1]}</h3><p class="clue">${[...T].map((c,i)=>i===0?c:/[a-z]/i.test(c)?'_':c).join('')}</p><p class="sm mute">${T.length} characters, starting with ${T[0]}</p><label class="field">Your spelling<input id="sp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" ${a?'disabled':''} value="${esc(G.typed||'')}"></label><div class="letters" id="letters" aria-live="polite"></div>${a?`<p>${G.pick?'<b style="color:var(--ok)">Correct.</b>':`<b style="color:var(--red)">Not quite.</b> The term is <b>${T}</b>.`}</p>`+nextBtn:'<div class="row"><button class="btn" data-a="spell">Check spelling</button></div>'}`}
+  else h+=`<p class="sm mute">${G.kind==='ttriv'?'Which town is it?':['Which term fits this meaning?','Which meaning fits this term?','Which term completes the example?'][q.mode]}</p><h3>${q.mode===1?q.t[0]:q.mode===2?SC[q.t[0]]:q.t[1]}</h3><div class="opts">${q.opts.map((o,j)=>`<button class="opt ${a?(o===q.t?'ok':j===G.pick?'no':''):''}" data-a="ans:${j}" ${a?'disabled':''}>${o[q.mode===1?1:0]}</button>`).join('')}</div>${a?`<p>${q.opts[G.pick]===q.t?'<b style="color:var(--ok)">Correct.</b>':`<b style="color:var(--red)">Not quite.</b> ${q.t[0]}: ${q.t[1]}`}</p>`+nextBtn:''}`;
+ }
+ el.innerHTML=h;letters();
+}
+function letters(){const el=$('#letters'),inp=$('#sp');if(!el||!inp||!G||!G.qs)return;const T=norm(G.qs[G.i].t[0]),raw=inp.value.trim(),v=norm(raw);el.innerHTML=[...raw].map((c,i)=>`<i class="${v[i]===T[i]?'ok':'no'}">${c===' '?'&nbsp;':esc(c)}</i>`).join('')}
+
+/* ---------- my 360 ---------- */
+function rMy(){
+ rEvents();
+ const st=pathStats(),kn=Object.keys(S.known).length;
+ $('#tiles').innerHTML=[[st?Math.round(st.done/st.n*100)+'%':'—',st?'of your roadmap: '+st.p.label:'No path chosen yet'],[S.towns.length,'saved towns'],[kn+'/80','terms known'],[S.daily.streak||0,'day quiz streak']].map(x=>`<div class="tile"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ $('#mytowns').innerHTML=S.towns.length?S.towns.map(n=>{const i=TOWNS.findIndex(t=>t.n===n);return`<li><span><b>${n}</b>${S.notes[n]?`<br><span class="sm mute">${esc(S.notes[n])}</span>`:''}</span><button class="btn o s" data-a="town:${i}">Open</button></li>`}).join(''):'<li class="mute sm">Tap the heart on any town to keep it here. <button class="lnk" data-a="tab:towns">Browse towns</button></li>';
+ $('#myevents').innerHTML=S.ev.length?S.ev.map(n=>{const e=EVENTS.find(x=>x[0]===n);return e?`<li><span><b>${e[0]}</b><br><span class="sm mute">${e[2]} · ${e[7]}</span></span><a class="btn o s" href="${e[9]}" target="_blank" rel="noopener">Details ↗</a></li>`:''}).join(''):'<li class="mute sm">Tap the heart on any event to keep it here.</li>';
+ $('#myhomes').innerHTML=S.homes.map((h,i)=>`<li><a href="${esc(h.u)}" target="_blank" rel="noopener">${esc(h.n)} ↗</a><button class="lnk" data-a="rmhome:${i}">Remove</button></li>`).join('');
+}
+
+/* ---------- ask rick ---------- */
+function plan(){const st=pathStats(),L=[];
+ if(st)L.push(`Path: ${st.p.label} (${st.done} of ${st.n} steps done)`);
+ if(S.towns.length)L.push('Towns I\u2019m watching: '+S.towns.join(', '));
+ if(S.lastTotal)L.push(`Latest estimate: ${usd(S.lastTotal)}/mo on a ${usd(S.calc.p)} home with ${S.calc.dn}% down`);
+ return L}
+function askSheet(i){const t=TOWNS[i];
+ openSheet(`<div class="row" style="flex-wrap:nowrap;gap:14px"><img class="head" src="rick.jpg" alt="Richard Bishop" width="88" height="88" style="width:64px;height:64px"><div><p class="eye">Ask Rick</p><h2>Write to Richard Bishop</h2></div></div><div><p class="sm mute">This page sends nothing. It writes a message you can send from your own email or copy into a text.</p></div>
+ <label class="field">Your name<input id="a-name" type="text" autocomplete="name" maxlength="60"></label>
+ <label class="field">Your question<textarea id="a-msg" rows="4">${t?`I\u2019d like to learn more about ${t.n}.`:''}</textarea></label>
+ <label class="tick sm"><input type="checkbox" id="a-plan" checked><span>Include my Hudson Valley 360 snapshot (path, saved towns, latest estimate)</span></label>
+ <pre class="msg" id="a-prev"></pre>
+ <div class="row"><a class="btn" id="a-mail" href="#">Open email draft</a><button class="btn o" data-a="copy">Copy message</button><span class="sm" id="a-st" role="status"></span></div>
+ <p class="sm">Email <b>rbishop@hvrealtyteam.com</b> · Cell <b>914-204-2546</b> · Office 845-225-2020</p>`);prev()}
+function msg(){const n=$('#a-name').value.trim(),m=$('#a-msg').value.trim(),L=$('#a-plan').checked?plan():[];
+ return'Hi Rick,\n\n'+(m||'I have a question about Hudson Valley real estate.')+(L.length?'\n\nMy Hudson Valley 360 snapshot\n'+L.map(x=>'• '+x).join('\n'):'')+(n?'\n\n'+n:'')}
+function prev(){if(!$('#a-prev'))return;const m=msg();$('#a-prev').textContent=m;$('#a-mail').href='mailto:rbishop@hvrealtyteam.com?subject='+encodeURIComponent('Question from Hudson Valley 360')+'&body='+encodeURIComponent(m)}
+
+/* ---------- shell ---------- */
+const TABS=['home','homes','towns','tools','academy','my360'];let tab='home';
+const R={home:rHome,homes:rHomes,towns:rTowns,tools:rTools,academy:rAcademy,my360:rMy};
+function show(t,keep){tab=TABS.includes(t)?t:'home';for(const k of TABS){$('#v-'+k).hidden=k!==tab;$(`.tabs [data-a="tab:${k}"]`).toggleAttribute('aria-current',false);if(k===tab)$(`.tabs [data-a="tab:${k}"]`).setAttribute('aria-current','page')}
+ R[tab]();if(!keep){try{if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab)}catch(e){}window.scrollTo(0,0)}}
+function openSheet(h){$('#sheetbody').innerHTML=h;$('#sheet').hidden=false;$('#sheet .x').focus()}
+function closeSheet(){$('#sheet').hidden=true;$('#sheetbody').innerHTML='';R[tab]()}
+function finish(){if(G.kind==='ttriv'){S.tq=Math.max(S.tq||0,G.score)}else if(G.kind==='daily'){if(S.daily.d!==day()){S.daily={d:day(),streak:S.daily.d===day(-1)?(S.daily.streak||0)+1:1}}}else{const a=S.lv[G.kind]=S.lv[G.kind]||[0,0,0,0];a[G.lvl]=Math.max(a[G.lvl]||0,G.score)}save()}
+const A={
+ tab:t=>show(t),events:()=>{if(!$('#sheet').hidden){$('#sheet').hidden=true;$('#sheetbody').innerHTML=''}show('my360');const e=$('#events');e&&e.scrollIntoView({block:'start'})},jump:id=>{const e=document.getElementById(id);e&&e.scrollIntoView({block:'start'})},learn:k=>{S.act=k;G=null;save();show('academy')},hguide:()=>{gt='who';townSheet(S.ht)},
+ path:k=>{S.path=k;save();rHome()},
+ repath:()=>{S.path=null;save();rHome()},
+ tool:k=>{S.tool=k;save();show('tools')},tsel:k=>{S.tool=k;save();rTools()},
+ topic:k=>{S.topic=k;S.act='vocab';G=null;save();show('academy')},act:k=>{S.act=k;G=null;save();rAcademy()},tp:k=>{S.topic=k;save();rAcademy()},
+ cty:k=>{S.f.cty=k;save();rTowns()},
+ feat:k=>{const had=S.f.feat.includes(k);if(tab!=='towns'){S.f={cty:'all',feat:[k]};save();return show('towns')}S.f.feat=had?S.f.feat.filter(x=>x!==k):[...S.f.feat,k];save();rTowns()},
+ town:i=>{gt='who';townSheet(+i)},gtab:k=>{gt=k;townSheet(cur)},
+ save:i=>{const n=TOWNS[i].n;S.towns=S.towns.includes(n)?S.towns.filter(x=>x!==n):[...S.towns,n];save();if(!$('#sheet').hidden)townSheet(+i);else R[tab]()},
+ ask:i=>askSheet(i===undefined?-1:+i),close:closeSheet,
+ copy:()=>{const ok=()=>$('#a-st').textContent='Copied. Paste it into your email or text.';try{navigator.clipboard.writeText(msg()).then(ok,()=>$('#a-st').textContent='Copy was blocked. Select the message above and copy it.')}catch(e){$('#a-st').textContent='Select the message above and copy it.'}},
+ flash:()=>{G={kind:'flash',key:S.topic,terms:TOPICS[S.topic][1],i:0,flip:false};rPlay();$('#play').scrollIntoView({block:'start'})},
+ ttriv:()=>{const pool=TOWNS.map(t=>[t.n,FACTS[t.n][0]]);G={kind:'ttriv',i:0,score:0,pick:null,typed:'',qs:shuffle(pool).slice(0,10).map(t=>({t,mode:0,opts:shuffle([t,...shuffle(pool.filter(x=>x!==t)).slice(0,3)])}))};rPlay();$('#play').scrollIntoView({block:'start'})},
+ tcards:()=>{G={kind:'tcards',terms:shuffle(TOWNS).map(t=>[t.n,townBack(t),CTY[t.c]]),i:0,flip:false};rPlay();$('#play').scrollIntoView({block:'start'})},
+ flip:()=>{G.flip=!G.flip;const f=$('.flash');f&&f.classList.toggle('on',G.flip)},
+ know:v=>{const t=G.terms[G.i][0],st=G.kind==='tcards'?S.tk:S.known;if(+v)st[t]=1;else delete st[t];G.i++;G.flip=false;save();rAcademy()},
+ lvl:n=>{n=+n;if(!unl(S.topic,n))return;mkQuiz(shuffle(TOPICS[S.topic][1]),TOPICS[S.topic][1],S.topic,n);rPlay();$('#play').scrollIntoView({block:'start'})},
+ spell:()=>{if(G.pick!=null)return;const v=$('#sp').value;if(!v.trim())return;G.typed=v;const q=G.qs[G.i];G.pick=norm(v)===norm(q.t[0])?1:0;if(G.pick){G.score++;S.known[q.t[0]]=1;save()}rPlay()},
+ evf:k=>{S.ef=k;save();rEvents()},evs:i=>{const n=EVENTS[i][0];S.ev=S.ev.includes(n)?S.ev.filter(x=>x!==n):[...S.ev,n];save();if(!$('#sheet').hidden)townSheet(cur);else R[tab]()},
+ daily:()=>{mkQuiz(shuffle(ALL,seeded(day())).slice(0,5),ALL,'daily');rPlay();$('#play').scrollIntoView({block:'start'})},
+ ans:j=>{if(G.pick!=null)return;G.pick=+j;const q=G.qs[G.i];if(q.opts[G.pick]===q.t){G.score++;(G.kind==='ttriv'?S.tk:S.known)[q.t[0]]=1;save()}rPlay()},
+ next:()=>{G.i++;G.pick=null;G.typed='';if(G.i>=G.qs.length){finish();rAcademy()}else rPlay()},
+ math:()=>{mkMath();rPlay();$('#play').scrollIntoView({block:'start'})},
+ mcheck:()=>{const v=parseFloat($('#m-ans').value);if(isNaN(v))return;G.val=v;G.res=Math.abs(v-G.q.ans)<=Math.max(1,Math.abs(G.q.ans)*.005);if(G.res){S.math++;save()}rAcademy()},
+ quit:()=>{G=null;rAcademy()},
+ addhome:()=>{const n=$('#h-name').value.trim(),u=$('#h-url').value.trim(),m=$('#h-msg');if(!/^https:\/\/\S+\.\S+/.test(u)){m.textContent='Enter a full link that starts with https://';return}S.homes.push({n:n||'Saved home',u});$('#h-name').value='';$('#h-url').value='';m.textContent='Saved.';save();rMy()},
+ rmhome:i=>{S.homes.splice(+i,1);save();rMy()},
+ reset:()=>{$('#resetmsg').innerHTML='Erase your roadmap, towns, links and progress? <button class="lnk" data-a="reset2">Yes, erase</button> · <button class="lnk" data-a="tab:my360">Keep it</button>'},
+ reset2:()=>{S=JSON.parse(JSON.stringify(DEF));G=null;save();show('my360');$('#resetmsg').textContent='Erased.'}
+};
+document.addEventListener('click',e=>{if(e.target.id==='sheet')return closeSheet();const el=e.target.closest('[data-a]');if(!el)return;const[v,...r]=el.dataset.a.split(':');A[v]&&A[v](r.length?r.join(':'):undefined)});
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.c;if(!c)return;const[v,k]=c.split(':');if(v==='step'){S.done[S.path+k]=e.target.checked;save();rHome()}else{S[v==='mv'?'move':'sea'][k]=e.target.checked;save()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.classList.contains('calc')){const k=t.id.slice(2);if(k==='cty'){S.calc.cty=t.value;S.calc.mr=+t.value;$('#c-mr').value=t.value}else S.calc[k]=Math.max(0,parseFloat(t.value)||0);if(k==='r')S.calc.ru=1;if(k==='y'&&!S.calc.ru){S.calc.r=avgRate(t.value);$('#c-r').value=S.calc.r}save();calc()}
+ else if(t.id==='q'){Q=t.value;rTowns()}
+ else if(t.id==='sp')letters()
+ else if(t.id==='gtown'){S.gt=+t.value;save();rEvents()}
+ else if(t.id==='hometown'){S.ht=+t.value;save();homeGo()}
+ else if(t.dataset.note){S.notes[t.dataset.note]=t.value;if(!t.value)delete S.notes[t.dataset.note];save()}
+ else if(t.id&&t.id.startsWith('a-'))prev()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sp'){e.preventDefault();A.spell()}if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)&&h!==tab)show(h,true)});
+function start(d){try{merge(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}merge(d);migrate();calc();show(TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home',true)}
+/* Standalone hosting only (not inside Claude): offline support and the install tip. */
+try{const hosted=location.protocol==='https:'&&!/claude/i.test(location.hostname)&&!window.claude,alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(hosted&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if(hosted&&!alone)document.getElementById('installtip').hidden=false}catch(e){}
+try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>S)}catch(e){}
+if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(start);else start(window.claude&&window.claude.hot&&window.claude.hot.data||{});
+</script>
+</body>
+</html>
